@@ -1353,24 +1353,29 @@
         align-content: center;
         align-items: center;
         justify-items: center;
-        gap: 6px;
+        gap: 4px;
         padding:
-          max(66px, env(safe-area-inset-top) + 56px)
-          18px
-          max(24px, env(safe-area-inset-bottom) + 20px);
+          max(54px, env(safe-area-inset-top) + 46px)
+          0
+          max(16px, env(safe-area-inset-bottom) + 12px);
         height: auto;
         min-height: 100dvh;
       }
 
       .tree-column {
-        padding-top: clamp(10px, 2.5vh, 26px);
+        min-width: 0;
+        padding-top: 0;
         height: auto;
         align-items: center;
+        justify-content: center;
+        overflow: visible;
       }
 
       .tree-box {
-        width: min(94vw, 450px);
-        max-height: min(56dvh, 490px);
+        width: min(116vw, 620px, max(240px, calc((100vh - 148px) * 0.8889)));
+        width: min(116vw, 620px, max(240px, calc((100dvh - max(148px, env(safe-area-inset-top) + env(safe-area-inset-bottom) + 132px)) * 0.8889)));
+        max-height: none;
+        flex-shrink: 0;
       }
 
       .horizon-bg {
@@ -1576,7 +1581,8 @@
 
       /* Collapsed miniature greeting card below the Christmas tree */
       .card-column {
-        margin-top: clamp(6px, 1.4vh, 14px);
+        padding: 0 16px;
+        margin-top: clamp(2px, 0.8vh, 10px);
       }
 
       .card-mini {
@@ -1744,7 +1750,7 @@
       }
 
       .santa-blessing {
-        width: min(64%, 225px);
+        width: min(62%, 275px);
         bottom: 0%;
       }
 
@@ -4152,7 +4158,7 @@
 
       function updateBannerMetrics() {
         const isMobile = vw < 960;
-        const label = `✦  Merry christmas ${viewerName}  ✦`;
+        const label = `✦  Merry Christmas ${viewerName}  ✦`;
         bannerMetrics.displayText = label;
 
         const baseFont = isMobile
