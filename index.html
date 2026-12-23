@@ -294,7 +294,7 @@
       filter: drop-shadow(0 0 10px rgba(255, 224, 150, 0.65)) drop-shadow(0 0 24px rgba(244, 198, 108, 0.3));
     }
 
-    /* ===== SANTA BLESSING AT THE TREE (CLASPS HANDS & RAISES NAME STAR) ===== */
+    /* ===== SANTA BLESSING AT THE TREE (CLASPS HANDS & RAISES GIFT BOX) ===== */
     .santa-blessing {
       position: absolute;
       left: 50%;
@@ -322,18 +322,18 @@
       overflow: visible;
     }
 
-    .held-star-float {
+    .held-gift-float {
       transform-box: fill-box;
       transform-origin: 50% 50%;
-      animation: heldStarFloat 3.4s ease-in-out infinite alternate;
+      animation: heldGiftFloat 3.4s ease-in-out infinite alternate;
     }
 
-    @keyframes heldStarFloat {
-      0% { transform: translateY(3px) scale(0.98); }
-      100% { transform: translateY(-6px) scale(1.03); }
+    @keyframes heldGiftFloat {
+      0% { transform: translateY(3px) scale(0.985); }
+      100% { transform: translateY(-6px) scale(1.025); }
     }
 
-    .held-star-rays {
+    .held-gift-rays {
       transform-box: fill-box;
       transform-origin: 50% 50%;
       animation: slowSpin 26s linear infinite;
@@ -346,46 +346,6 @@
     @keyframes handsGlowPulse {
       0% { opacity: 0.45; }
       100% { opacity: 0.92; }
-    }
-
-    .santa-star-name {
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-weight: 600;
-      fill: #6f0f24;
-      text-anchor: middle;
-    }
-
-    .santa-blessing-close {
-      position: absolute;
-      top: 4%;
-      right: 4%;
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 228, 164, 0.48);
-      background: rgba(8, 18, 38, 0.68);
-      color: #fff2cf;
-      font-size: 16px;
-      line-height: 1;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.25s ease, transform 0.2s ease, background 0.2s ease;
-    }
-
-    .santa-blessing.is-in .santa-blessing-close {
-      opacity: 0.72;
-      pointer-events: auto;
-    }
-
-    .santa-blessing-close:hover {
-      opacity: 1 !important;
-      background: rgba(24, 42, 78, 0.88);
-      transform: scale(1.08);
     }
 
     #santaRig svg {
@@ -1361,6 +1321,13 @@
       letter-spacing: 0.03em;
     }
 
+    /* ===== MOBILE POPUP OVERLAY, CLOSE BUTTON & COLLAPSED MINI CARD ===== */
+    .card-popup-overlay,
+    .card-close-btn,
+    .card-mini {
+      display: none;
+    }
+
     /* Subtle ground reflection gradient strip below everything on desktop */
     .foreground-snow-edge {
       position: absolute;
@@ -1403,7 +1370,7 @@
 
       .tree-box {
         width: min(94vw, 450px);
-        max-height: 58dvh;
+        max-height: min(56dvh, 490px);
       }
 
       .horizon-bg {
@@ -1418,6 +1385,340 @@
         width: min(100%, 420px);
         padding: 22px 20px 20px;
         border-radius: 24px;
+      }
+
+      .greeting-card .corner-filigree.tr {
+        display: none;
+      }
+
+      body.card-popup-open {
+        overflow: hidden;
+      }
+
+      /* Fullscreen dimmed backdrop for mobile popup greeting card */
+      .card-popup-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 45;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior: contain;
+        padding:
+          max(18px, env(safe-area-inset-top) + 12px)
+          16px
+          max(18px, env(safe-area-inset-bottom) + 12px);
+        background: radial-gradient(ellipse at 50% 42%, rgba(15, 34, 68, 0.56) 0%, rgba(2, 7, 20, 0.82) 100%);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .card-popup-overlay.is-open {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .card-popup-overlay.is-closing {
+        opacity: 0;
+        pointer-events: none;
+        transition-duration: 0.44s;
+        transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .card-popup-overlay .greeting-card {
+        margin: auto;
+        width: min(100%, 410px);
+        background: linear-gradient(155deg, rgba(16, 33, 66, 0.86) 0%, rgba(7, 17, 36, 0.92) 100%);
+        box-shadow:
+          0 28px 72px rgba(0, 4, 16, 0.72),
+          0 0 64px rgba(244, 204, 116, 0.16),
+          inset 0 1px 0 rgba(255, 255, 255, 0.22);
+        opacity: 0;
+        transform: translate3d(0, 34px, 0) scale(0.88);
+        transition:
+          opacity 0.92s cubic-bezier(0.22, 1, 0.36, 1),
+          transform 1.02s cubic-bezier(0.18, 0.96, 0.28, 1);
+        will-change: transform, opacity;
+      }
+
+      .card-popup-overlay .greeting-card.is-in {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+        pointer-events: auto;
+      }
+
+      .card-popup-overlay .greeting-card.is-reopening {
+        transition:
+          opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+          transform 0.7s cubic-bezier(0.2, 0.95, 0.26, 1);
+      }
+
+      /* Gradual staggered reveal for inner greeting card content */
+      .card-popup-overlay .greeting-card > .card-crest,
+      .card-popup-overlay .greeting-card > .card-kicker,
+      .card-popup-overlay .greeting-card > .card-title,
+      .card-popup-overlay .greeting-card > .card-recipient,
+      .card-popup-overlay .greeting-card > .card-divider,
+      .card-popup-overlay .greeting-card > .card-message,
+      .card-popup-overlay .greeting-card > .card-sign,
+      .card-popup-overlay .greeting-card > .card-sub-hint {
+        opacity: 0;
+        transform: translate3d(0, 14px, 0);
+        transition:
+          opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1),
+          transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .card-popup-overlay .greeting-card.is-in > .card-crest,
+      .card-popup-overlay .greeting-card.is-in > .card-kicker,
+      .card-popup-overlay .greeting-card.is-in > .card-title,
+      .card-popup-overlay .greeting-card.is-in > .card-recipient,
+      .card-popup-overlay .greeting-card.is-in > .card-divider,
+      .card-popup-overlay .greeting-card.is-in > .card-message,
+      .card-popup-overlay .greeting-card.is-in > .card-sign,
+      .card-popup-overlay .greeting-card.is-in > .card-sub-hint {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+
+      .card-popup-overlay .greeting-card.is-in > .card-crest     { transition-delay: 0.16s; }
+      .card-popup-overlay .greeting-card.is-in > .card-kicker    { transition-delay: 0.24s; }
+      .card-popup-overlay .greeting-card.is-in > .card-title     { transition-delay: 0.34s; }
+      .card-popup-overlay .greeting-card.is-in > .card-recipient { transition-delay: 0.44s; }
+      .card-popup-overlay .greeting-card.is-in > .card-divider   { transition-delay: 0.52s; }
+      .card-popup-overlay .greeting-card.is-in > .card-message   { transition-delay: 0.60s; }
+      .card-popup-overlay .greeting-card.is-in > .card-sign      { transition-delay: 0.74s; }
+      .card-popup-overlay .greeting-card.is-in > .card-sub-hint  { transition-delay: 0.84s; }
+
+      .card-popup-overlay .greeting-card.is-reopening.is-in > .card-crest     { transition-delay: 0.06s; }
+      .card-popup-overlay .greeting-card.is-reopening.is-in > .card-kicker    { transition-delay: 0.10s; }
+      .card-popup-overlay .greeting-card.is-reopening.is-in > .card-title     { transition-delay: 0.15s; }
+      .card-popup-overlay .greeting-card.is-reopening.is-in > .card-recipient { transition-delay: 0.20s; }
+      .card-popup-overlay .greeting-card.is-reopening.is-in > .card-divider   { transition-delay: 0.24s; }
+      .card-popup-overlay .greeting-card.is-reopening.is-in > .card-message   { transition-delay: 0.29s; }
+      .card-popup-overlay .greeting-card.is-reopening.is-in > .card-sign      { transition-delay: 0.35s; }
+      .card-popup-overlay .greeting-card.is-reopening.is-in > .card-sub-hint  { transition-delay: 0.40s; }
+
+      .card-popup-overlay .greeting-card.is-closing > .card-crest,
+      .card-popup-overlay .greeting-card.is-closing > .card-kicker,
+      .card-popup-overlay .greeting-card.is-closing > .card-title,
+      .card-popup-overlay .greeting-card.is-closing > .card-recipient,
+      .card-popup-overlay .greeting-card.is-closing > .card-divider,
+      .card-popup-overlay .greeting-card.is-closing > .card-message,
+      .card-popup-overlay .greeting-card.is-closing > .card-sign,
+      .card-popup-overlay .greeting-card.is-closing > .card-sub-hint,
+      .card-popup-overlay .greeting-card.is-closing > .card-close-btn {
+        transition-delay: 0s !important;
+        transition-duration: 0.22s !important;
+      }
+
+      /* Close (X) button inside mobile popup card */
+      .card-close-btn {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        z-index: 4;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 224, 152, 0.42);
+        background: rgba(8, 19, 40, 0.64);
+        color: #fff2c8;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        opacity: 0;
+        transform: scale(0.84);
+        transition:
+          opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.55s,
+          transform 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.55s,
+          background 0.2s ease,
+          border-color 0.2s ease;
+      }
+
+      .card-popup-overlay .greeting-card.is-in > .card-close-btn {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      .card-popup-overlay .greeting-card.is-reopening.is-in > .card-close-btn {
+        transition-delay: 0.22s;
+      }
+
+      .card-close-btn:hover {
+        background: rgba(24, 46, 86, 0.86);
+        border-color: rgba(255, 236, 182, 0.78);
+      }
+
+      .card-close-btn:active {
+        transform: scale(0.9);
+        transition-delay: 0s;
+        transition-duration: 0.12s;
+      }
+
+      .card-close-btn:focus-visible {
+        outline: 2px solid var(--gold-main);
+        outline-offset: 2px;
+      }
+
+      .card-close-btn svg {
+        width: 16px;
+        height: 16px;
+        display: block;
+      }
+
+      /* Collapsed miniature greeting card below the Christmas tree */
+      .card-column {
+        margin-top: clamp(6px, 1.4vh, 14px);
+      }
+
+      .card-mini {
+        position: relative;
+        width: min(100%, 336px);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 11px 14px;
+        border-radius: 18px;
+        background: linear-gradient(150deg, rgba(16, 33, 66, 0.74) 0%, rgba(7, 17, 36, 0.84) 100%);
+        border: 1px solid rgba(255, 224, 152, 0.36);
+        backdrop-filter: blur(16px) saturate(135%);
+        -webkit-backdrop-filter: blur(16px) saturate(135%);
+        box-shadow: 0 14px 36px rgba(0, 4, 16, 0.48), 0 0 26px rgba(244, 204, 116, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+        color: var(--ivory);
+        text-align: left;
+        overflow: hidden;
+        cursor: pointer;
+        pointer-events: none;
+        opacity: 0;
+        transform: scale(0.92);
+        transition:
+          opacity 0.46s cubic-bezier(0.22, 1, 0.36, 1),
+          transform 0.52s cubic-bezier(0.18, 1.06, 0.32, 1),
+          border-color 0.24s ease,
+          box-shadow 0.24s ease;
+      }
+
+      .card-mini::before {
+        content: '';
+        position: absolute;
+        inset: 4px;
+        border-radius: 14px;
+        border: 1px solid rgba(255, 228, 166, 0.14);
+        pointer-events: none;
+      }
+
+      .card-mini::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(115deg, transparent 28%, rgba(255, 242, 206, 0.14) 50%, transparent 72%);
+        transform: translateX(-115%);
+        pointer-events: none;
+        animation: cardSheen 6.8s ease-in-out 1.4s infinite;
+      }
+
+      .card-mini.is-in {
+        opacity: 1;
+        transform: scale(1);
+        pointer-events: auto;
+        animation: miniCardGlow 3.2s ease-in-out infinite alternate;
+      }
+
+      .card-mini:active {
+        transform: scale(0.96);
+        transition-duration: 0.12s;
+      }
+
+      .card-mini:focus-visible {
+        outline: 2px solid var(--gold-main);
+        outline-offset: 3px;
+      }
+
+      @keyframes miniCardGlow {
+        0% {
+          border-color: rgba(255, 224, 152, 0.34);
+          box-shadow: 0 14px 36px rgba(0, 4, 16, 0.48), 0 0 22px rgba(244, 204, 116, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+        }
+        100% {
+          border-color: rgba(255, 232, 174, 0.64);
+          box-shadow: 0 16px 40px rgba(0, 4, 16, 0.52), 0 0 34px rgba(244, 204, 116, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.26);
+        }
+      }
+
+      .card-mini-icon {
+        width: 40px;
+        height: 34px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        filter: drop-shadow(0 3px 8px rgba(244, 204, 116, 0.32));
+      }
+
+      .card-mini-icon svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      .card-mini-text {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 1px;
+      }
+
+      .card-mini-title {
+        font-family: var(--font-script);
+        font-size: 25px;
+        line-height: 1.05;
+        font-weight: 400;
+        background: linear-gradient(125deg, #fffaf0 0%, #f7d686 42%, #e2a84b 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .card-mini-sub {
+        font-size: 11.5px;
+        font-weight: 300;
+        line-height: 1.3;
+        color: rgba(232, 239, 250, 0.84);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .card-mini-sub strong {
+        font-weight: 500;
+        color: var(--gold-bright);
+      }
+
+      .card-mini-arrow {
+        width: 26px;
+        height: 26px;
+        flex-shrink: 0;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 224, 152, 0.36);
+        background: rgba(244, 204, 116, 0.12);
+        color: var(--gold-bright);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .card-mini-arrow svg {
+        width: 13px;
+        height: 13px;
       }
 
       .card-title {
@@ -1496,6 +1797,27 @@
       }
     }
 
+    @media (max-width: 960px) and (max-height: 620px) {
+      .card-popup-overlay .greeting-card {
+        padding: 18px 18px 16px;
+        border-radius: 22px;
+      }
+
+      .card-popup-overlay .card-title {
+        font-size: clamp(36px, 10vw, 46px);
+      }
+
+      .card-popup-overlay .card-message {
+        font-size: 13.2px;
+        line-height: 1.6;
+      }
+
+      .card-popup-overlay .card-sign {
+        margin-top: 10px;
+        padding-top: 9px;
+      }
+    }
+
     @media (max-height: 680px) and (min-width: 961px) {
       .stage {
         padding-top: 34px;
@@ -1519,6 +1841,8 @@
       .gift-aura,
       .open-btn::before,
       .greeting-card::after,
+      .card-mini::after,
+      .card-mini.is-in,
       .star-rays,
       .deer-bob,
       .santa-scarf,
@@ -1528,8 +1852,8 @@
       .swag-ornament-sway,
       .lantern-flame-pulse,
       .icicle-glint,
-      .held-star-float,
-      .held-star-rays,
+      .held-gift-float,
+      .held-gift-rays,
       .santa-hands-glow,
       .eq-bars span {
         animation: none !important;
@@ -2541,10 +2865,9 @@
             </g>
           </svg>
 
-          <!-- Santa Claus appears at the tree after return descent, clasping hands & raising a glowing star holding the viewer's name -->
+          <!-- Santa Claus appears at the tree after return descent, clasping hands & raising a glowing Christmas gift box -->
           <div class="santa-blessing" id="santaBlessing" aria-live="polite">
-            <button type="button" class="santa-blessing-close" id="santaBlessingClose" aria-label="Ẩn ông già Noel">×</button>
-            <svg viewBox="0 0 280 340" fill="none" role="img" aria-label="Ông già Noel chắp tay trước ngực nâng ngôi sao mang tên bạn">
+            <svg viewBox="0 0 280 340" fill="none" role="img" aria-label="Ông già Noel chắp tay trước ngực nâng hộp quà Giáng Sinh">
               <defs>
                 <radialGradient id="sbBackdropHalo" cx="50%" cy="46%" r="50%">
                   <stop offset="0%" stop-color="#ffe08f" stop-opacity="0.48" />
@@ -2591,18 +2914,28 @@
                   <stop offset="76%" stop-color="#eba93d" />
                   <stop offset="100%" stop-color="#bf7c1c" />
                 </linearGradient>
-                <radialGradient id="sbStarCore" cx="44%" cy="38%" r="62%">
-                  <stop offset="0%" stop-color="#fffef8" />
-                  <stop offset="65%" stop-color="#fff0c0" />
-                  <stop offset="100%" stop-color="#f4cb68" />
-                </radialGradient>
+                <linearGradient id="sbGiftBody" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#d42f4f" />
+                  <stop offset="52%" stop-color="#9e1933" />
+                  <stop offset="100%" stop-color="#600b1d" />
+                </linearGradient>
+                <linearGradient id="sbGiftLid" x1="0" y1="0" x2="1" y2="0.8">
+                  <stop offset="0%" stop-color="#e74060" />
+                  <stop offset="58%" stop-color="#b01f3b" />
+                  <stop offset="100%" stop-color="#700f23" />
+                </linearGradient>
+                <linearGradient id="sbGiftRibbon" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#fff4ca" />
+                  <stop offset="46%" stop-color="#ecc064" />
+                  <stop offset="100%" stop-color="#b07c29" />
+                </linearGradient>
               </defs>
 
-              <!-- Soft warm atmospheric halo behind Santa & star -->
+              <!-- Soft warm atmospheric halo behind Santa & gift box -->
               <ellipse cx="140" cy="186" rx="132" ry="152" fill="url(#sbBackdropHalo)" />
 
-              <!-- Gentle rising beam of warm starlight from Santa's clasped hands up to the star -->
-              <path class="santa-hands-glow" d="M114,264 L78,108 L202,108 L166,264 Z" fill="url(#sbBeamGrad)" />
+              <!-- Gentle rising beam of warm golden light from Santa's clasped hands up to the gift box -->
+              <path class="santa-hands-glow" d="M114,264 L70,126 L210,126 L166,264 Z" fill="url(#sbBeamGrad)" />
 
               <!-- Ground snow cushion shadow beneath Santa -->
               <ellipse cx="140" cy="331" rx="74" ry="10" fill="rgba(4, 12, 28, 0.45)" />
@@ -2683,35 +3016,64 @@
                 </g>
               </g>
 
-              <!-- ===== RADIANT FLOATING NAME STAR LIFTED ABOVE SANTA'S CLASPED HANDS ===== -->
-              <g transform="translate(140, 92)">
-                <g class="held-star-float">
-                  <!-- Warm ambient starlight halo -->
-                  <circle cx="0" cy="0" r="96" fill="url(#sbStarHalo)" />
+              <!-- ===== RADIANT FLOATING GIFT BOX LIFTED ABOVE SANTA'S CLASPED HANDS ===== -->
+              <g transform="translate(140, 78)">
+                <g class="held-gift-float">
+                  <!-- Warm ambient golden halo -->
+                  <circle cx="0" cy="4" r="98" fill="url(#sbStarHalo)" />
                   <!-- Gently spinning fine golden light beams -->
-                  <g class="held-star-rays">
-                    <line x1="0" y1="-92" x2="0" y2="92" stroke="rgba(255,242,196,0.48)" stroke-width="1.8" stroke-linecap="round" />
-                    <line x1="-92" y1="0" x2="92" y2="0" stroke="rgba(255,242,196,0.48)" stroke-width="1.8" stroke-linecap="round" />
-                    <line x1="-60" y1="-60" x2="60" y2="60" stroke="rgba(255,232,166,0.32)" stroke-width="1.3" stroke-linecap="round" />
-                    <line x1="60" y1="-60" x2="-60" y2="60" stroke="rgba(255,232,166,0.32)" stroke-width="1.3" stroke-linecap="round" />
+                  <g class="held-gift-rays">
+                    <line x1="0" y1="-82" x2="0" y2="90" stroke="rgba(255,242,196,0.44)" stroke-width="1.8" stroke-linecap="round" />
+                    <line x1="-92" y1="4" x2="92" y2="4" stroke="rgba(255,242,196,0.44)" stroke-width="1.8" stroke-linecap="round" />
+                    <line x1="-58" y1="-54" x2="58" y2="62" stroke="rgba(255,232,166,0.3)" stroke-width="1.3" stroke-linecap="round" />
+                    <line x1="58" y1="-54" x2="-58" y2="62" stroke="rgba(255,232,166,0.3)" stroke-width="1.3" stroke-linecap="round" />
                   </g>
-                  <!-- Plump outer radiant 8-point accent rays -->
-                  <polygon points="0,-78 14,-28 60,-46 28,-10 78,0 28,10 60,46 14,28 0,78 -14,28 -60,46 -28,10 -78,0 -28,-10 -60,-46 -14,-28" fill="#d99a32" opacity="0.88" />
-                  <!-- Main plump luxury 5-point Christmas Star -->
-                  <polygon points="0,-82 21,-26 80,-26 32,10 50,68 0,34 -50,68 -32,10 -80,-26 -21,-26" fill="url(#sbStarGold)" stroke="#fff7d6" stroke-width="1.6" stroke-linejoin="round" />
-                  <!-- Bright creamy-gold inner medallion so the viewer's name reads crystal clearly -->
-                  <circle cx="0" cy="-1" r="42" fill="url(#sbStarCore)" stroke="#e4a93e" stroke-width="1.5" />
-                  <circle cx="0" cy="-1" r="37.5" fill="none" stroke="rgba(182, 122, 34, 0.35)" stroke-width="0.9" stroke-dasharray="2.5 2.5" />
 
-                  <!-- Viewer's name rendered cleanly inside the star via JS -->
-                  <g id="santaStarNameGroup"></g>
+                  <!-- Soft shadow underneath floating gift box -->
+                  <ellipse cx="0" cy="60" rx="56" ry="7" fill="rgba(45, 16, 8, 0.28)" />
 
-                  <!-- Tiny sparkle gems orbiting around the star -->
-                  <path d="M-68,-44 l1.8,5 l5,1.8 l-5,1.8 l-1.8,5 l-1.8,-5 l-5,-1.8 l5,-1.8 z" fill="#fff9e0" opacity="0.92">
+                  <!-- Back sculpted gold bow loops -->
+                  <path d="M0,-36 C-18,-62 -46,-64 -46,-46 C-46,-34 -22,-32 0,-36 Z" fill="#c9963a" />
+                  <path d="M0,-36 C18,-62 46,-64 46,-46 C46,-34 22,-32 0,-36 Z" fill="#b9862d" />
+                  <!-- Front sculpted gold bow loops -->
+                  <path d="M0,-37 C-20,-70 -54,-66 -50,-46 C-47,-32 -22,-32 0,-37 Z" fill="url(#sbGiftRibbon)" stroke="#fff4cd" stroke-width="1" />
+                  <path d="M0,-37 C20,-70 54,-66 50,-46 C47,-32 22,-32 0,-37 Z" fill="url(#sbGiftRibbon)" stroke="#fff4cd" stroke-width="1" />
+                  <path d="M-20,-54 C-33,-57 -38,-49 -32,-42" stroke="rgba(255,255,255,0.58)" stroke-width="1.8" stroke-linecap="round" fill="none" />
+                  <path d="M20,-54 C33,-57 38,-49 32,-42" stroke="rgba(255,255,255,0.58)" stroke-width="1.8" stroke-linecap="round" fill="none" />
+                  <!-- Graceful ribbon tails draped slightly over the lid -->
+                  <path d="M-6,-36 C-18,-29 -28,-22 -34,-12 L-24,-14 C-19,-22 -12,-28 -2,-33 Z" fill="url(#sbGiftRibbon)" opacity="0.95" />
+                  <path d="M6,-36 C18,-29 28,-22 34,-12 L24,-14 C19,-22 12,-28 2,-33 Z" fill="url(#sbGiftRibbon)" opacity="0.95" />
+                  <!-- Center bow knot -->
+                  <rect x="-12" y="-47" width="24" height="16" rx="6" fill="url(#sbGiftRibbon)" stroke="#fff5d6" stroke-width="1" />
+
+                  <!-- Gift box body -->
+                  <rect x="-68" y="-17" width="136" height="72" rx="8" fill="url(#sbGiftBody)" stroke="rgba(255,223,176,0.45)" stroke-width="0.9" />
+                  <!-- Soft diagonal glossy sheen -->
+                  <path d="M-64,-15 L-18,-15 L-42,53 L-64,53 Z" fill="rgba(255,255,255,0.08)" />
+                  <!-- Horizontal & vertical gold satin ribbons on box body -->
+                  <rect x="-68" y="11" width="136" height="14" fill="url(#sbGiftRibbon)" />
+                  <rect x="-68" y="13" width="136" height="2.4" fill="rgba(255,252,235,0.4)" />
+                  <rect x="-11" y="-17" width="22" height="72" fill="url(#sbGiftRibbon)" />
+                  <rect x="-9" y="-17" width="3" height="72" fill="rgba(255,252,235,0.44)" />
+                  <!-- Subtle shadow directly under lid lip -->
+                  <rect x="-68" y="-17" width="136" height="9" fill="rgba(32,0,8,0.36)" />
+
+                  <!-- Gift box lid -->
+                  <rect x="-74" y="-36" width="148" height="22" rx="6" fill="url(#sbGiftLid)" stroke="rgba(255,223,176,0.5)" stroke-width="0.8" />
+                  <path d="M-70,-33.5 L70,-33.5" stroke="rgba(255,255,255,0.28)" stroke-width="1.4" stroke-linecap="round" />
+                  <!-- Vertical gold satin ribbon across lid -->
+                  <rect x="-11.5" y="-36" width="23" height="22" fill="url(#sbGiftRibbon)" />
+                  <rect x="-9.5" y="-36" width="3" height="22" fill="rgba(255,252,235,0.48)" />
+
+                  <!-- Tiny sparkle gems orbiting around the gift box -->
+                  <path d="M-78,-42 l1.8,5 l5,1.8 l-5,1.8 l-1.8,5 l-1.8,-5 l-5,-1.8 l5,-1.8 z" fill="#fff9e0" opacity="0.92">
                     <animate attributeName="opacity" values="0.25;1;0.25" dur="2.1s" repeatCount="indefinite" />
                   </path>
-                  <path d="M68,-38 l1.5,4.2 l4.2,1.5 l-4.2,1.5 l-1.5,4.2 l-1.5,-4.2 l-4.2,-1.5 l4.2,-1.5 z" fill="#fff4c8" opacity="0.85">
+                  <path d="M78,-36 l1.5,4.2 l4.2,1.5 l-4.2,1.5 l-1.5,4.2 l-1.5,-4.2 l-4.2,-1.5 l4.2,-1.5 z" fill="#fff4c8" opacity="0.85">
                     <animate attributeName="opacity" values="0.95;0.2;0.95" dur="2.6s" repeatCount="indefinite" />
+                  </path>
+                  <path d="M-76,34 l1.2,3.4 l3.4,1.2 l-3.4,1.2 l-1.2,3.4 l-1.2,-3.4 l-3.4,-1.2 l3.4,-1.2 z" fill="#fff6d4" opacity="0.8">
+                    <animate attributeName="opacity" values="0.2;0.95;0.2" dur="2.4s" repeatCount="indefinite" />
                   </path>
                 </g>
               </g>
@@ -2721,8 +3083,15 @@
       </div>
 
       <!-- Glassmorphism Greeting Card -->
-      <section class="card-column" aria-label="Lời chúc Giáng Sinh">
+      <section class="card-column" id="cardColumn" aria-label="Lời chúc Giáng Sinh">
         <article class="greeting-card" id="greetingCard">
+          <button type="button" class="card-close-btn" id="cardCloseBtn" aria-label="Đóng thiệp chúc mừng" title="Đóng thiệp">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+
           <span class="corner-filigree tl" aria-hidden="true"></span>
           <span class="corner-filigree tr" aria-hidden="true"></span>
           <span class="corner-filigree bl" aria-hidden="true"></span>
@@ -2743,7 +3112,7 @@
           </div>
 
           <div class="card-kicker">✦ Mùa Giáng Sinh An Lành · 2026 ✦</div>
-          <h1 class="card-title">Merry Christmas!</h1>
+          <h1 class="card-title" id="cardTitle">Merry Christmas!</h1>
           <p class="card-recipient">Gửi tặng <span class="recipient-name" id="cardRecipientName"></span></p>
 
           <div class="card-divider" aria-hidden="true">
@@ -2758,8 +3127,32 @@
           <p class="card-sign">— Gửi trọn yêu thương mùa Đông —</p>
           <p class="card-sub-hint">Chạm vào bầu trời hoặc cây thông để rắc thêm bụi sao ✨</p>
         </article>
+
+        <!-- Compact folded card shown below the tree on mobile after closing popup -->
+        <button type="button" class="card-mini" id="cardMiniBtn" aria-label="Mở lại thiệp chúc mừng Giáng Sinh">
+          <span class="card-mini-icon" aria-hidden="true">
+            <svg viewBox="0 0 44 36" fill="none">
+              <rect x="2" y="5" width="40" height="27" rx="5" fill="#13294f" stroke="#f4cc74" stroke-width="1.4" />
+              <path d="M4.5,7.5 L22,20.5 L39.5,7.5" stroke="#f4cc74" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.88" />
+              <circle cx="22" cy="19.5" r="4.6" fill="#c4233f" stroke="#ffe7a6" stroke-width="0.9" />
+              <path d="M22 16.4l.85 2.15 2.15.85-2.15.85-.85 2.15-.85-2.15-2.15-.85 2.15-.85z" fill="#fff3c8" />
+            </svg>
+          </span>
+          <span class="card-mini-text">
+            <span class="card-mini-title">Merry Christmas!</span>
+            <span class="card-mini-sub">Thiệp của <strong id="cardMiniName"></strong> · Chạm để mở</span>
+          </span>
+          <span class="card-mini-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="18 15 12 9 6 15" />
+            </svg>
+          </span>
+        </button>
       </section>
     </main>
+
+    <!-- Mobile greeting card popup overlay (above snow & corner controls) -->
+    <div class="card-popup-overlay" id="cardPopupOverlay" role="dialog" aria-modal="true" aria-labelledby="cardTitle" aria-hidden="true"></div>
 
     <!-- Subtle foreground snow bokeh layer -->
     <canvas id="fgSnowCanvas" aria-hidden="true"></canvas>
@@ -2790,15 +3183,18 @@
       const treeSvg = document.getElementById('treeSvg');
       const treeBox = document.getElementById('treeBox');
       const starTopper = document.getElementById('starTopper');
+      const cardColumn = document.getElementById('cardColumn');
+      const cardPopupOverlay = document.getElementById('cardPopupOverlay');
       const greetingCard = document.getElementById('greetingCard');
+      const cardCloseBtn = document.getElementById('cardCloseBtn');
+      const cardMiniBtn = document.getElementById('cardMiniBtn');
+      const cardMiniName = document.getElementById('cardMiniName');
       const cardRecipientName = document.getElementById('cardRecipientName');
       const cardMsgName = document.getElementById('cardMsgName');
       const cardMsgName2 = document.getElementById('cardMsgName2');
       const santaRig = document.getElementById('santaRig');
       const santaBannerSvg = document.getElementById('santaBannerSvg');
       const santaBlessing = document.getElementById('santaBlessing');
-      const santaBlessingClose = document.getElementById('santaBlessingClose');
-      const santaStarNameGroup = document.getElementById('santaStarNameGroup');
       const bannerGlowHalo = document.getElementById('bannerGlowHalo');
       const bannerCordTop = document.getElementById('bannerCordTop');
       const bannerCordBottom = document.getElementById('bannerCordBottom');
@@ -2829,6 +3225,7 @@
       const fgCtx = fgCanvas.getContext('2d', { alpha: true });
 
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const mobileMedia = window.matchMedia('(max-width: 960px)');
       const SVG_NS = 'http://www.w3.org/2000/svg';
 
       // ----- VIEWPORT STATE -----
@@ -2845,6 +3242,11 @@
       let isAnimating = false;
       let viewerName = '';
       let revealTimers = [];
+      let mobileCardState = 'hidden'; // 'hidden' | 'open' | 'closing' | 'collapsed'
+      let isMobileLayout = null;
+      let cardRevealTimer = null;
+      let cardCloseTimer = null;
+      let cardReopenRaf = 0;
       let starTrailActive = false;
       let starTrailStart = 0;
       let starTrailEnd = 0;
@@ -2872,6 +3274,7 @@
         progress: 0,
         duration: 13.5,
         nextLaunchAt: Infinity,
+        blessingHideTimer: null,
         lastTrailEmit: 0,
         lastBannerEmit: 0,
         lut: null,
@@ -2905,6 +3308,191 @@
         while (revealTimers.length) {
           window.clearTimeout(revealTimers.pop());
         }
+      }
+
+      function isMobileViewport() {
+        return mobileMedia.matches;
+      }
+
+      function clearCardTimers() {
+        if (cardRevealTimer) {
+          window.clearTimeout(cardRevealTimer);
+          cardRevealTimer = null;
+        }
+        if (cardCloseTimer) {
+          window.clearTimeout(cardCloseTimer);
+          cardCloseTimer = null;
+        }
+        if (cardReopenRaf) {
+          window.cancelAnimationFrame(cardReopenRaf);
+          cardReopenRaf = 0;
+        }
+      }
+
+      function resetCardInlineStyles() {
+        greetingCard.style.transition = '';
+        greetingCard.style.transform = '';
+        greetingCard.style.opacity = '';
+      }
+
+      function resetMobileCardUI() {
+        clearCardTimers();
+        resetCardInlineStyles();
+        mobileCardState = 'hidden';
+        cardPopupOverlay.classList.remove('is-open', 'is-closing');
+        cardPopupOverlay.setAttribute('aria-hidden', 'true');
+        greetingCard.classList.remove('is-in', 'is-closing', 'is-reopening');
+        cardMiniBtn.classList.remove('is-in');
+        document.body.classList.remove('card-popup-open');
+      }
+
+      function syncCardLayout() {
+        const mobile = isMobileViewport();
+        if (isMobileLayout === mobile) return;
+        isMobileLayout = mobile;
+
+        clearCardTimers();
+        resetCardInlineStyles();
+
+        if (mobile) {
+          const wasShowingOnDesktop = hasOpened && greetingCard.classList.contains('is-in');
+          cardPopupOverlay.appendChild(greetingCard);
+          cardPopupOverlay.classList.remove('is-open', 'is-closing');
+          cardPopupOverlay.setAttribute('aria-hidden', 'true');
+          greetingCard.classList.remove('is-in', 'is-closing', 'is-reopening');
+          document.body.classList.remove('card-popup-open');
+
+          if (wasShowingOnDesktop && santaState.phase === 'idle') {
+            mobileCardState = 'collapsed';
+            cardMiniBtn.classList.add('is-in');
+          } else {
+            mobileCardState = 'hidden';
+            cardMiniBtn.classList.remove('is-in');
+          }
+        } else {
+          cardColumn.insertBefore(greetingCard, cardMiniBtn);
+          cardPopupOverlay.classList.remove('is-open', 'is-closing');
+          cardPopupOverlay.setAttribute('aria-hidden', 'true');
+          greetingCard.classList.remove('is-closing', 'is-reopening');
+          cardMiniBtn.classList.remove('is-in');
+          document.body.classList.remove('card-popup-open');
+          mobileCardState = 'hidden';
+
+          if (hasOpened && !isAnimating) {
+            greetingCard.classList.add('is-in');
+          } else {
+            greetingCard.classList.remove('is-in');
+          }
+        }
+      }
+
+      function openMobileCardPopup({ fromMini = false } = {}) {
+        if (!hasOpened || !isMobileViewport()) return;
+        if (mobileCardState === 'open' || mobileCardState === 'closing') return;
+
+        clearCardTimers();
+        syncCardLayout();
+        if (greetingCard.parentElement !== cardPopupOverlay) {
+          cardPopupOverlay.appendChild(greetingCard);
+        }
+
+        const miniRect = fromMini ? cardMiniBtn.getBoundingClientRect() : null;
+
+        mobileCardState = 'open';
+        cardMiniBtn.classList.remove('is-in');
+        cardPopupOverlay.classList.remove('is-closing');
+        greetingCard.classList.remove('is-closing', 'is-in');
+        greetingCard.classList.toggle('is-reopening', fromMini);
+        cardPopupOverlay.scrollTop = 0;
+
+        resetCardInlineStyles();
+        cardPopupOverlay.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('card-popup-open');
+        cardPopupOverlay.classList.add('is-open');
+
+        if (fromMini && miniRect && miniRect.width > 0 && !reducedMotion) {
+          // Start smoothly from the mini card's position underneath the tree
+          const cardRect = greetingCard.getBoundingClientRect();
+          const dx = (miniRect.left + miniRect.width * 0.5) - (cardRect.left + cardRect.width * 0.5);
+          const dy = (miniRect.top + miniRect.height * 0.5) - (cardRect.top + cardRect.height * 0.5);
+          const sx = Math.max(0.32, Math.min(0.9, miniRect.width / Math.max(1, cardRect.width)));
+          const sy = Math.max(0.18, Math.min(0.5, miniRect.height / Math.max(1, cardRect.height)));
+          greetingCard.style.transition = 'none';
+          greetingCard.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`;
+          greetingCard.style.opacity = '0';
+          void greetingCard.offsetWidth;
+          spawnSparkleBurst(miniRect.left + miniRect.width * 0.5, miniRect.top + miniRect.height * 0.5, 16, 115, 'gold');
+          cardReopenRaf = window.requestAnimationFrame(() => {
+            cardReopenRaf = 0;
+            resetCardInlineStyles();
+            greetingCard.classList.add('is-in');
+          });
+        } else {
+          void greetingCard.offsetWidth;
+          if (!reducedMotion) {
+            spawnSparkleBurst(vw * 0.5, vh * 0.46, 20, 155, 'gold');
+          }
+          cardReopenRaf = window.requestAnimationFrame(() => {
+            cardReopenRaf = 0;
+            greetingCard.classList.add('is-in');
+          });
+        }
+      }
+
+      function closeMobileCardPopup() {
+        if (!isMobileViewport() || mobileCardState !== 'open') return;
+
+        clearCardTimers();
+        mobileCardState = 'closing';
+
+        if (cardCloseBtn === document.activeElement) {
+          cardCloseBtn.blur();
+        }
+
+        const cardRect = greetingCard.getBoundingClientRect();
+        const miniRect = cardMiniBtn.getBoundingClientRect();
+        const hasValidRects = cardRect.width > 0 && miniRect.width > 0;
+
+        cardPopupOverlay.classList.add('is-closing');
+        greetingCard.classList.add('is-closing');
+        greetingCard.classList.remove('is-reopening');
+
+        if (!reducedMotion && hasValidRects) {
+          const dx = (miniRect.left + miniRect.width * 0.5) - (cardRect.left + cardRect.width * 0.5);
+          const dy = (miniRect.top + miniRect.height * 0.5) - (cardRect.top + cardRect.height * 0.5);
+          const sx = Math.max(0.28, miniRect.width / cardRect.width);
+          const sy = Math.max(0.16, miniRect.height / cardRect.height);
+
+          greetingCard.style.transition =
+            'transform 0.52s cubic-bezier(0.32, 0.04, 0.24, 1), opacity 0.44s cubic-bezier(0.35, 0, 0.25, 1)';
+          greetingCard.style.transform =
+            `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`;
+          greetingCard.style.opacity = '0';
+
+          // Seamlessly bring up the mini card beneath the tree to catch the shrinking popup
+          cardRevealTimer = window.setTimeout(() => {
+            cardRevealTimer = null;
+            cardMiniBtn.classList.add('is-in');
+            const mcx = miniRect.left + miniRect.width * 0.5;
+            const mcy = miniRect.top + miniRect.height * 0.5;
+            spawnSparkleBurst(mcx, mcy, 18, 120, 'gold');
+          }, 240);
+        } else {
+          greetingCard.classList.remove('is-in');
+          cardMiniBtn.classList.add('is-in');
+        }
+
+        const finishDelay = reducedMotion ? 160 : 540;
+        cardCloseTimer = window.setTimeout(() => {
+          cardCloseTimer = null;
+          cardPopupOverlay.classList.remove('is-open', 'is-closing');
+          cardPopupOverlay.setAttribute('aria-hidden', 'true');
+          greetingCard.classList.remove('is-in', 'is-closing', 'is-reopening');
+          resetCardInlineStyles();
+          document.body.classList.remove('card-popup-open');
+          mobileCardState = 'collapsed';
+          cardMiniBtn.classList.add('is-in');
+        }, finishDelay);
       }
 
       function svgPointToScreen(svgX, svgY) {
@@ -3550,6 +4138,7 @@
         fgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
         santaBannerSvg.setAttribute('viewBox', `0 0 ${vw} ${vh}`);
+        syncCardLayout();
         if (viewerName) updateBannerMetrics();
         if (santaState.active) buildSantaFlightPath(santaState.dir);
 
@@ -3601,72 +4190,14 @@
         bannerTextPathShadow.textContent = label;
       }
 
-      function splitNameIntoTwoLines(name) {
-        const words = name.split(' ').filter(Boolean);
-        if (words.length <= 1) return [name];
-        let bestIdx = 1;
-        let bestDiff = Infinity;
-        for (let i = 1; i < words.length; i++) {
-          const a = words.slice(0, i).join(' ');
-          const b = words.slice(i).join(' ');
-          const diff = Math.abs(a.length - b.length);
-          if (diff < bestDiff) {
-            bestDiff = diff;
-            bestIdx = i;
-          }
-        }
-        return [words.slice(0, bestIdx).join(' '), words.slice(bestIdx).join(' ')];
-      }
-
-      function updateSantaStarName(name) {
-        if (!santaStarNameGroup) return;
-        santaStarNameGroup.innerHTML = '';
-        const clean = name || '';
-        if (!clean) return;
-
-        // Try crisp single line first if short enough; otherwise wrap gracefully into 2 balanced lines
-        const maxSingleW = 68;
-        const maxLineW = 66;
-        measureCtx.font = 'italic 600 18px "Cormorant Garamond", Georgia, serif';
-        const singleW = measureCtx.measureText(clean).width;
-        const lines = (singleW <= maxSingleW || !clean.includes(' '))
-          ? [clean]
-          : splitNameIntoTwoLines(clean);
-
-        let fontSize = lines.length === 1 ? 21 : 16.5;
-        const minFont = lines.length === 1 ? 10.5 : 10;
-        const targetW = lines.length === 1 ? maxSingleW : maxLineW;
-
-        for (let iter = 0; iter < 12; iter++) {
-          measureCtx.font = `italic 600 ${fontSize.toFixed(1)}px "Cormorant Garamond", Georgia, serif`;
-          const widest = Math.max(...lines.map((ln) => measureCtx.measureText(ln).width));
-          if (widest <= targetW || fontSize <= minFont) break;
-          fontSize = Math.max(minFont, fontSize - 0.8);
-        }
-
-        const lineHeight = fontSize * 1.16;
-        const startY = -1 + (fontSize * 0.32) - ((lines.length - 1) * lineHeight * 0.5);
-
-        lines.forEach((ln, idx) => {
-          const tEl = createSvg('text', {
-            x: '0',
-            y: (startY + idx * lineHeight).toFixed(1),
-            class: 'santa-star-name',
-            'font-size': fontSize.toFixed(1)
-          });
-          tEl.textContent = ln;
-          santaStarNameGroup.appendChild(tEl);
-        });
-      }
-
       function applyViewerName(name) {
         viewerName = name;
         cardRecipientName.textContent = name;
         cardMsgName.textContent = name;
         cardMsgName2.textContent = name;
+        if (cardMiniName) cardMiniName.textContent = name;
         document.title = `Merry Christmas, ${name}! — Thiệp Chúc Mừng Giáng Sinh`;
         updateBannerMetrics();
-        updateSantaStarName(name);
       }
 
       function showNameError(msg) {
@@ -3827,12 +4358,16 @@
       }
 
       function hideSantaBlessing() {
+        if (santaState.blessingHideTimer) {
+          window.clearTimeout(santaState.blessingHideTimer);
+          santaState.blessingHideTimer = null;
+        }
         if (santaBlessing) santaBlessing.classList.remove('is-in');
       }
 
       function showSantaBlessing() {
         if (!santaBlessing || !viewerName) return;
-        updateSantaStarName(viewerName);
+        hideSantaBlessing();
         const landPt = svgPointToScreen(320, 485);
         spawnSparkleBurst(landPt.x, landPt.y, 48, 210, 'gold');
         spawnSparkleBurst(landPt.x, landPt.y - 80, 26, 150, 'ice');
@@ -3841,6 +4376,18 @@
         santaState.phase = 'blessing';
         santaState.active = false;
         santaState.nextLaunchAt = Infinity;
+        santaState.blessingHideTimer = window.setTimeout(() => {
+          santaState.blessingHideTimer = null;
+          hideSantaBlessing();
+          if (santaState.phase === 'blessing') santaState.phase = 'idle';
+          if (hasOpened && isMobileViewport() && mobileCardState === 'hidden') {
+            if (cardRevealTimer) window.clearTimeout(cardRevealTimer);
+            cardRevealTimer = window.setTimeout(() => {
+              cardRevealTimer = null;
+              openMobileCardPopup({ fromMini: false });
+            }, reducedMotion ? 220 : 650);
+          }
+        }, 3000);
       }
 
       function launchSanta(direction = 1) {
@@ -3876,7 +4423,7 @@
             santaState.phase = 'pause';
             santaState.nextLaunchAt = nowMs + (reducedMotion ? 1600 : 950);
           } else {
-            // Arrived gently at the Christmas tree -> Santa clasps hands & raises the star with viewer's name!
+            // Arrived gently at the Christmas tree -> Santa clasps hands & raises the glowing Christmas gift box!
             showSantaBlessing();
           }
           return;
@@ -4234,7 +4781,7 @@
       // ----- REVEAL CHOREOGRAPHY -----
       function resetTreeVisuals() {
         mainStage.classList.remove('reveal-ground', 'reveal-trunk', 'reveal-lights');
-        greetingCard.classList.remove('is-in');
+        resetMobileCardUI();
 
         for (const el of tierEls) el.classList.remove('is-in', 'is-settled');
         for (const el of garlandEls) el.classList.remove('is-in');
@@ -4331,9 +4878,12 @@
           playStarChime();
         }, 3580);
 
-        // 9. Greeting card glides in + Santa starts his first majestic flyby
+        // 9. Greeting card glides in (desktop) + Santa starts his first majestic flyby
+        // On mobile, the greeting card opens as an animated popup right after Santa hides.
         schedule(() => {
-          greetingCard.classList.add('is-in');
+          if (!isMobileViewport()) {
+            greetingCard.classList.add('is-in');
+          }
           isAnimating = false;
         }, 3820);
 
@@ -4379,6 +4929,7 @@
 
       function reopenNamePrompt() {
         clearRevealTimers();
+        resetMobileCardUI();
         hideSanta();
         hideSantaBlessing();
         santaState.phase = 'idle';
@@ -4660,15 +5211,29 @@
         e.stopPropagation();
         replayExperience();
       });
-      santaBlessingClose.addEventListener('click', (e) => {
+      cardCloseBtn.addEventListener('click', (e) => {
         e.stopPropagation();
-        hideSantaBlessing();
+        closeMobileCardPopup();
+      });
+      cardMiniBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openMobileCardPopup({ fromMini: true });
+      });
+      cardPopupOverlay.addEventListener('click', (e) => {
+        if (e.target === cardPopupOverlay) {
+          closeMobileCardPopup();
+        }
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && isMobileViewport() && mobileCardState === 'open') {
+          closeMobileCardPopup();
+        }
       });
 
       // Click/tap anywhere on the starry scene or tree for delicate stardust burst
       sceneEl.addEventListener('pointerdown', (e) => {
         if (!hasOpened) return;
-        if (e.target.closest('button, .greeting-card')) return;
+        if (e.target.closest('button, .greeting-card, .card-popup-overlay, .card-mini')) return;
         spawnSparkleBurst(e.clientX, e.clientY, 18, 125, 'gold');
       });
 
@@ -4688,7 +5253,6 @@
         document.fonts.ready.then(() => {
           if (viewerName) {
             updateBannerMetrics();
-            updateSantaStarName(viewerName);
             if (santaState.active) buildSantaFlightPath(santaState.dir);
           }
         }).catch(() => {});
