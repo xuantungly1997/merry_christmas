@@ -134,21 +134,117 @@
       pointer-events: none;
     }
 
-    /* Distant winter horizon hills & pine silhouettes */
+    /* ===== MISTY PINE FOREST HORIZON ===== */
     .horizon-bg {
       position: absolute;
       left: 0;
       right: 0;
       bottom: 0;
-      height: clamp(115px, 24vh, 250px);
+      height: clamp(220px, 44vh, 430px);
       z-index: 2;
       pointer-events: none;
+      opacity: 0.78;
+      transition: opacity 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .scene.is-opened .horizon-bg {
+      opacity: 1;
     }
 
     .horizon-bg svg {
       width: 100%;
       height: 100%;
       display: block;
+    }
+
+    .forest-mist-a {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: mistDriftA 26s ease-in-out infinite alternate;
+    }
+
+    .forest-mist-b {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: mistDriftB 32s ease-in-out infinite alternate;
+    }
+
+    @keyframes mistDriftA {
+      0% { transform: translateX(-28px) scaleX(1.03); opacity: 0.68; }
+      100% { transform: translateX(32px) scaleX(1.08); opacity: 0.96; }
+    }
+
+    @keyframes mistDriftB {
+      0% { transform: translateX(26px) scaleX(1.06); opacity: 0.56; }
+      100% { transform: translateX(-30px) scaleX(1.02); opacity: 0.9; }
+    }
+
+    .forest-light-twinkle {
+      animation: forestLightGlow var(--fl-dur, 3.6s) ease-in-out var(--fl-del, 0s) infinite alternate;
+    }
+
+    @keyframes forestLightGlow {
+      0% { opacity: 0.24; }
+      100% { opacity: 0.92; }
+    }
+
+    /* ===== INNER-PAGE CORNER PINE & FAIRY-LIGHT SWAGS ===== */
+    .corner-swag {
+      position: fixed;
+      top: 0;
+      width: clamp(190px, 24vw, 330px);
+      height: auto;
+      z-index: 5;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(-20px);
+      transition: opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.35s, transform 1.25s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
+      filter: drop-shadow(0 8px 18px rgba(0, 4, 16, 0.5));
+    }
+
+    .corner-swag.left { left: -6px; }
+    .corner-swag.right { right: -6px; transform: translateY(-20px) scaleX(-1); }
+
+    .scene.is-opened .corner-swag.left {
+      opacity: 0.95;
+      transform: translateY(0);
+    }
+
+    .scene.is-opened .corner-swag.right {
+      opacity: 0.92;
+      transform: translateY(0) scaleX(-1);
+    }
+
+    .swag-ornament-sway {
+      transform-box: fill-box;
+      transform-origin: 50% 0%;
+      animation: swagSway var(--sw-dur, 4.4s) ease-in-out var(--sw-del, 0s) infinite alternate;
+    }
+
+    @keyframes swagSway {
+      0% { transform: rotate(-3.5deg); }
+      100% { transform: rotate(3.5deg); }
+    }
+
+    .lantern-flame-pulse {
+      transform-box: fill-box;
+      transform-origin: 50% 85%;
+      animation: flameFlicker 1.9s ease-in-out infinite alternate;
+    }
+
+    @keyframes flameFlicker {
+      0% { transform: scaleY(0.92) scaleX(0.96); opacity: 0.85; }
+      50% { transform: scaleY(1.06) scaleX(1.02); opacity: 1; }
+      100% { transform: scaleY(0.97) scaleX(1.04); opacity: 0.9; }
+    }
+
+    .icicle-glint {
+      animation: icicleTwinkle var(--ic-dur, 3.2s) ease-in-out var(--ic-del, 0s) infinite alternate;
+    }
+
+    @keyframes icicleTwinkle {
+      0% { opacity: 0.38; }
+      100% { opacity: 0.95; }
     }
 
     /* Canvases */
@@ -170,7 +266,7 @@
       inset: 0;
       width: 100%;
       height: 100%;
-      z-index: 6;
+      z-index: 11;
       pointer-events: none;
       opacity: 0;
       overflow: visible;
@@ -190,12 +286,106 @@
       left: 0;
       width: clamp(210px, 24vw, 340px);
       height: auto;
-      z-index: 7;
+      z-index: 12;
       pointer-events: none;
       opacity: 0;
       transform-origin: 55% 58%;
       will-change: transform, opacity;
       filter: drop-shadow(0 0 10px rgba(255, 224, 150, 0.65)) drop-shadow(0 0 24px rgba(244, 198, 108, 0.3));
+    }
+
+    /* ===== SANTA BLESSING AT THE TREE (CLASPS HANDS & RAISES NAME STAR) ===== */
+    .santa-blessing {
+      position: absolute;
+      left: 50%;
+      bottom: 1%;
+      width: min(56%, 315px);
+      aspect-ratio: 280 / 340;
+      z-index: 12;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(-50%, 34px) scale(0.76);
+      transform-origin: 50% 82%;
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 1.05s cubic-bezier(0.18, 0.98, 0.3, 1.06);
+      filter: drop-shadow(0 12px 26px rgba(0, 4, 16, 0.56));
+    }
+
+    .santa-blessing.is-in {
+      opacity: 1;
+      transform: translate(-50%, 0) scale(1);
+    }
+
+    .santa-blessing svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+
+    .held-star-float {
+      transform-box: fill-box;
+      transform-origin: 50% 50%;
+      animation: heldStarFloat 3.4s ease-in-out infinite alternate;
+    }
+
+    @keyframes heldStarFloat {
+      0% { transform: translateY(3px) scale(0.98); }
+      100% { transform: translateY(-6px) scale(1.03); }
+    }
+
+    .held-star-rays {
+      transform-box: fill-box;
+      transform-origin: 50% 50%;
+      animation: slowSpin 26s linear infinite;
+    }
+
+    .santa-hands-glow {
+      animation: handsGlowPulse 2.6s ease-in-out infinite alternate;
+    }
+
+    @keyframes handsGlowPulse {
+      0% { opacity: 0.45; }
+      100% { opacity: 0.92; }
+    }
+
+    .santa-star-name {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 600;
+      fill: #6f0f24;
+      text-anchor: middle;
+    }
+
+    .santa-blessing-close {
+      position: absolute;
+      top: 4%;
+      right: 4%;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 228, 164, 0.48);
+      background: rgba(8, 18, 38, 0.68);
+      color: #fff2cf;
+      font-size: 16px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease, transform 0.2s ease, background 0.2s ease;
+    }
+
+    .santa-blessing.is-in .santa-blessing-close {
+      opacity: 0.72;
+      pointer-events: auto;
+    }
+
+    .santa-blessing-close:hover {
+      opacity: 1 !important;
+      background: rgba(24, 42, 78, 0.88);
+      transform: scale(1.08);
     }
 
     #santaRig svg {
@@ -644,17 +834,17 @@
       width: 100%;
       height: 100%;
       min-height: 100dvh;
-      max-width: 1280px;
+      max-width: 1420px;
       margin: 0 auto;
       padding:
-        max(52px, env(safe-area-inset-top) + 46px)
-        clamp(16px, 4vw, 56px)
-        max(18px, env(safe-area-inset-bottom) + 14px);
+        max(46px, env(safe-area-inset-top) + 38px)
+        clamp(14px, 3.4vw, 52px)
+        max(12px, env(safe-area-inset-bottom) + 8px);
       display: grid;
-      grid-template-columns: minmax(340px, 1.12fr) minmax(320px, 0.88fr);
+      grid-template-columns: minmax(420px, 1.32fr) minmax(320px, 0.78fr);
       align-items: center;
       justify-items: center;
-      gap: clamp(18px, 4vw, 52px);
+      gap: clamp(14px, 3vw, 44px);
       pointer-events: none;
       opacity: 0;
       transition: opacity 0.6s ease;
@@ -672,14 +862,14 @@
       display: flex;
       align-items: flex-end;
       justify-content: center;
-      padding-top: clamp(16px, 6vh, 66px);
+      padding-top: clamp(4px, 1.8vh, 22px);
       pointer-events: none;
     }
 
     .tree-box {
       position: relative;
-      width: min(100%, 540px);
-      max-height: min(79dvh, 690px);
+      width: min(100%, 690px);
+      max-height: min(88dvh, 800px);
       aspect-ratio: 640 / 720;
       display: flex;
       align-items: flex-end;
@@ -1007,6 +1197,27 @@
       pointer-events: auto;
     }
 
+    /* Delicate inner foil-stamped double frame */
+    .greeting-card::before {
+      content: '';
+      position: absolute;
+      inset: 8px;
+      border-radius: 21px;
+      border: 1px solid rgba(255, 228, 166, 0.16);
+      pointer-events: none;
+    }
+
+    .card-crest {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: -6px auto 6px;
+      width: 68px;
+      height: 24px;
+      opacity: 0.92;
+      filter: drop-shadow(0 0 10px rgba(244, 204, 116, 0.28));
+    }
+
     /* Subtle glass diagonal shimmer */
     .greeting-card::after {
       content: '';
@@ -1185,14 +1396,22 @@
       }
 
       .tree-column {
-        padding-top: clamp(24px, 5vh, 48px);
+        padding-top: clamp(10px, 2.5vh, 26px);
         height: auto;
         align-items: center;
       }
 
       .tree-box {
-        width: min(86vw, 390px);
-        max-height: 50dvh;
+        width: min(94vw, 450px);
+        max-height: 58dvh;
+      }
+
+      .horizon-bg {
+        height: clamp(220px, 42vh, 390px);
+      }
+
+      .corner-swag {
+        width: clamp(135px, 34vw, 195px);
       }
 
       .greeting-card {
@@ -1221,6 +1440,11 @@
 
       #santaRig {
         width: clamp(168px, 42vw, 240px);
+      }
+
+      .santa-blessing {
+        width: min(64%, 225px);
+        bottom: 0%;
       }
 
       .moon {
@@ -1274,12 +1498,12 @@
 
     @media (max-height: 680px) and (min-width: 961px) {
       .stage {
-        padding-top: 40px;
-        padding-bottom: 10px;
+        padding-top: 34px;
+        padding-bottom: 6px;
       }
 
       .tree-box {
-        max-height: 82dvh;
+        max-height: 89dvh;
       }
 
       .greeting-card {
@@ -1298,6 +1522,15 @@
       .star-rays,
       .deer-bob,
       .santa-scarf,
+      .forest-mist-a,
+      .forest-mist-b,
+      .forest-light-twinkle,
+      .swag-ornament-sway,
+      .lantern-flame-pulse,
+      .icicle-glint,
+      .held-star-float,
+      .held-star-rays,
+      .santa-hands-glow,
       .eq-bars span {
         animation: none !important;
       }
@@ -1335,39 +1568,167 @@
       </svg>
     </div>
 
-    <!-- Distant winter valley & treeline -->
+    <!-- Multi-layered misty miniature pine forest panorama behind the hero tree -->
     <div class="horizon-bg" aria-hidden="true">
-      <svg viewBox="0 0 1440 240" preserveAspectRatio="none">
+      <svg id="forestSvg" viewBox="0 0 1440 360" preserveAspectRatio="xMidYMax slice">
         <defs>
+          <linearGradient id="hillFar" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#112f59" stop-opacity="0.72" />
+            <stop offset="100%" stop-color="#071731" stop-opacity="0.96" />
+          </linearGradient>
           <linearGradient id="hillBack" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#0b2042" stop-opacity="0.72" />
-            <stop offset="100%" stop-color="#061229" />
+            <stop offset="0%" stop-color="#0d264b" stop-opacity="0.86" />
+            <stop offset="100%" stop-color="#051124" />
           </linearGradient>
           <linearGradient id="hillMid" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#102b52" stop-opacity="0.88" />
-            <stop offset="100%" stop-color="#081833" />
+            <stop offset="0%" stop-color="#12315c" stop-opacity="0.94" />
+            <stop offset="55%" stop-color="#091c3a" />
+            <stop offset="100%" stop-color="#061228" />
+          </linearGradient>
+          <linearGradient id="mistVeilBack" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="rgba(160, 206, 245, 0)" />
+            <stop offset="48%" stop-color="rgba(128, 184, 232, 0.22)" />
+            <stop offset="78%" stop-color="rgba(154, 208, 242, 0.34)" />
+            <stop offset="100%" stop-color="rgba(26, 62, 108, 0.14)" />
+          </linearGradient>
+          <linearGradient id="mistVeilMid" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="rgba(148, 204, 238, 0)" />
+            <stop offset="54%" stop-color="rgba(166, 214, 246, 0.24)" />
+            <stop offset="84%" stop-color="rgba(104, 168, 216, 0.2)" />
+            <stop offset="100%" stop-color="rgba(12, 34, 68, 0)" />
           </linearGradient>
           <linearGradient id="snowRidge" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="rgba(205, 226, 252, 0.34)" />
+            <stop offset="0%" stop-color="rgba(218, 236, 255, 0.36)" />
             <stop offset="100%" stop-color="rgba(16, 40, 76, 0)" />
           </linearGradient>
+          <radialGradient id="forestGlowWarm" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#ffe7a6" stop-opacity="0.95" />
+            <stop offset="42%" stop-color="#f2b857" stop-opacity="0.42" />
+            <stop offset="100%" stop-color="#f2b857" stop-opacity="0" />
+          </radialGradient>
+          <radialGradient id="treeForestBacklight" cx="35%" cy="76%" r="32%">
+            <stop offset="0%" stop-color="rgba(96, 178, 214, 0.22)" />
+            <stop offset="52%" stop-color="rgba(56, 128, 178, 0.1)" />
+            <stop offset="100%" stop-color="rgba(12, 32, 62, 0)" />
+          </radialGradient>
+          <!-- Static soft blur filters applied once to distant background pine groups for dreamy depth -->
+          <filter id="mistBlurFar" x="-8%" y="-8%" width="116%" height="116%">
+            <feGaussianBlur stdDeviation="2.1" />
+          </filter>
+          <filter id="mistBlurMid" x="-6%" y="-6%" width="112%" height="112%">
+            <feGaussianBlur stdDeviation="0.95" />
+          </filter>
         </defs>
-        <path d="M0,158 Q220,98 460,136 T980,118 Q1210,92 1440,148 L1440,240 L0,240 Z" fill="url(#hillBack)" />
-        <path d="M0,158 Q220,98 460,136 T980,118 Q1210,92 1440,148" fill="none" stroke="rgba(196,220,255,0.16)" stroke-width="2" />
-        <!-- Soft distant pine silhouettes -->
-        <g fill="#081a38" opacity="0.85">
-          <path d="M58,195 l11,-34 l-6,0 l10,-28 l-5,0 l8,-22 l8,22 l-5,0 l10,28 l-6,0 l11,34 z" />
-          <path d="M96,202 l9,-26 l-5,0 l8,-22 l-4,0 l6,-17 l6,17 l-4,0 l8,22 l-5,0 l9,26 z" />
-          <path d="M132,198 l12,-38 l-6,0 l10,-30 l-5,0 l8,-24 l8,24 l-5,0 l10,30 l-6,0 l12,38 z" />
-          <path d="M1198,200 l10,-30 l-5,0 l9,-24 l-4,0 l7,-20 l7,20 l-4,0 l9,24 l-5,0 l10,30 z" />
-          <path d="M1238,196 l13,-40 l-7,0 l11,-32 l-6,0 l9,-25 l9,25 l-6,0 l11,32 l-7,0 l13,40 z" />
-          <path d="M1292,202 l9,-28 l-5,0 l8,-22 l-4,0 l6,-18 l6,18 l-4,0 l8,22 l-5,0 l9,28 z" />
-          <path d="M1344,198 l11,-36 l-6,0 l9,-28 l-5,0 l8,-22 l8,22 l-5,0 l9,28 l-6,0 l11,36 z" />
+
+        <!-- Soft atmospheric backlight behind the forest & hero tree -->
+        <rect x="0" y="0" width="1440" height="360" fill="url(#treeForestBacklight)" />
+
+        <!-- Far rolling snow mountains -->
+        <path d="M0,248 Q190,164 410,206 T880,188 Q1160,152 1440,226 L1440,360 L0,360 Z" fill="url(#hillFar)" />
+        <path d="M0,248 Q190,164 410,206 T880,188 Q1160,152 1440,226" fill="none" stroke="rgba(196,224,255,0.16)" stroke-width="1.8" />
+
+        <!-- Layer 1: Distant misty pine forest (softly blurred & cool-toned) -->
+        <g id="forestFar" filter="url(#mistBlurFar)" opacity="0.62"></g>
+
+        <!-- Drifting atmospheric mist veil between far & mid forest -->
+        <g class="forest-mist-a">
+          <ellipse cx="420" cy="248" rx="460" ry="62" fill="url(#mistVeilBack)" />
+          <ellipse cx="1060" cy="238" rx="440" ry="56" fill="url(#mistVeilBack)" />
         </g>
-        <path d="M0,188 Q280,148 560,174 T1120,162 Q1295,148 1440,180 L1440,240 L0,240 Z" fill="url(#hillMid)" />
-        <path d="M0,188 Q280,148 560,174 T1120,162 Q1295,148 1440,180 L1440,206 Q1295,176 1120,190 T560,202 Q280,176 0,214 Z" fill="url(#snowRidge)" />
+
+        <!-- Mid rolling hill ridge -->
+        <path d="M0,278 Q250,218 510,250 T1030,234 Q1260,208 1440,262 L1440,360 L0,360 Z" fill="url(#hillBack)" />
+        <path d="M0,278 Q250,218 510,250 T1030,234 Q1260,208 1440,262" fill="none" stroke="rgba(210,232,255,0.22)" stroke-width="1.8" />
+
+        <!-- Layer 2: Mid-distance dreamy miniature pine forest (clustered behind hero tree & horizon) -->
+        <g id="forestMid" filter="url(#mistBlurMid)" opacity="0.82"></g>
+
+        <!-- Tiny twinkling warm woodland lights peeking through the misty pines -->
+        <g id="forestLights"></g>
+
+        <!-- Second delicate drifting fog veil wrapping the lower trunks -->
+        <g class="forest-mist-b">
+          <rect x="-80" y="218" width="1600" height="128" fill="url(#mistVeilMid)" />
+        </g>
+
+        <!-- Layer 3: Closer subtle pine silhouettes framing left/right lower edges -->
+        <g id="forestNear" opacity="0.9"></g>
+
+        <!-- Plush foreground snowy slope -->
+        <path d="M0,312 Q300,272 600,298 T1180,286 Q1330,274 1440,304 L1440,360 L0,360 Z" fill="url(#hillMid)" />
+        <path d="M0,312 Q300,272 600,298 T1180,286 Q1330,274 1440,304 L1440,332 Q1330,302 1180,314 T600,326 Q300,300 0,338 Z" fill="url(#snowRidge)" />
       </svg>
     </div>
+
+    <!-- Decorative pine-and-fairy-light swags framing top corners of the inside page -->
+    <svg class="corner-swag left" viewBox="0 0 320 120" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="swagPine" x1="0" y1="0" x2="1" y2="0.4">
+          <stop offset="0%" stop-color="#0b3b2e" />
+          <stop offset="55%" stop-color="#19614b" />
+          <stop offset="100%" stop-color="#0f4234" />
+        </linearGradient>
+        <radialGradient id="swagBulbHalo" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#fff9db" stop-opacity="1" />
+          <stop offset="35%" stop-color="#ffd164" stop-opacity="0.72" />
+          <stop offset="100%" stop-color="#ffaa2b" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <!-- Graceful pine branch silhouette -->
+      <path d="M-8,8 C52,22 108,42 184,32 C230,26 270,12 316,0" stroke="#08241d" stroke-width="11" stroke-linecap="round" opacity="0.7" />
+      <path d="M-8,4 C30,44 74,40 102,24 C122,52 162,56 196,34 C228,44 268,30 314,0 L300,-6 L-12,-6 Z" fill="url(#swagPine)" />
+      <path d="M-6,12 C34,28 84,50 156,42 C216,36 266,22 308,4" stroke="#8fd8c2" stroke-width="1.2" opacity="0.32" fill="none" />
+      <!-- Draped gold bead wire -->
+      <path d="M0,18 Q68,58 148,34 Q228,12 302,10" stroke="url(#garlandGold)" stroke-width="1.6" fill="none" opacity="0.86" />
+      <!-- Dangling ornaments -->
+      <g class="swag-ornament-sway" style="--sw-dur:4.1s;--sw-del:-0.4s;">
+        <line x1="68" y1="36" x2="68" y2="62" stroke="#f0c86d" stroke-width="1" />
+        <rect x="65.5" y="61" width="5" height="3.2" rx="0.8" fill="#ffe6a0" />
+        <circle cx="68" cy="72" r="8.5" fill="url(#baubleRed)" />
+        <ellipse cx="65.2" cy="69" rx="2.2" ry="1.3" transform="rotate(-32 65.2 69)" fill="rgba(255,255,255,0.75)" />
+      </g>
+      <g class="swag-ornament-sway" style="--sw-dur:4.9s;--sw-del:-1.5s;">
+        <line x1="146" y1="34" x2="146" y2="54" stroke="#f0c86d" stroke-width="1" />
+        <rect x="143.5" y="53" width="5" height="3" rx="0.8" fill="#ffe6a0" />
+        <circle cx="146" cy="62.5" r="7" fill="url(#baubleGold)" />
+        <ellipse cx="143.6" cy="60" rx="1.8" ry="1.1" transform="rotate(-32 143.6 60)" fill="rgba(255,255,255,0.78)" />
+      </g>
+      <!-- Tiny holly berry clusters -->
+      <g fill="#d62c4a">
+        <circle cx="28" cy="20" r="2.6" />
+        <circle cx="33.5" cy="22" r="2.3" />
+        <circle cx="30" cy="25.5" r="2.2" />
+        <circle cx="114" cy="28" r="2.4" />
+        <circle cx="119" cy="31" r="2.1" />
+        <circle cx="212" cy="22" r="2.2" />
+      </g>
+      <!-- Soft twinkling warm fairy bulbs -->
+      <g class="forest-light-twinkle" style="--fl-dur:2.4s;--fl-del:-0.2s;"><circle cx="20" cy="28" r="9" fill="url(#swagBulbHalo)" /><circle cx="20" cy="28" r="2" fill="#fffbe2" /></g>
+      <g class="forest-light-twinkle" style="--fl-dur:1.9s;--fl-del:-1.1s;"><circle cx="96" cy="41" r="9.5" fill="url(#swagBulbHalo)" /><circle cx="96" cy="41" r="2.1" fill="#fffbe2" /></g>
+      <g class="forest-light-twinkle" style="--fl-dur:2.8s;--fl-del:-0.7s;"><circle cx="182" cy="29" r="8.5" fill="url(#swagBulbHalo)" /><circle cx="182" cy="29" r="1.9" fill="#fffbe2" /></g>
+      <g class="forest-light-twinkle" style="--fl-dur:2.2s;--fl-del:-1.6s;"><circle cx="256" cy="15" r="7.5" fill="url(#swagBulbHalo)" /><circle cx="256" cy="15" r="1.7" fill="#fffbe2" /></g>
+    </svg>
+
+    <svg class="corner-swag right" viewBox="0 0 320 120" fill="none" aria-hidden="true">
+      <path d="M-8,8 C52,22 108,42 184,32 C230,26 270,12 316,0" stroke="#08241d" stroke-width="11" stroke-linecap="round" opacity="0.7" />
+      <path d="M-8,4 C30,44 74,40 102,24 C122,52 162,56 196,34 C228,44 268,30 314,0 L300,-6 L-12,-6 Z" fill="url(#swagPine)" />
+      <path d="M-6,12 C34,28 84,50 156,42 C216,36 266,22 308,4" stroke="#8fd8c2" stroke-width="1.2" opacity="0.32" fill="none" />
+      <path d="M0,18 Q68,58 148,34 Q228,12 302,10" stroke="url(#garlandGold)" stroke-width="1.6" fill="none" opacity="0.86" />
+      <g class="swag-ornament-sway" style="--sw-dur:4.6s;--sw-del:-0.9s;">
+        <line x1="76" y1="36" x2="76" y2="64" stroke="#f0c86d" stroke-width="1" />
+        <rect x="73.5" y="63" width="5" height="3.2" rx="0.8" fill="#ffe6a0" />
+        <circle cx="76" cy="74" r="8" fill="url(#baubleJade)" />
+        <ellipse cx="73.4" cy="71" rx="2" ry="1.2" transform="rotate(-32 73.4 71)" fill="rgba(255,255,255,0.75)" />
+      </g>
+      <g fill="#d62c4a">
+        <circle cx="34" cy="22" r="2.4" />
+        <circle cx="39" cy="25" r="2.1" />
+        <circle cx="132" cy="30" r="2.2" />
+      </g>
+      <g class="forest-light-twinkle" style="--fl-dur:2.6s;--fl-del:-0.8s;"><circle cx="46" cy="36" r="8.5" fill="url(#swagBulbHalo)" /><circle cx="46" cy="36" r="1.9" fill="#fffbe2" /></g>
+      <g class="forest-light-twinkle" style="--fl-dur:2.1s;--fl-del:-1.4s;"><circle cx="164" cy="30" r="8.5" fill="url(#swagBulbHalo)" /><circle cx="164" cy="30" r="1.9" fill="#fffbe2" /></g>
+      <g class="forest-light-twinkle" style="--fl-dur:2.9s;--fl-del:-0.3s;"><circle cx="242" cy="18" r="7.5" fill="url(#swagBulbHalo)" /><circle cx="242" cy="18" r="1.7" fill="#fffbe2" /></g>
+    </svg>
 
     <div class="foreground-snow-edge" aria-hidden="true"></div>
 
@@ -1862,6 +2223,19 @@
                 <stop offset="100%" stop-color="#f2a93b" stop-opacity="0" />
               </radialGradient>
 
+              <!-- Cozy vintage lantern glow & crystal icicle gradients -->
+              <radialGradient id="lanternGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#fff8d6" stop-opacity="0.96" />
+                <stop offset="30%" stop-color="#ffca61" stop-opacity="0.52" />
+                <stop offset="68%" stop-color="#e8942e" stop-opacity="0.16" />
+                <stop offset="100%" stop-color="#e8942e" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="icicleGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f0f8ff" stop-opacity="0.92" />
+                <stop offset="55%" stop-color="#b8e4ff" stop-opacity="0.72" />
+                <stop offset="100%" stop-color="#fff4cc" stop-opacity="0.28" />
+              </linearGradient>
+
               <!-- Gift wrap gradients under tree -->
               <linearGradient id="giftRuby" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0%" stop-color="#c92948" />
@@ -1998,15 +2372,43 @@
             <!-- Subtle dark fairy-light wire curves -->
             <g id="wireLayer"></g>
 
-            <!-- Velvet bows & glossy ornaments layer (generated cleanly by JS) -->
+            <!-- Hanging crystal icicles, mini gold stars, velvet bows & glossy ornaments -->
+            <g id="iciclesLayer"></g>
             <g id="ornamentsLayer"></g>
+            <g id="charmsLayer"></g>
             <g id="bowsLayer"></g>
 
             <!-- Blinking LED fairy lights layer (generated cleanly along curves by JS) -->
             <g id="lightsLayer"></g>
 
-            <!-- ===== GIFT BOXES UNDER THE TREE (outer <g> handles position so CSS .gift-under transform never overrides it!) ===== -->
+            <!-- ===== GIFT BOXES & WINTER LANTERN UNDER THE TREE ===== -->
             <g id="giftsLayer">
+              <!-- Warm glowing vintage Christmas lantern on left snowbank -->
+              <g transform="translate(66, 534)">
+                <g class="gift-under">
+                  <ellipse cx="24" cy="84" rx="22" ry="5.5" fill="rgba(4,12,28,0.44)" />
+                  <ellipse class="tree-reflect-pulse" cx="24" cy="82" rx="46" ry="13" fill="url(#lanternGlow)" opacity="0.65" />
+                  <circle cx="24" cy="52" r="46" fill="url(#lanternGlow)" opacity="0.62" />
+                  <!-- Brass ring & cap -->
+                  <circle cx="24" cy="14" r="5" stroke="#d8ab54" stroke-width="2" fill="none" />
+                  <path d="M12,28 L24,18 L36,28 Z" fill="#32241b" stroke="#c89a45" stroke-width="1.2" stroke-linejoin="round" />
+                  <path d="M13,26 C18,22 24,20 29,22 C33,23 35,25 35,27" stroke="#eaf4ff" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.72" />
+                  <!-- Glass housing & warm candle core -->
+                  <rect x="13" y="29" width="22" height="44" rx="3" fill="rgba(255, 224, 138, 0.36)" stroke="#c89a45" stroke-width="1.8" />
+                  <line x1="20" y1="29" x2="20" y2="73" stroke="#7d5924" stroke-width="1.1" />
+                  <line x1="28" y1="29" x2="28" y2="73" stroke="#7d5924" stroke-width="1.1" />
+                  <!-- Candle & flickering flame -->
+                  <rect x="20.5" y="57" width="7" height="14" rx="1.2" fill="#fff7e2" />
+                  <g class="lantern-flame-pulse">
+                    <path d="M24,42 C27,48 28.5,52 24,57 C19.5,52 21,48 24,42 Z" fill="#ffb845" />
+                    <path d="M24,47 C25.6,50.5 26.2,53 24,55.5 C21.8,53 22.4,50.5 24,47 Z" fill="#fffef2" />
+                  </g>
+                  <!-- Lantern base -->
+                  <rect x="9" y="72" width="30" height="8" rx="2.5" fill="#2d2018" stroke="#c89a45" stroke-width="1.1" />
+                  <rect x="11" y="79" width="26" height="4" rx="1.5" fill="#1e1510" />
+                </g>
+              </g>
+
               <!-- Far left: Navy & silver gift -->
               <g transform="translate(132, 566)">
                 <g class="gift-under">
@@ -2095,6 +2497,18 @@
                   <path d="M30,9 C21,-1 12,3 17,9 Z M30,9 C39,-1 48,3 43,9 Z" fill="#fff2db" />
                 </g>
               </g>
+
+              <!-- Outer far right: Mini emerald jewel gift -->
+              <g transform="translate(510, 588)">
+                <g class="gift-under">
+                  <ellipse cx="22" cy="36" rx="24" ry="5.5" fill="rgba(4,12,28,0.42)" />
+                  <rect x="3" y="11" width="38" height="25" rx="3.5" fill="url(#giftEmerald)" />
+                  <rect x="18" y="11" width="8" height="25" fill="url(#garlandGold)" />
+                  <rect x="0" y="6" width="44" height="7.5" rx="2.5" fill="#2aa384" />
+                  <rect x="17.5" y="6" width="9" height="7.5" fill="url(#garlandGold)" />
+                  <path d="M22,6 C15,-1.5 8,2 12,6 Z M22,6 C29,-1.5 36,2 32,6 Z" fill="url(#bowGold)" />
+                </g>
+              </g>
             </g>
 
             <!-- ===== RADIANT STAR TOPPER (outer <g> positions at apex (320,80); inner .star-rig animates cleanly!) ===== -->
@@ -2126,6 +2540,183 @@
               </g>
             </g>
           </svg>
+
+          <!-- Santa Claus appears at the tree after return descent, clasping hands & raising a glowing star holding the viewer's name -->
+          <div class="santa-blessing" id="santaBlessing" aria-live="polite">
+            <button type="button" class="santa-blessing-close" id="santaBlessingClose" aria-label="Ẩn ông già Noel">×</button>
+            <svg viewBox="0 0 280 340" fill="none" role="img" aria-label="Ông già Noel chắp tay trước ngực nâng ngôi sao mang tên bạn">
+              <defs>
+                <radialGradient id="sbBackdropHalo" cx="50%" cy="46%" r="50%">
+                  <stop offset="0%" stop-color="#ffe08f" stop-opacity="0.48" />
+                  <stop offset="45%" stop-color="#f2aa41" stop-opacity="0.2" />
+                  <stop offset="100%" stop-color="#0b1f3b" stop-opacity="0" />
+                </radialGradient>
+                <linearGradient id="sbBeamGrad" x1="0" y1="1" x2="0" y2="0">
+                  <stop offset="0%" stop-color="#ffe6a0" stop-opacity="0.62" />
+                  <stop offset="55%" stop-color="#fff4cc" stop-opacity="0.28" />
+                  <stop offset="100%" stop-color="#fff8de" stop-opacity="0.06" />
+                </linearGradient>
+                <linearGradient id="sbCoatGrad" x1="0.15" y1="0" x2="0.85" y2="1">
+                  <stop offset="0%" stop-color="#df3352" />
+                  <stop offset="52%" stop-color="#b41c38" />
+                  <stop offset="100%" stop-color="#690d1f" />
+                </linearGradient>
+                <linearGradient id="sbCoatShade" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#851127" />
+                  <stop offset="50%" stop-color="#cb2645" />
+                  <stop offset="100%" stop-color="#7a0e23" />
+                </linearGradient>
+                <radialGradient id="sbSkinGrad" cx="44%" cy="38%" r="64%">
+                  <stop offset="0%" stop-color="#ffe8d6" />
+                  <stop offset="68%" stop-color="#f4c2a2" />
+                  <stop offset="100%" stop-color="#d89778" />
+                </radialGradient>
+                <linearGradient id="sbFurGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#ffffff" />
+                  <stop offset="100%" stop-color="#e2e9f2" />
+                </linearGradient>
+                <linearGradient id="sbBeltGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#3a2926" />
+                  <stop offset="100%" stop-color="#191110" />
+                </linearGradient>
+                <radialGradient id="sbStarHalo" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#fffef0" stop-opacity="0.96" />
+                  <stop offset="32%" stop-color="#ffde80" stop-opacity="0.62" />
+                  <stop offset="68%" stop-color="#f2aa3c" stop-opacity="0.2" />
+                  <stop offset="100%" stop-color="#f2aa3c" stop-opacity="0" />
+                </radialGradient>
+                <linearGradient id="sbStarGold" x1="0.1" y1="0" x2="0.9" y2="1">
+                  <stop offset="0%" stop-color="#fffef4" />
+                  <stop offset="38%" stop-color="#ffe28c" />
+                  <stop offset="76%" stop-color="#eba93d" />
+                  <stop offset="100%" stop-color="#bf7c1c" />
+                </linearGradient>
+                <radialGradient id="sbStarCore" cx="44%" cy="38%" r="62%">
+                  <stop offset="0%" stop-color="#fffef8" />
+                  <stop offset="65%" stop-color="#fff0c0" />
+                  <stop offset="100%" stop-color="#f4cb68" />
+                </radialGradient>
+              </defs>
+
+              <!-- Soft warm atmospheric halo behind Santa & star -->
+              <ellipse cx="140" cy="186" rx="132" ry="152" fill="url(#sbBackdropHalo)" />
+
+              <!-- Gentle rising beam of warm starlight from Santa's clasped hands up to the star -->
+              <path class="santa-hands-glow" d="M114,264 L78,108 L202,108 L166,264 Z" fill="url(#sbBeamGrad)" />
+
+              <!-- Ground snow cushion shadow beneath Santa -->
+              <ellipse cx="140" cy="331" rx="74" ry="10" fill="rgba(4, 12, 28, 0.45)" />
+
+              <!-- ===== SANTA CLAUS FIGURE (warm storybook silhouette, hands clasped before chest) ===== -->
+              <g id="santaCharacter">
+                <!-- Boots peeking gently at bottom -->
+                <ellipse cx="114" cy="327" rx="17" ry="8" fill="#1d1414" />
+                <ellipse cx="166" cy="327" rx="17" ry="8" fill="#1d1414" />
+
+                <!-- Lower crimson robe & fur hem -->
+                <path d="M84,268 C78,292 78,314 82,324 L198,324 C202,314 202,292 196,268 Z" fill="url(#sbCoatGrad)" />
+                <rect x="77" y="314" width="126" height="14" rx="7" fill="url(#sbFurGrad)" />
+
+                <!-- Upper broad shoulders & coat torso -->
+                <path d="M86,214 C96,198 118,192 140,192 C162,192 184,198 194,214 L204,274 C180,282 100,282 76,274 Z" fill="url(#sbCoatGrad)" />
+                <!-- Center fur placket -->
+                <rect x="131" y="216" width="18" height="98" rx="7" fill="url(#sbFurGrad)" opacity="0.92" />
+                <!-- Dark leather belt & gleaming gold buckle -->
+                <path d="M82,286 Q140,295 198,286 L199,299 Q140,308 81,299 Z" fill="url(#sbBeltGrad)" />
+                <rect x="126" y="285" width="28" height="20" rx="4" fill="#1d1312" stroke="url(#sbStarGold)" stroke-width="3.2" />
+                <rect x="136" y="291" width="8" height="8" rx="1.5" fill="url(#sbStarGold)" />
+
+                <!-- Plush white shoulder mantle -->
+                <path d="M98,200 C114,212 166,212 182,200 C186,208 182,222 168,224 C154,226 126,226 112,224 C98,222 94,208 98,200 Z" fill="url(#sbFurGrad)" />
+
+                <!-- Santa's Head & Smiling Face -->
+                <g transform="translate(140, 184)">
+                  <!-- Drooping red Santa hat -->
+                  <path d="M-26,-12 C-24,-40 -2,-56 26,-44 C44,-36 52,-18 54,-4 C46,-8 38,-14 30,-22 C16,-34 -2,-26 -8,-12 Z" fill="url(#sbCoatShade)" />
+                  <circle cx="54" cy="-2" r="8.5" fill="url(#sbFurGrad)" />
+                  <!-- Fluffy white hat brim -->
+                  <rect x="-30" y="-18" width="60" height="14" rx="7" fill="url(#sbFurGrad)" />
+                  <!-- Ears -->
+                  <circle cx="-26" cy="4" r="6" fill="#eab394" />
+                  <circle cx="26" cy="4" r="6" fill="#eab394" />
+                  <!-- Face -->
+                  <ellipse cx="0" cy="4" rx="25" ry="23" fill="url(#sbSkinGrad)" />
+                  <!-- Rosy warm cheeks -->
+                  <ellipse cx="-14" cy="8" rx="6" ry="3.8" fill="#ef7e8c" opacity="0.45" />
+                  <ellipse cx="14" cy="8" rx="6" ry="3.8" fill="#ef7e8c" opacity="0.45" />
+                  <!-- Gentle joyful smiling eyes -->
+                  <path d="M-14,0 Q-9.5,-5 -5,0" stroke="#47281e" stroke-width="2.1" stroke-linecap="round" fill="none" />
+                  <path d="M5,0 Q9.5,-5 14,0" stroke="#47281e" stroke-width="2.1" stroke-linecap="round" fill="none" />
+                  <!-- Soft white eyebrows -->
+                  <path d="M-16,-7 Q-10,-10 -5,-7" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" fill="none" />
+                  <path d="M5,-7 Q10,-10 16,-7" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" fill="none" />
+                  <!-- Lush fluffy sculpted beard -->
+                  <path d="M-28,6 C-34,26 -24,48 -6,54 C-2,56 2,56 6,54 C24,48 34,26 28,6 C22,12 14,14 0,14 C-14,14 -22,12 -28,6 Z" fill="url(#sbFurGrad)" />
+                  <!-- Curled joyful mustache -->
+                  <path d="M0,12 C-8,8 -18,12 -21,20 C-12,21 -4,19 0,14 C4,19 12,21 21,20 C18,12 8,8 0,12 Z" fill="#ffffff" stroke="#e4ebf4" stroke-width="0.6" />
+                  <!-- Cute warm nose -->
+                  <ellipse cx="0" cy="7.5" rx="5.5" ry="4.5" fill="#ec8b82" />
+                  <ellipse cx="-1.6" cy="6" rx="1.8" ry="1.1" fill="#ffd9d4" opacity="0.72" />
+                  <!-- Warm smile peeking softly beneath mustache -->
+                  <path d="M-6,17 Q0,22 6,17" stroke="#8a323e" stroke-width="1.6" stroke-linecap="round" fill="none" />
+                </g>
+
+                <!-- Left & Right Crimson Arms sweeping inward to clasp hands before chest -->
+                <path d="M88,214 C64,226 62,256 84,266 L124,262 L124,242 L98,244 C94,234 94,224 98,218 Z" fill="url(#sbCoatShade)" />
+                <path d="M192,214 C216,226 218,256 196,266 L156,262 L156,242 L182,244 C186,234 186,224 182,218 Z" fill="url(#sbCoatShade)" />
+                <!-- Plush white cuffs -->
+                <rect x="114" y="240" width="13" height="25" rx="6" transform="rotate(-4 120 252)" fill="url(#sbFurGrad)" />
+                <rect x="153" y="240" width="13" height="25" rx="6" transform="rotate(4 159 252)" fill="url(#sbFurGrad)" />
+
+                <!-- Soft golden aura between clasped hands -->
+                <circle class="santa-hands-glow" cx="140" cy="249" r="24" fill="url(#sbStarHalo)" />
+
+                <!-- Hands tenderly clasped/cupped together in front of chest -->
+                <g id="santaClaspedHands">
+                  <!-- Left palm/fingers angled upward inward -->
+                  <path d="M123,246 C125,239 133,238 139,243 L140,261 C132,262 124,259 123,252 Z" fill="url(#sbSkinGrad)" stroke="#d29678" stroke-width="0.8" />
+                  <!-- Right palm/fingers angled upward inward -->
+                  <path d="M157,246 C155,239 147,238 141,243 L140,261 C148,262 156,259 157,252 Z" fill="url(#sbSkinGrad)" stroke="#d29678" stroke-width="0.8" />
+                  <!-- Tender prayer/cupped clasp crease & fingertip highlight -->
+                  <path d="M140,242 L140,260" stroke="#c58266" stroke-width="1" stroke-linecap="round" opacity="0.65" />
+                  <path d="M131,245 Q135,241 139,244 M149,245 Q145,241 141,244" stroke="#fff4e6" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.7" />
+                </g>
+              </g>
+
+              <!-- ===== RADIANT FLOATING NAME STAR LIFTED ABOVE SANTA'S CLASPED HANDS ===== -->
+              <g transform="translate(140, 92)">
+                <g class="held-star-float">
+                  <!-- Warm ambient starlight halo -->
+                  <circle cx="0" cy="0" r="96" fill="url(#sbStarHalo)" />
+                  <!-- Gently spinning fine golden light beams -->
+                  <g class="held-star-rays">
+                    <line x1="0" y1="-92" x2="0" y2="92" stroke="rgba(255,242,196,0.48)" stroke-width="1.8" stroke-linecap="round" />
+                    <line x1="-92" y1="0" x2="92" y2="0" stroke="rgba(255,242,196,0.48)" stroke-width="1.8" stroke-linecap="round" />
+                    <line x1="-60" y1="-60" x2="60" y2="60" stroke="rgba(255,232,166,0.32)" stroke-width="1.3" stroke-linecap="round" />
+                    <line x1="60" y1="-60" x2="-60" y2="60" stroke="rgba(255,232,166,0.32)" stroke-width="1.3" stroke-linecap="round" />
+                  </g>
+                  <!-- Plump outer radiant 8-point accent rays -->
+                  <polygon points="0,-78 14,-28 60,-46 28,-10 78,0 28,10 60,46 14,28 0,78 -14,28 -60,46 -28,10 -78,0 -28,-10 -60,-46 -14,-28" fill="#d99a32" opacity="0.88" />
+                  <!-- Main plump luxury 5-point Christmas Star -->
+                  <polygon points="0,-82 21,-26 80,-26 32,10 50,68 0,34 -50,68 -32,10 -80,-26 -21,-26" fill="url(#sbStarGold)" stroke="#fff7d6" stroke-width="1.6" stroke-linejoin="round" />
+                  <!-- Bright creamy-gold inner medallion so the viewer's name reads crystal clearly -->
+                  <circle cx="0" cy="-1" r="42" fill="url(#sbStarCore)" stroke="#e4a93e" stroke-width="1.5" />
+                  <circle cx="0" cy="-1" r="37.5" fill="none" stroke="rgba(182, 122, 34, 0.35)" stroke-width="0.9" stroke-dasharray="2.5 2.5" />
+
+                  <!-- Viewer's name rendered cleanly inside the star via JS -->
+                  <g id="santaStarNameGroup"></g>
+
+                  <!-- Tiny sparkle gems orbiting around the star -->
+                  <path d="M-68,-44 l1.8,5 l5,1.8 l-5,1.8 l-1.8,5 l-1.8,-5 l-5,-1.8 l5,-1.8 z" fill="#fff9e0" opacity="0.92">
+                    <animate attributeName="opacity" values="0.25;1;0.25" dur="2.1s" repeatCount="indefinite" />
+                  </path>
+                  <path d="M68,-38 l1.5,4.2 l4.2,1.5 l-4.2,1.5 l-1.5,4.2 l-1.5,-4.2 l-4.2,-1.5 l4.2,-1.5 z" fill="#fff4c8" opacity="0.85">
+                    <animate attributeName="opacity" values="0.95;0.2;0.95" dur="2.6s" repeatCount="indefinite" />
+                  </path>
+                </g>
+              </g>
+            </svg>
+          </div>
         </div>
       </div>
 
@@ -2136,6 +2727,20 @@
           <span class="corner-filigree tr" aria-hidden="true"></span>
           <span class="corner-filigree bl" aria-hidden="true"></span>
           <span class="corner-filigree br" aria-hidden="true"></span>
+
+          <div class="card-crest" aria-hidden="true">
+            <svg viewBox="0 0 80 28" fill="none">
+              <path d="M40,14 C31,7 22,8 14,15 C22,19 32,19 40,14 Z" fill="#1e755d" stroke="#8ad9c2" stroke-width="0.7" opacity="0.9" />
+              <path d="M40,14 C49,7 58,8 66,15 C58,19 48,19 40,14 Z" fill="#1e755d" stroke="#8ad9c2" stroke-width="0.7" opacity="0.9" />
+              <path d="M38,14 L18,14.5 M42,14 L62,14.5" stroke="#c8f2e4" stroke-width="0.65" opacity="0.45" />
+              <circle cx="36.5" cy="11.5" r="2.7" fill="#d92b48" />
+              <circle cx="43.5" cy="11.5" r="2.7" fill="#e63956" />
+              <circle cx="40" cy="16.2" r="3" fill="#b81b36" />
+              <circle cx="39" cy="15.2" r="0.9" fill="#ffd9df" opacity="0.85" />
+              <circle cx="35.6" cy="10.6" r="0.8" fill="#ffd9df" opacity="0.85" />
+              <circle cx="42.6" cy="10.6" r="0.8" fill="#ffd9df" opacity="0.85" />
+            </svg>
+          </div>
 
           <div class="card-kicker">✦ Mùa Giáng Sinh An Lành · 2026 ✦</div>
           <h1 class="card-title">Merry Christmas!</h1>
@@ -2191,6 +2796,9 @@
       const cardMsgName2 = document.getElementById('cardMsgName2');
       const santaRig = document.getElementById('santaRig');
       const santaBannerSvg = document.getElementById('santaBannerSvg');
+      const santaBlessing = document.getElementById('santaBlessing');
+      const santaBlessingClose = document.getElementById('santaBlessingClose');
+      const santaStarNameGroup = document.getElementById('santaStarNameGroup');
       const bannerGlowHalo = document.getElementById('bannerGlowHalo');
       const bannerCordTop = document.getElementById('bannerCordTop');
       const bannerCordBottom = document.getElementById('bannerCordBottom');
@@ -2255,17 +2863,22 @@
         notchDepth: 28
       };
 
-      // Santa flyby state
+      // Santa flyby & blessing state machine:
+      // 'idle' -> 'ltr' (chạy xuôi trái->phải) -> 'pause' -> 'rtl' (chạy ngược phải->trái, hạ xuống cây thông) -> 'blessing'
       const santaState = {
         active: false,
+        phase: 'idle',
+        dir: 1,
         progress: 0,
-        duration: 16.5,
+        duration: 13.5,
         nextLaunchAt: Infinity,
         lastTrailEmit: 0,
         lastBannerEmit: 0,
         lut: null,
         lutTotalLen: 0,
         p0: null,
+        p1: null,
+        p2: null,
         p3: null
       };
 
@@ -2365,15 +2978,156 @@
       let wireEls = [];
       let ledEls = [];
       let ornamentEls = [];
+      let charmEls = [];
+      let icicleEls = [];
       let bowEls = [];
       let garlandEls = Array.from(document.querySelectorAll('#garlandLayer .garland-path'));
       let tierEls = [1, 2, 3, 4, 5, 6].map((n) => document.getElementById(`tier${n}`));
       let giftUnderEls = Array.from(document.querySelectorAll('#giftsLayer .gift-under'));
 
+      // Deterministic pseudo-random helper so the misty pine forest layout looks artisanal every load
+      function seededRand(seed) {
+        let s = seed % 2147483647;
+        if (s <= 0) s += 2147483646;
+        return () => {
+          s = (s * 16807) % 2147483647;
+          return (s - 1) / 2147483646;
+        };
+      }
+
+      function buildForestPinePath(cx, baseY, height, width) {
+        const tiers = 4;
+        const pts = [];
+        for (let t = 0; t < tiers; t++) {
+          const frac = t / tiers;
+          const nextFrac = (t + 1) / tiers;
+          const topY = baseY - height * (0.28 + nextFrac * 0.72);
+          const botY = baseY - height * (frac * 0.68);
+          const halfW = width * 0.5 * (1 - frac * 0.62);
+          pts.push(`M${(cx - halfW).toFixed(1)},${botY.toFixed(1)} L${cx.toFixed(1)},${topY.toFixed(1)} L${(cx + halfW).toFixed(1)},${botY.toFixed(1)} Z`);
+        }
+        return pts.join(' ');
+      }
+
+      function populateMistyForest() {
+        const farG = document.getElementById('forestFar');
+        const midG = document.getElementById('forestMid');
+        const nearG = document.getElementById('forestNear');
+        const lightsG = document.getElementById('forestLights');
+        if (!farG || !midG || !nearG || !lightsG) return;
+
+        farG.innerHTML = '';
+        midG.innerHTML = '';
+        nearG.innerHTML = '';
+        lightsG.innerHTML = '';
+
+        const rng = seededRand(20261224);
+
+        // 1. Far misty forest ridge (dense slender pines veiled in fog)
+        const farColors = ['#102e54', '#13355d', '#0e2849', '#153a60'];
+        for (let i = 0; i < 48; i++) {
+          const cx = -20 + i * 31 + (rng() - 0.5) * 20;
+          const ridgeY = 236 - Math.sin(cx / 1440 * Math.PI * 2.1 + 0.4) * 22 + Math.cos(cx / 1440 * Math.PI * 4.5) * 10;
+          const h = 58 + rng() * 56;
+          const w = h * (0.34 + rng() * 0.14);
+          const fill = farColors[Math.floor(rng() * farColors.length)];
+          farG.appendChild(createSvg('path', {
+            d: buildForestPinePath(cx, ridgeY + 26, h, w),
+            fill,
+            opacity: (0.48 + rng() * 0.36).toFixed(2)
+          }));
+        }
+
+        // 2. Mid dreamy forest grove (richly clustered behind the big tree x:140..780 and soft across right side)
+        const midColors = ['#0c2944', '#0e324a', '#103b4f', '#0a233d'];
+        const midTrees = [];
+        for (let i = 0; i < 38; i++) {
+          let cx;
+          if (i < 16) {
+            // Denser picturesque cluster directly framing behind the giant hero tree
+            cx = 90 + (i / 15) * 690 + (rng() - 0.5) * 32;
+          } else {
+            cx = -10 + ((i - 16) / 21) * 1460 + (rng() - 0.5) * 38;
+          }
+          const baseY = 286 - Math.sin(cx / 1440 * Math.PI * 2.2) * 18 + (rng() - 0.5) * 18;
+          const isBehindTree = cx > 120 && cx < 760;
+          const h = (isBehindTree ? 82 : 68) + rng() * 68;
+          const w = h * (0.4 + rng() * 0.14);
+          midTrees.push({ cx, baseY, h, w, fill: midColors[Math.floor(rng() * midColors.length)] });
+        }
+        midTrees.sort((a, b) => a.baseY - b.baseY);
+
+        for (const tr of midTrees) {
+          const base = tr.baseY + 20;
+          const peakY = base - tr.h;
+          const topHalfW = tr.w * 0.5 * (1 - 0.75 * 0.62);
+          const frostDrop = tr.h * 0.22;
+          midG.appendChild(createSvg('path', {
+            d: buildForestPinePath(tr.cx, base, tr.h, tr.w),
+            fill: tr.fill,
+            opacity: (0.64 + rng() * 0.28).toFixed(2)
+          }));
+          // Subtle silver moonlight edge aligned to the actual crown peak
+          midG.appendChild(createSvg('path', {
+            d: `M${(tr.cx - topHalfW * 0.52).toFixed(1)},${(peakY + frostDrop).toFixed(1)} L${tr.cx.toFixed(1)},${peakY.toFixed(1)} L${(tr.cx + topHalfW * 0.52).toFixed(1)},${(peakY + frostDrop).toFixed(1)}`,
+            fill: 'none',
+            stroke: 'rgba(196, 228, 252, 0.28)',
+            'stroke-width': 1.25,
+            'stroke-linecap': 'round',
+            'stroke-linejoin': 'round'
+          }));
+          // Tiny trunk peeking at base
+          midG.appendChild(createSvg('rect', {
+            x: (tr.cx - 2.2).toFixed(1),
+            y: (base - 6).toFixed(1),
+            width: 4.4,
+            height: 16,
+            fill: '#071728',
+            opacity: 0.72
+          }));
+        }
+
+        // 3. Soft distant warm woodland lights peeking gently out of the foggy pines
+        const lightSpots = [165, 224, 286, 610, 668, 724, 795, 868, 946, 1045, 1142, 1228, 1308, 1372];
+        for (const lx of lightSpots) {
+          const ly = 248 + (rng() - 0.5) * 44;
+          const r = 1.2 + rng() * 1.1;
+          const g = createSvg('g', {
+            class: 'forest-light-twinkle',
+            style: `--fl-dur:${(2.4 + rng() * 2.8).toFixed(2)}s;--fl-del:${(-rng() * 3.5).toFixed(2)}s;`
+          });
+          g.appendChild(createSvg('circle', {
+            cx: lx, cy: ly, r: (r * 5.2).toFixed(1), fill: 'url(#forestGlowWarm)'
+          }));
+          g.appendChild(createSvg('circle', {
+            cx: lx, cy: ly, r: r.toFixed(1), fill: '#fff6d8'
+          }));
+          lightsG.appendChild(g);
+        }
+
+        // 4. Closer soft silhouette pines framing outer sides of the valley floor
+        const nearSpecs = [
+          { x: 38, y: 318, h: 128, w: 58 },
+          { x: 96, y: 332, h: 98, w: 46 },
+          { x: 158, y: 338, h: 72, w: 34 },
+          { x: 1272, y: 334, h: 80, w: 38 },
+          { x: 1336, y: 326, h: 112, w: 52 },
+          { x: 1398, y: 316, h: 138, w: 62 }
+        ];
+        for (const np of nearSpecs) {
+          nearG.appendChild(createSvg('path', {
+            d: buildForestPinePath(np.x, np.y, np.h, np.w),
+            fill: '#071b33'
+          }));
+        }
+      }
+
       function populateTreeDecorations() {
         const wireLayer = document.getElementById('wireLayer');
         const lightsLayer = document.getElementById('lightsLayer');
+        const iciclesLayer = document.getElementById('iciclesLayer');
         const ornamentsLayer = document.getElementById('ornamentsLayer');
+        const charmsLayer = document.getElementById('charmsLayer');
         const bowsLayer = document.getElementById('bowsLayer');
 
         // Calibrate exact SVG path lengths via CSS var so stylesheet .is-in cleanly overrides to 0
@@ -2386,12 +3140,16 @@
 
         wireLayer.innerHTML = '';
         lightsLayer.innerHTML = '';
+        iciclesLayer.innerHTML = '';
         ornamentsLayer.innerHTML = '';
+        charmsLayer.innerHTML = '';
         bowsLayer.innerHTML = '';
 
         wireEls = [];
         ledEls = [];
+        icicleEls = [];
         ornamentEls = [];
+        charmEls = [];
         bowEls = [];
 
         // 1. Fairy LED wires & blinking bulbs along curves (bottom -> top order for reveal)
@@ -2553,13 +3311,81 @@
           bowsLayer.appendChild(g);
           bowEls.push(g);
         }
+
+        // 4. Delicate hanging crystal icicles beneath outer pine branch tips
+        const icicles = [
+          { x: 108, y: 576, l: 18 }, { x: 170, y: 578, l: 15 }, { x: 254, y: 584, l: 16 },
+          { x: 386, y: 584, l: 16 }, { x: 470, y: 578, l: 15 }, { x: 532, y: 576, l: 18 },
+          { x: 142, y: 496, l: 16 }, { x: 202, y: 499, l: 14 }, { x: 438, y: 499, l: 14 }, { x: 498, y: 496, l: 16 },
+          { x: 178, y: 418, l: 14 }, { x: 462, y: 418, l: 14 },
+          { x: 214, y: 344, l: 13 }, { x: 426, y: 344, l: 13 },
+          { x: 248, y: 268, l: 11 }, { x: 392, y: 268, l: 11 }
+        ];
+        icicles.sort((a, b) => b.y - a.y);
+        for (const ic of icicles) {
+          const g = createSvg('g', { class: 'ornament-item' });
+          g.appendChild(createSvg('path', {
+            d: `M${ic.x - 2.3},${ic.y} L${ic.x + 2.3},${ic.y} L${ic.x},${ic.y + ic.l} Z`,
+            fill: 'url(#icicleGrad)',
+            class: 'icicle-glint',
+            style: `--ic-dur:${rand(2.4, 4.4).toFixed(2)}s;--ic-del:${(-rand(0, 3.5)).toFixed(2)}s;`
+          }));
+          iciclesLayer.appendChild(g);
+          icicleEls.push(g);
+        }
+
+        // 5. Mini golden hanging stars & candy canes tucked inside the hero tree
+        const miniStars = [
+          { x: 348, y: 210, s: 0.72 },
+          { x: 282, y: 274, s: 0.76 },
+          { x: 368, y: 348, s: 0.85 },
+          { x: 240, y: 426, s: 0.88 },
+          { x: 320, y: 454, s: 0.92 },
+          { x: 432, y: 508, s: 0.9 }
+        ];
+        for (const ms of miniStars) {
+          const g = createSvg('g', { class: 'ornament-item' });
+          const inner = createSvg('g', { transform: `translate(${ms.x}, ${ms.y}) scale(${ms.s})` });
+          inner.appendChild(createSvg('line', { x1: 0, y1: -14, x2: 0, y2: -6, stroke: '#ffe6a2', 'stroke-width': 0.9 }));
+          inner.appendChild(createSvg('path', {
+            d: 'M0,-8 L2,-2 L8,0 L2,2 L0,8 L-2,2 L-8,0 L-2,-2 Z',
+            fill: 'url(#starLightFacet)',
+            class: 'ornament-glint',
+            style: `--g-dur:${rand(2.2, 4.2).toFixed(2)}s;--g-del:${(-rand(0, 3)).toFixed(2)}s;`
+          }));
+          g.appendChild(inner);
+          charmsLayer.appendChild(g);
+          charmEls.push(g);
+        }
+
+        const candyCanes = [
+          { x: 222, y: 366, rot: -16, s: 0.85 },
+          { x: 392, y: 446, rot: 18, s: 0.92 },
+          { x: 188, y: 516, rot: -14, s: 0.95 }
+        ];
+        for (const cc of candyCanes) {
+          const g = createSvg('g', { class: 'ornament-item' });
+          const inner = createSvg('g', { transform: `translate(${cc.x}, ${cc.y}) rotate(${cc.rot}) scale(${cc.s})` });
+          inner.appendChild(createSvg('path', {
+            d: 'M0,16 L0,-6 C0,-12 9,-12 9,-6',
+            fill: 'none', stroke: '#fffaf0', 'stroke-width': 4.4, 'stroke-linecap': 'round'
+          }));
+          inner.appendChild(createSvg('path', {
+            d: 'M0,16 L0,-6 C0,-12 9,-12 9,-6',
+            fill: 'none', stroke: '#d62646', 'stroke-width': 4.4, 'stroke-dasharray': '3.5 3.8', 'stroke-linecap': 'butt'
+          }));
+          g.appendChild(inner);
+          charmsLayer.appendChild(g);
+          charmEls.push(g);
+        }
       }
 
-      // ----- CANVAS: STARS, PARALLAX SNOW, SHOOTING STAR, SPARKLES -----
+      // ----- CANVAS: STARS, PARALLAX SNOW, SHOOTING STAR, BOKEH, SPARKLES -----
       let stars = [];
       let snowFar = [];
       let snowMid = [];
       let snowNear = [];
+      let ambientBokeh = [];
       let sparkles = [];
       let shootingStar = null;
       let nextShootingAt = performance.now() + 6500;
@@ -2594,6 +3420,20 @@
         snowFar = Array.from({ length: farCount }, () => makeSnowflake('far', true));
         snowMid = Array.from({ length: midCount }, () => makeSnowflake('mid', true));
         snowNear = Array.from({ length: nearCount }, () => makeSnowflake('near', true));
+
+        // Dreamy floating golden/pearl winter bokeh orbs drifting near the forest & tree base
+        const bokehCount = Math.round(18 * densityScale);
+        ambientBokeh = Array.from({ length: bokehCount }, () => ({
+          x: Math.random() * vw,
+          y: vh * (0.42 + Math.random() * 0.56),
+          size: rand(12, 34),
+          vy: rand(-9, -22),
+          vxAmp: rand(6, 16),
+          phase: Math.random() * Math.PI * 2,
+          speed: rand(0.4, 0.9),
+          alpha: rand(0.08, 0.24),
+          tint: Math.random() < 0.72 ? 'gold' : 'ice'
+        }));
       }
 
       function makeSnowflake(layer, randomY = false) {
@@ -2661,14 +3501,14 @@
         }
       }
 
-      function spawnTrailSparkle(x, y, count = 2) {
+      function spawnTrailSparkle(x, y, count = 2, driftDir = 1) {
         const cap = 260;
         for (let i = 0; i < count; i++) {
           if (sparkles.length > cap) sparkles.shift();
           sparkles.push({
             x: x + rand(-8, 6),
             y: y + rand(-6, 8),
-            vx: rand(-34, -6),
+            vx: driftDir * rand(-34, -6),
             vy: rand(-14, 22),
             size: rand(5, 15),
             life: 0,
@@ -2711,7 +3551,7 @@
 
         santaBannerSvg.setAttribute('viewBox', `0 0 ${vw} ${vh}`);
         if (viewerName) updateBannerMetrics();
-        if (santaState.active) buildSantaFlightPath();
+        if (santaState.active) buildSantaFlightPath(santaState.dir);
 
         initSkyObjects();
       }
@@ -2723,7 +3563,7 @@
 
       function updateBannerMetrics() {
         const isMobile = vw < 960;
-        const label = `✦  Chúc mừng Giáng Sinh ${viewerName}  ✦`;
+        const label = `✦  Merry christmas ${viewerName}  ✦`;
         bannerMetrics.displayText = label;
 
         const baseFont = isMobile
@@ -2761,6 +3601,64 @@
         bannerTextPathShadow.textContent = label;
       }
 
+      function splitNameIntoTwoLines(name) {
+        const words = name.split(' ').filter(Boolean);
+        if (words.length <= 1) return [name];
+        let bestIdx = 1;
+        let bestDiff = Infinity;
+        for (let i = 1; i < words.length; i++) {
+          const a = words.slice(0, i).join(' ');
+          const b = words.slice(i).join(' ');
+          const diff = Math.abs(a.length - b.length);
+          if (diff < bestDiff) {
+            bestDiff = diff;
+            bestIdx = i;
+          }
+        }
+        return [words.slice(0, bestIdx).join(' '), words.slice(bestIdx).join(' ')];
+      }
+
+      function updateSantaStarName(name) {
+        if (!santaStarNameGroup) return;
+        santaStarNameGroup.innerHTML = '';
+        const clean = name || '';
+        if (!clean) return;
+
+        // Try crisp single line first if short enough; otherwise wrap gracefully into 2 balanced lines
+        const maxSingleW = 68;
+        const maxLineW = 66;
+        measureCtx.font = 'italic 600 18px "Cormorant Garamond", Georgia, serif';
+        const singleW = measureCtx.measureText(clean).width;
+        const lines = (singleW <= maxSingleW || !clean.includes(' '))
+          ? [clean]
+          : splitNameIntoTwoLines(clean);
+
+        let fontSize = lines.length === 1 ? 21 : 16.5;
+        const minFont = lines.length === 1 ? 10.5 : 10;
+        const targetW = lines.length === 1 ? maxSingleW : maxLineW;
+
+        for (let iter = 0; iter < 12; iter++) {
+          measureCtx.font = `italic 600 ${fontSize.toFixed(1)}px "Cormorant Garamond", Georgia, serif`;
+          const widest = Math.max(...lines.map((ln) => measureCtx.measureText(ln).width));
+          if (widest <= targetW || fontSize <= minFont) break;
+          fontSize = Math.max(minFont, fontSize - 0.8);
+        }
+
+        const lineHeight = fontSize * 1.16;
+        const startY = -1 + (fontSize * 0.32) - ((lines.length - 1) * lineHeight * 0.5);
+
+        lines.forEach((ln, idx) => {
+          const tEl = createSvg('text', {
+            x: '0',
+            y: (startY + idx * lineHeight).toFixed(1),
+            class: 'santa-star-name',
+            'font-size': fontSize.toFixed(1)
+          });
+          tEl.textContent = ln;
+          santaStarNameGroup.appendChild(tEl);
+        });
+      }
+
       function applyViewerName(name) {
         viewerName = name;
         cardRecipientName.textContent = name;
@@ -2768,6 +3666,7 @@
         cardMsgName2.textContent = name;
         document.title = `Merry Christmas, ${name}! — Thiệp Chúc Mừng Giáng Sinh`;
         updateBannerMetrics();
+        updateSantaStarName(name);
       }
 
       function showNameError(msg) {
@@ -2815,16 +3714,26 @@
         return d;
       }
 
-      function buildSantaFlightPath() {
+      function buildSantaFlightPath(direction = 1) {
         const isMobile = vw < 960;
         const rigWidth = santaRig.offsetWidth || (isMobile ? 195 : 310);
         const tailExtra = bannerMetrics.ropeGap + bannerMetrics.bannerLen + 80;
+        let p0, p1, p2, p3;
 
-        // Graceful swooping arc across upper starry sky above the tree & card
-        const p0 = { x: -rigWidth * 0.65 - 24, y: isMobile ? vh * 0.14 : vh * 0.19 };
-        const p1 = { x: vw * 0.28, y: isMobile ? vh * 0.08 : vh * 0.09 };
-        const p2 = { x: vw * 0.72, y: isMobile ? vh * 0.16 : vh * 0.18 };
-        const p3 = { x: vw + rigWidth * 0.65 + tailExtra, y: isMobile ? vh * 0.10 : vh * 0.11 };
+        if (direction === 1) {
+          // Pass 1 (chạy xuôi trái -> phải): majestic swoop high above the tree & card
+          p0 = { x: -rigWidth * 0.65 - 24, y: isMobile ? vh * 0.115 : vh * 0.145 };
+          p1 = { x: vw * 0.28, y: isMobile ? vh * 0.065 : vh * 0.062 };
+          p2 = { x: vw * 0.72, y: isMobile ? vh * 0.118 : vh * 0.125 };
+          p3 = { x: vw + rigWidth * 0.65 + tailExtra, y: isMobile ? vh * 0.078 : vh * 0.085 };
+        } else {
+          // Pass 2 (chạy ngược phải -> trái & hạ dần xuống chỗ cây thông Noel)
+          const landPt = svgPointToScreen(320, isMobile ? 485 : 495);
+          p0 = { x: vw + rigWidth * 0.65 + 24, y: isMobile ? vh * 0.125 : vh * 0.14 };
+          p1 = { x: vw * 0.68, y: isMobile ? vh * 0.145 : vh * 0.17 };
+          p2 = { x: landPt.x + (isMobile ? 96 : 195), y: landPt.y - (isMobile ? 105 : 150) };
+          p3 = { x: landPt.x, y: landPt.y };
+        }
 
         const samples = 180;
         const lut = [];
@@ -2840,13 +3749,16 @@
           prev = pt;
         }
 
+        santaState.dir = direction;
         santaState.lut = lut;
         santaState.lutTotalLen = accLen;
         santaState.p0 = p0;
-        santaState.p3 = p3;
         santaState.p1 = p1;
         santaState.p2 = p2;
-        santaState.duration = Math.max(isMobile ? 13.0 : 16.0, accLen / (isMobile ? 84 : 122));
+        santaState.p3 = p3;
+        santaState.duration = direction === 1
+          ? Math.max(isMobile ? 10.2 : 12.8, accLen / (isMobile ? 112 : 162))
+          : Math.max(isMobile ? 8.4 : 10.2, accLen / (isMobile ? 105 : 140));
       }
 
       function sampleArcPoint(distS) {
@@ -2895,10 +3807,10 @@
         };
       }
 
-      function sleighLocalToScreen(vx, vy, tx, ty, rigW, rigH, degRad, scaleDepth) {
+      function sleighLocalToScreen(vx, vy, tx, ty, rigW, rigH, degRad, scaleDepth, dir = 1) {
         const ox = rigW * 0.55;
         const oy = rigH * 0.58;
-        const dx = ((vx / 470) * rigW - ox) * scaleDepth;
+        const dx = ((vx / 470) * rigW - ox) * dir * scaleDepth;
         const dy = ((vy / 124) * rigH - oy) * scaleDepth;
         const cos = Math.cos(degRad);
         const sin = Math.sin(degRad);
@@ -2914,11 +3826,30 @@
         santaBannerSvg.style.opacity = '0';
       }
 
-      function launchSanta() {
+      function hideSantaBlessing() {
+        if (santaBlessing) santaBlessing.classList.remove('is-in');
+      }
+
+      function showSantaBlessing() {
+        if (!santaBlessing || !viewerName) return;
+        updateSantaStarName(viewerName);
+        const landPt = svgPointToScreen(320, 485);
+        spawnSparkleBurst(landPt.x, landPt.y, 48, 210, 'gold');
+        spawnSparkleBurst(landPt.x, landPt.y - 80, 26, 150, 'ice');
+        playStarChime();
+        santaBlessing.classList.add('is-in');
+        santaState.phase = 'blessing';
+        santaState.active = false;
+        santaState.nextLaunchAt = Infinity;
+      }
+
+      function launchSanta(direction = 1) {
         if (!viewerName) return;
+        if (direction === 1) hideSantaBlessing();
         updateBannerMetrics();
-        buildSantaFlightPath();
+        buildSantaFlightPath(direction);
         santaState.active = true;
+        santaState.phase = direction === 1 ? 'ltr' : 'rtl';
         santaState.progress = 0;
         santaState.lastTrailEmit = 0;
         santaState.lastBannerEmit = 0;
@@ -2928,41 +3859,63 @@
         if (!hasOpened) return;
 
         if (!santaState.active) {
-          if (nowMs >= santaState.nextLaunchAt) {
-            launchSanta();
+          if (santaState.phase === 'pause' && nowMs >= santaState.nextLaunchAt) {
+            launchSanta(-1);
           }
           return;
         }
 
         santaState.progress += dt / santaState.duration;
-        const p = santaState.progress;
+        const p = Math.min(1, santaState.progress);
+        const dir = santaState.dir;
 
-        if (p >= 1) {
+        if (santaState.progress >= 1) {
           hideSanta();
-          santaState.nextLaunchAt = nowMs + (reducedMotion ? 18000 : 8500);
+          if (dir === 1) {
+            // Brief serene pause before sleigh turns around & descends toward the tree
+            santaState.phase = 'pause';
+            santaState.nextLaunchAt = nowMs + (reducedMotion ? 1600 : 950);
+          } else {
+            // Arrived gently at the Christmas tree -> Santa clasps hands & raises the star with viewer's name!
+            showSantaBlessing();
+          }
           return;
         }
 
-        if (!santaState.lut) buildSantaFlightPath();
+        if (!santaState.lut) buildSantaFlightPath(dir);
 
         const rigWidth = santaRig.offsetWidth || (vw < 960 ? 195 : 310);
         const rigHeight = rigWidth * (124 / 470);
         const isMobile = vw < 960;
         const timeSec = nowMs * 0.001;
 
-        // Arc-length position keeps sleigh & waving banner moving at a silky steady reading pace
-        const sleighS = p * santaState.lutTotalLen;
+        // Smooth glide: steady across Pass 1; graceful ease-out deceleration into the tree on Pass 2
+        const travelP = dir === 1 ? p : (1 - Math.pow(1 - p, 1.55));
+        const sleighS = travelP * santaState.lutTotalLen;
         const pos = sampleArcPoint(sleighS);
-        const angleRad = Math.atan2(pos.ty, pos.tx);
-        const angleDeg = Math.max(-14, Math.min(14, (angleRad * 180) / Math.PI * 0.78));
+
+        // Compute nose-first pitch angle (properly mirrored on return descent!)
+        const pitchRad = dir === 1
+          ? Math.atan2(pos.ty, pos.tx)
+          : -Math.atan2(pos.ty, -pos.tx);
+        const angleDeg = Math.max(-16, Math.min(16, (pitchRad * 180) / Math.PI * 0.82));
         const degRad = (angleDeg * Math.PI) / 180;
-        const floatAmp = reducedMotion ? 1.5 : 4.2;
-        const floatY = Math.sin(p * Math.PI * 8) * floatAmp;
-        const scaleDepth = 0.94 + Math.sin(p * Math.PI) * 0.08;
+        const floatAmp = reducedMotion ? 1.2 : (dir === 1 ? 4.2 : 3.4 * (1 - p * 0.7));
+        const floatY = Math.sin(p * Math.PI * 7.5) * floatAmp;
+        const scaleDepth = dir === 1
+          ? (0.94 + Math.sin(p * Math.PI) * 0.08)
+          : (0.95 + p * 0.14);
 
         let op = 1;
-        if (p < 0.03) op = p / 0.03;
-        else if (p > 0.96) op = (1 - p) / 0.04;
+        if (p < 0.04) op = p / 0.04;
+        else if (dir === 1 && p > 0.96) op = (1 - p) / 0.04;
+        else if (dir === -1 && p > 0.86) op = (1 - p) / 0.14;
+
+        // Fade trailing banner gently into sparkles right before sleigh settles at the tree
+        let bannerOp = op;
+        if (dir === -1 && p > 0.68) {
+          bannerOp = op * Math.max(0, (0.9 - p) / 0.22);
+        }
 
         const tx = pos.x - rigWidth * 0.5;
         const ty = pos.y - rigHeight * 0.5 + floatY;
@@ -2970,14 +3923,15 @@
         santaRig.style.opacity = op.toFixed(3);
         santaRig.style.transform =
           `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) ` +
-          `rotate(${angleDeg.toFixed(2)}deg) scale(${scaleDepth.toFixed(3)})`;
+          `rotate(${angleDeg.toFixed(2)}deg) scale(${(dir * scaleDepth).toFixed(3)}, ${scaleDepth.toFixed(3)})`;
 
         // Exact rear anchor points of Santa's sleigh (upper back rail & lower runner curl)
-        const sledTop = sleighLocalToScreen(22, 56, tx, ty, rigWidth, rigHeight, degRad, scaleDepth);
-        const sledBot = sleighLocalToScreen(15, 92, tx, ty, rigWidth, rigHeight, degRad, scaleDepth);
+        const sledTop = sleighLocalToScreen(22, 56, tx, ty, rigWidth, rigHeight, degRad, scaleDepth, dir);
+        const sledBot = sleighLocalToScreen(15, 92, tx, ty, rigWidth, rigHeight, degRad, scaleDepth, dir);
         const sledMid = { x: (sledTop.x + sledBot.x) * 0.5, y: (sledTop.y + sledBot.y) * 0.5 };
 
         // Compute waving banner geometry trailing seamlessly behind the sleigh
+        // Always order points LEFT -> RIGHT so <textPath> is ALWAYS upright & readable left-to-right!
         const { bannerLen, halfH, ropeGap, notchDepth } = bannerMetrics;
         const sampleCount = 26;
         const cycles = Math.max(1.55, Math.min(2.75, bannerLen / (isMobile ? 128 : 195)));
@@ -2991,32 +3945,34 @@
         const innerTopPts = [];
         const innerBotPts = [];
 
-        // Build strictly LEFT -> RIGHT (u=0 tail -> u=1 sleigh front) for crisp <textPath> reading
-        const frontOffsetDist = rigWidth * 0.45 * scaleDepth + ropeGap;
+        const frontOffsetDist = Math.hypot(sledMid.x - pos.x, sledMid.y - pos.y) + ropeGap;
         const textBaselineShift = bannerMetrics.fontSize * 0.28;
         for (let i = 0; i <= sampleCount; i++) {
-          const u = i / sampleCount; // 0 = swallowtail left, 1 = sleigh-side right
-          const backDist = frontOffsetDist + (1 - u) * bannerLen;
+          const u = i / sampleCount; // 0 = leftmost screen point, 1 = rightmost screen point
+          const distFrac = dir === 1 ? (1 - u) : u; // 0 = attached to sleigh, 1 = trailing swallowtail
+          const backDist = frontOffsetDist + distFrac * bannerLen;
           const arcPt = sampleArcPoint(sleighS - backDist);
 
-          // Unit normal perpendicular to flight tangent (pointing downward in screen space)
-          const nx = -arcPt.ty;
-          const ny = arcPt.tx;
+          // Unit normal perpendicular to flight tangent, ALWAYS pointing DOWN in screen space
+          let nx = -arcPt.ty;
+          let ny = arcPt.tx;
+          if (ny < 0) {
+            nx = -nx;
+            ny = -ny;
+          }
 
-          // Lush silk wave envelope: steadier at tow ropes, fuller graceful ripple toward tail
-          const env = 0.34 + 0.66 * Math.pow(1 - u, 0.72);
-          const waveMain = Math.sin(u * cycles * Math.PI * 2 + wavePhase);
-          const waveSub = 0.14 * Math.sin(u * cycles * Math.PI * 4 + wavePhase * 1.35 + 0.9);
+          // Lush silk wave envelope: steadier near sleigh ropes, fuller ripple toward swallowtail
+          const env = 0.34 + 0.66 * Math.pow(distFrac, 0.72);
+          const waveMain = Math.sin(u * cycles * Math.PI * 2 + (dir === 1 ? wavePhase : -wavePhase));
+          const waveSub = 0.14 * Math.sin(u * cycles * Math.PI * 4 + (dir === 1 ? wavePhase : -wavePhase) * 1.35 + 0.9);
           const offsetN = (waveMain + waveSub) * baseWaveAmp * env;
 
-          // Keep leading edge subtly aligned with vertical sway of sleigh
-          const sleighSyncY = floatY * (0.25 + 0.75 * u * u);
+          const sleighSyncY = floatY * (0.25 + 0.75 * (1 - distFrac) * (1 - distFrac));
 
           const cx = arcPt.x + nx * offsetN;
           const cy = arcPt.y + ny * offsetN + sleighSyncY;
 
-          // Gentle width flare at tail for dynamic streaming ribbon look
-          const localHalfH = halfH * (1 + (1 - u) * 0.05);
+          const localHalfH = halfH * (1 + distFrac * 0.05);
 
           spinePts.push({ x: cx, y: cy, tx: arcPt.tx, ty: arcPt.ty, nx, ny });
           textWavePts.push({ x: cx + nx * textBaselineShift, y: cy + ny * textBaselineShift });
@@ -3026,23 +3982,28 @@
           innerBotPts.push({ x: cx + nx * (localHalfH - 5.2), y: cy + ny * (localHalfH - 5.2) });
         }
 
-        // Compute left swallowtail V-notch tip indented slightly along spine tangent
-        const tailBase = spinePts[0];
-        const tailTopPt = topPts[0];
-        const tailBotPt = botPts[0];
+        const lastIdx = spinePts.length - 1;
+        const tailIdx = dir === 1 ? 0 : lastIdx;
+        const frontIdx = dir === 1 ? lastIdx : 0;
+
+        const tailBase = spinePts[tailIdx];
+        const tailTopPt = topPts[tailIdx];
+        const tailBotPt = botPts[tailIdx];
+        // tailBase.tx points forward toward sleigh on BOTH passes -> indents notch cleanly inward!
         const tailTipPt = {
           x: tailBase.x + tailBase.tx * notchDepth,
           y: tailBase.y + tailBase.ty * notchDepth
         };
 
-        const frontTop = topPts[topPts.length - 1];
-        const frontBot = botPts[botPts.length - 1];
+        const frontTop = topPts[frontIdx];
+        const frontBot = botPts[frontIdx];
 
-        // Ribbon filled polygon with curved wavy top/bottom & swallowtail left notch
         const topPathSeg = buildSmoothPath(topPts);
         const botReversed = botPts.slice().reverse();
         const botCurveTail = buildSmoothPath(botReversed).replace(/^M\S+\s*/, '');
-        const ribbonFillD = `${topPathSeg} L${frontBot.x.toFixed(1)},${frontBot.y.toFixed(1)} ${botCurveTail} L${tailTipPt.x.toFixed(1)},${tailTipPt.y.toFixed(1)} Z`;
+        const ribbonFillD = dir === 1
+          ? `${topPathSeg} L${frontBot.x.toFixed(1)},${frontBot.y.toFixed(1)} ${botCurveTail} L${tailTipPt.x.toFixed(1)},${tailTipPt.y.toFixed(1)} Z`
+          : `${topPathSeg} L${tailTipPt.x.toFixed(1)},${tailTipPt.y.toFixed(1)} L${tailBotPt.x.toFixed(1)},${tailBotPt.y.toFixed(1)} ${botCurveTail} Z`;
 
         const waveCenterD = buildSmoothPath(spinePts);
         const textWaveD = buildSmoothPath(textWavePts);
@@ -3052,12 +4013,16 @@
         const tailEdgeD = `M${tailTopPt.x.toFixed(1)},${tailTopPt.y.toFixed(1)} L${tailTipPt.x.toFixed(1)},${tailTipPt.y.toFixed(1)} L${tailBotPt.x.toFixed(1)},${tailBotPt.y.toFixed(1)}`;
         const frontEdgeD = `M${frontTop.x.toFixed(1)},${frontTop.y.toFixed(1)} L${frontBot.x.toFixed(1)},${frontBot.y.toFixed(1)}`;
 
-        // Two slightly catenary-sagged golden tow cords from sleigh rear to banner front corners
         const cordSag = isMobile ? 4 : 6;
         const cordTopD = `M${sledTop.x.toFixed(1)},${sledTop.y.toFixed(1)} Q${((sledTop.x + frontTop.x) * 0.5).toFixed(1)},${((sledTop.y + frontTop.y) * 0.5 + cordSag).toFixed(1)} ${frontTop.x.toFixed(1)},${frontTop.y.toFixed(1)}`;
         const cordBotD = `M${sledBot.x.toFixed(1)},${sledBot.y.toFixed(1)} Q${((sledBot.x + frontBot.x) * 0.5).toFixed(1)},${((sledBot.y + frontBot.y) * 0.5 + cordSag).toFixed(1)} ${frontBot.x.toFixed(1)},${frontBot.y.toFixed(1)}`;
 
-        santaBannerSvg.style.opacity = op.toFixed(3);
+        // Slightly shift text away from swallowtail notch on whichever end the notch is
+        const textOffset = dir === 1 ? '53%' : '47%';
+        bannerTextPath.setAttribute('startOffset', textOffset);
+        bannerTextPathShadow.setAttribute('startOffset', textOffset);
+
+        santaBannerSvg.style.opacity = bannerOp.toFixed(3);
         bannerGlowHalo.setAttribute('d', waveCenterD);
         bannerGlowHalo.setAttribute('stroke-width', (halfH * 2.2).toFixed(1));
         bannerBodyPath.setAttribute('d', ribbonFillD);
@@ -3078,19 +4043,17 @@
         // Delicate stardust trail off sleigh runner
         if (nowMs - santaState.lastTrailEmit > 42 && op > 0.15) {
           santaState.lastTrailEmit = nowMs;
-          spawnTrailSparkle(sledMid.x, sledMid.y, 1);
+          spawnTrailSparkle(sledMid.x, sledMid.y, 1, dir);
         }
 
         // Delicate stardust sparkles drifting off the waving swallowtail ends
-        if (!reducedMotion && nowMs - santaState.lastBannerEmit > 68 && op > 0.15) {
+        if (!reducedMotion && nowMs - santaState.lastBannerEmit > 68 && bannerOp > 0.15) {
           santaState.lastBannerEmit = nowMs;
-          const tailTop = topPts[0];
-          const tailBot = botPts[0];
-          if (tailTop.x > -20 && tailTop.x < vw + 20) {
-            spawnTrailSparkle(tailTop.x, tailTop.y, 1);
+          if (tailTopPt.x > -20 && tailTopPt.x < vw + 20) {
+            spawnTrailSparkle(tailTopPt.x, tailTopPt.y, 1, dir);
           }
-          if (tailBot.x > -20 && tailBot.x < vw + 20) {
-            spawnTrailSparkle(tailBot.x, tailBot.y, 1);
+          if (tailBotPt.x > -20 && tailBotPt.x < vw + 20) {
+            spawnTrailSparkle(tailBotPt.x, tailBotPt.y, 1, dir);
           }
         }
       }
@@ -3199,6 +4162,24 @@
         updateAndDrawSnow(skyCtx, snowFar, dt, timeSec, 12);
         updateAndDrawSnow(skyCtx, snowMid, dt, timeSec, 22);
 
+        // 3b. Soft drifting golden & ice bokeh fireflies around the misty forest & tree
+        if (hasOpened) {
+          for (let i = 0; i < ambientBokeh.length; i++) {
+            const b = ambientBokeh[i];
+            b.y += b.vy * dt;
+            b.x += Math.sin(timeSec * b.speed + b.phase) * b.vxAmp * dt;
+            if (b.y < vh * 0.28) {
+              b.y = vh + 18;
+              b.x = Math.random() * vw;
+            }
+            const pulse = 0.55 + 0.45 * Math.sin(timeSec * 1.4 + b.phase);
+            const sp = b.tint === 'gold' ? goldSparkSprite : iceSparkSprite;
+            skyCtx.globalAlpha = b.alpha * pulse;
+            skyCtx.drawImage(sp, b.x - b.size * 0.5, b.y - b.size * 0.5, b.size, b.size);
+          }
+          skyCtx.globalAlpha = 1;
+        }
+
         // 4. Star arrival flying comet trail
         if (starTrailActive) {
           const p = (nowMs - starTrailStart) / (starTrailEnd - starTrailStart);
@@ -3259,7 +4240,9 @@
         for (const el of garlandEls) el.classList.remove('is-in');
         for (const el of wireEls) el.classList.remove('is-in');
         for (const el of ledEls) el.classList.remove('is-in');
+        for (const el of icicleEls) el.classList.remove('is-in');
         for (const el of ornamentEls) el.classList.remove('is-in');
+        for (const el of charmEls) el.classList.remove('is-in');
         for (const el of bowEls) el.classList.remove('is-in');
         for (const el of giftUnderEls) el.classList.remove('is-in');
 
@@ -3267,6 +4250,8 @@
         starTrailActive = false;
 
         hideSanta();
+        hideSantaBlessing();
+        santaState.phase = 'idle';
         santaState.nextLaunchAt = Infinity;
       }
 
@@ -3309,9 +4294,15 @@
           schedule(() => bulb.classList.add('is-in'), 1660 + idx * 14);
         });
 
-        // 5. Ornaments & velvet bows pop in gently
+        // 5. Ornaments, crystal icicles, mini stars, candy canes & velvet bows pop in gently
+        icicleEls.forEach((el, idx) => {
+          schedule(() => el.classList.add('is-in'), 1720 + idx * 45);
+        });
         ornamentEls.forEach((el, idx) => {
           schedule(() => el.classList.add('is-in'), 1780 + idx * 34);
+        });
+        charmEls.forEach((el, idx) => {
+          schedule(() => el.classList.add('is-in'), 1900 + idx * 60);
         });
         bowEls.forEach((el, idx) => {
           schedule(() => el.classList.add('is-in'), 1940 + idx * 95);
@@ -3373,6 +4364,7 @@
         spawnSparkleBurst(cx, cy, 52, 235, 'gold');
 
         introOverlay.classList.add('opening');
+        sceneEl.classList.add('is-opened');
 
         // Start gentle music box automatically on user's opening gesture
         startMusic();
@@ -3388,10 +4380,13 @@
       function reopenNamePrompt() {
         clearRevealTimers();
         hideSanta();
+        hideSantaBlessing();
+        santaState.phase = 'idle';
         hasOpened = false;
         isAnimating = false;
         editNameBtn.classList.add('is-hidden');
         replayBtn.classList.add('is-hidden');
+        sceneEl.classList.remove('is-opened');
         introOverlay.classList.remove('opening', 'fade-out');
         viewerNameInput.value = viewerName;
         clearNameError();
@@ -3665,6 +4660,10 @@
         e.stopPropagation();
         replayExperience();
       });
+      santaBlessingClose.addEventListener('click', (e) => {
+        e.stopPropagation();
+        hideSantaBlessing();
+      });
 
       // Click/tap anywhere on the starry scene or tree for delicate stardust burst
       sceneEl.addEventListener('pointerdown', (e) => {
@@ -3682,13 +4681,15 @@
       window.addEventListener('resize', resize, { passive: true });
 
       // ----- BOOT -----
+      populateMistyForest();
       populateTreeDecorations();
       resize();
       if (document.fonts && document.fonts.ready) {
         document.fonts.ready.then(() => {
           if (viewerName) {
             updateBannerMetrics();
-            if (santaState.active) buildSantaFlightPath();
+            updateSantaStarName(viewerName);
+            if (santaState.active) buildSantaFlightPath(santaState.dir);
           }
         }).catch(() => {});
       }
