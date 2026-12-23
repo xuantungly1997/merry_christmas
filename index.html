@@ -688,6 +688,7 @@
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
+      padding: 4px;
       text-shadow: 0 2px 24px rgba(244, 204, 116, 0.22);
     }
 
@@ -1216,7 +1217,7 @@
     .greeting-card {
       position: relative;
       width: min(100%, 440px);
-      padding: clamp(28px, 4vw, 44px) clamp(24px, 3.8vw, 40px);
+      padding: clamp(28px, 4vw, 44px) clamp(24px, 3.8vw, 40px) clamp(18px, 2.4vw, 22px);
       border-radius: 28px;
       background: var(--glass-bg);
       border: 1px solid var(--glass-border);
@@ -1318,7 +1319,7 @@
       font-weight: 400;
       line-height: 1.08;
       margin: 2px 0 4px;
-      padding: 0 4px;
+      padding: 4px;
       background: linear-gradient(125deg, #fffaf0 0%, #f7d686 38%, #fff1c8 68%, #e2a84b 100%);
       -webkit-background-clip: text;
       background-clip: text;
@@ -1409,6 +1410,19 @@
       font-weight: 300;
       color: rgba(196, 216, 242, 0.62);
       letter-spacing: 0.03em;
+    }
+
+    .card-author-sign {
+      margin-top: 14px;
+      margin-right: clamp(-14px, -1.2vw, -4px);
+      text-align: right;
+      font-family: var(--font-script);
+      font-size: clamp(15px, 1.45vw, 17px);
+      font-weight: 400;
+      line-height: 1.25;
+      letter-spacing: 0;
+      color: rgba(246, 218, 152, 0.8);
+      text-shadow: 0 1px 10px rgba(244, 204, 116, 0.24);
     }
 
     /* ===== MOBILE POPUP OVERLAY, CLOSE BUTTON & COLLAPSED MINI CARD ===== */
@@ -1563,7 +1577,8 @@
       .card-popup-overlay .greeting-card > .card-divider,
       .card-popup-overlay .greeting-card > .card-message,
       .card-popup-overlay .greeting-card > .card-sign,
-      .card-popup-overlay .greeting-card > .card-sub-hint {
+      .card-popup-overlay .greeting-card > .card-sub-hint,
+      .card-popup-overlay .greeting-card > .card-author-sign {
         opacity: 0;
         transform: translate3d(0, 14px, 0);
         transition:
@@ -1578,28 +1593,31 @@
       .card-popup-overlay .greeting-card.is-in > .card-divider,
       .card-popup-overlay .greeting-card.is-in > .card-message,
       .card-popup-overlay .greeting-card.is-in > .card-sign,
-      .card-popup-overlay .greeting-card.is-in > .card-sub-hint {
+      .card-popup-overlay .greeting-card.is-in > .card-sub-hint,
+      .card-popup-overlay .greeting-card.is-in > .card-author-sign {
         opacity: 1;
         transform: translate3d(0, 0, 0);
       }
 
-      .card-popup-overlay .greeting-card.is-in > .card-crest     { transition-delay: 0.16s; }
-      .card-popup-overlay .greeting-card.is-in > .card-kicker    { transition-delay: 0.24s; }
-      .card-popup-overlay .greeting-card.is-in > .card-title     { transition-delay: 0.34s; }
-      .card-popup-overlay .greeting-card.is-in > .card-recipient { transition-delay: 0.44s; }
-      .card-popup-overlay .greeting-card.is-in > .card-divider   { transition-delay: 0.52s; }
-      .card-popup-overlay .greeting-card.is-in > .card-message   { transition-delay: 0.60s; }
-      .card-popup-overlay .greeting-card.is-in > .card-sign      { transition-delay: 0.74s; }
-      .card-popup-overlay .greeting-card.is-in > .card-sub-hint  { transition-delay: 0.84s; }
+      .card-popup-overlay .greeting-card.is-in > .card-crest       { transition-delay: 0.16s; }
+      .card-popup-overlay .greeting-card.is-in > .card-kicker      { transition-delay: 0.24s; }
+      .card-popup-overlay .greeting-card.is-in > .card-title       { transition-delay: 0.34s; }
+      .card-popup-overlay .greeting-card.is-in > .card-recipient   { transition-delay: 0.44s; }
+      .card-popup-overlay .greeting-card.is-in > .card-divider     { transition-delay: 0.52s; }
+      .card-popup-overlay .greeting-card.is-in > .card-message     { transition-delay: 0.60s; }
+      .card-popup-overlay .greeting-card.is-in > .card-sign        { transition-delay: 0.74s; }
+      .card-popup-overlay .greeting-card.is-in > .card-sub-hint    { transition-delay: 0.84s; }
+      .card-popup-overlay .greeting-card.is-in > .card-author-sign { transition-delay: 0.92s; }
 
-      .card-popup-overlay .greeting-card.is-reopening.is-in > .card-crest     { transition-delay: 0.06s; }
-      .card-popup-overlay .greeting-card.is-reopening.is-in > .card-kicker    { transition-delay: 0.10s; }
-      .card-popup-overlay .greeting-card.is-reopening.is-in > .card-title     { transition-delay: 0.15s; }
-      .card-popup-overlay .greeting-card.is-reopening.is-in > .card-recipient { transition-delay: 0.20s; }
-      .card-popup-overlay .greeting-card.is-reopening.is-in > .card-divider   { transition-delay: 0.24s; }
-      .card-popup-overlay .greeting-card.is-reopening.is-in > .card-message   { transition-delay: 0.29s; }
-      .card-popup-overlay .greeting-card.is-reopening.is-in > .card-sign      { transition-delay: 0.35s; }
-      .card-popup-overlay .greeting-card.is-reopening.is-in > .card-sub-hint  { transition-delay: 0.40s; }
+      .card-popup-overlay .greeting-card.is-reopening.is-in > .card-crest       { transition-delay: 0.06s; }
+      .card-popup-overlay .greeting-card.is-reopening.is-in > .card-kicker      { transition-delay: 0.10s; }
+      .card-popup-overlay .greeting-card.is-reopening.is-in > .card-title       { transition-delay: 0.15s; }
+      .card-popup-overlay .greeting-card.is-reopening.is-in > .card-recipient   { transition-delay: 0.20s; }
+      .card-popup-overlay .greeting-card.is-reopening.is-in > .card-divider     { transition-delay: 0.24s; }
+      .card-popup-overlay .greeting-card.is-reopening.is-in > .card-message     { transition-delay: 0.29s; }
+      .card-popup-overlay .greeting-card.is-reopening.is-in > .card-sign        { transition-delay: 0.35s; }
+      .card-popup-overlay .greeting-card.is-reopening.is-in > .card-sub-hint    { transition-delay: 0.40s; }
+      .card-popup-overlay .greeting-card.is-reopening.is-in > .card-author-sign { transition-delay: 0.44s; }
 
       .card-popup-overlay .greeting-card.is-closing > .card-crest,
       .card-popup-overlay .greeting-card.is-closing > .card-kicker,
@@ -1609,6 +1627,7 @@
       .card-popup-overlay .greeting-card.is-closing > .card-message,
       .card-popup-overlay .greeting-card.is-closing > .card-sign,
       .card-popup-overlay .greeting-card.is-closing > .card-sub-hint,
+      .card-popup-overlay .greeting-card.is-closing > .card-author-sign,
       .card-popup-overlay .greeting-card.is-closing > .card-close-btn {
         transition-delay: 0s !important;
         transition-duration: 0.22s !important;
@@ -1838,6 +1857,12 @@
         padding-top: 11px;
       }
 
+      .card-author-sign {
+        margin-top: 10px;
+        margin-right: 2px;
+        font-size: 14.5px;
+      }
+
       #santaRig {
         width: clamp(124px, min(42vw, 36vh), 225px);
       }
@@ -2025,7 +2050,7 @@
 
     @media (max-width: 960px) and (max-height: 620px) {
       .card-popup-overlay .greeting-card {
-        padding: 16px 18px 14px;
+        padding: 16px 18px 18px;
         border-radius: 20px;
       }
 
@@ -2045,6 +2070,12 @@
       .card-popup-overlay .card-sign {
         margin-top: 8px;
         padding-top: 8px;
+        font-size: 13.5px;
+      }
+
+      .card-popup-overlay .card-author-sign {
+        margin-top: 6px;
+        margin-right: 4px;
         font-size: 13.5px;
       }
     }
@@ -2071,7 +2102,7 @@
       }
 
       .greeting-card {
-        padding: 18px 22px 16px;
+        padding: 18px 22px 18px;
         border-radius: 22px;
         max-height: calc(100dvh - 66px);
         overflow-y: auto;
@@ -2114,6 +2145,12 @@
       .card-sub-hint {
         margin-top: 6px;
         font-size: 10.5px;
+      }
+
+      .card-author-sign {
+        margin-top: 8px;
+        margin-right: 0;
+        font-size: 14.5px;
       }
     }
 
@@ -2217,7 +2254,7 @@
         transition: opacity 0.32s ease, transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
       }
 
-      /* Skip 9-element staggered child transitions on mobile -> single clean GPU card fade */
+      /* Skip staggered child transitions on mobile -> single clean GPU card fade */
       .card-popup-overlay .greeting-card > .card-crest,
       .card-popup-overlay .greeting-card > .card-kicker,
       .card-popup-overlay .greeting-card > .card-title,
@@ -2226,6 +2263,7 @@
       .card-popup-overlay .greeting-card > .card-message,
       .card-popup-overlay .greeting-card > .card-sign,
       .card-popup-overlay .greeting-card > .card-sub-hint,
+      .card-popup-overlay .greeting-card > .card-author-sign,
       .card-popup-overlay .greeting-card > .card-close-btn {
         opacity: 1 !important;
         transform: none !important;
@@ -3592,6 +3630,7 @@
 
           <p class="card-sign">— Gửi trọn yêu thương mùa Đông —</p>
           <p class="card-sub-hint">Chạm vào bầu trời hoặc cây thông để rắc thêm bụi sao ✨</p>
+          <p class="card-author-sign">nxtung10 siêu đẹp zai.</p>
         </article>
 
         <!-- Compact folded card shown below the tree on mobile after closing popup -->
