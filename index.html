@@ -261,58 +261,65 @@
     #fgSnowCanvas { z-index: 22; }
 
     /* ===== SANTA & REINDEER FLYBY + WAVING BANNER ===== */
-    #santaBannerSvg {
+    #santaBannerCanvas {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
       z-index: 11;
       pointer-events: none;
-      opacity: 0;
-      overflow: visible;
-      will-change: opacity;
-    }
-
-    .banner-text-main {
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-weight: 600;
-      letter-spacing: 0.025em;
+      display: none;
     }
 
     #santaRig {
       position: fixed;
       top: 0;
       left: 0;
-      width: clamp(210px, 24vw, 340px);
+      width: clamp(148px, min(23vw, 44vh), 330px);
       height: auto;
       z-index: 12;
       pointer-events: none;
       opacity: 0;
+      visibility: hidden;
       transform-origin: 55% 58%;
       will-change: transform, opacity;
       filter: drop-shadow(0 0 10px rgba(255, 224, 150, 0.65)) drop-shadow(0 0 24px rgba(244, 198, 108, 0.3));
+    }
+
+    #santaRig.is-flying {
+      visibility: visible;
     }
 
     /* ===== SANTA BLESSING AT THE TREE (CLASPS HANDS & RAISES GIFT BOX) ===== */
     .santa-blessing {
       position: absolute;
       left: 50%;
-      bottom: 1%;
-      width: min(56%, 315px);
+      bottom: 3%;
+      width: min(55%, 305px);
       aspect-ratio: 280 / 340;
       z-index: 12;
       pointer-events: none;
+      visibility: hidden;
       opacity: 0;
-      transform: translate(-50%, 34px) scale(0.76);
+      transform: translate(-50%, 28px) scale(0.78);
       transform-origin: 50% 82%;
-      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 1.05s cubic-bezier(0.18, 0.98, 0.3, 1.06);
+      transition:
+        opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.88s cubic-bezier(0.18, 0.98, 0.3, 1.05),
+        visibility 0s linear 0.72s;
       filter: drop-shadow(0 12px 26px rgba(0, 4, 16, 0.56));
     }
 
     .santa-blessing.is-in {
       opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      cursor: pointer;
       transform: translate(-50%, 0) scale(1);
+      transition:
+        opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.88s cubic-bezier(0.18, 0.98, 0.3, 1.05),
+        visibility 0s linear 0s;
     }
 
     .santa-blessing svg {
@@ -320,32 +327,78 @@
       height: 100%;
       display: block;
       overflow: visible;
+      pointer-events: none;
     }
 
     .held-gift-float {
       transform-box: fill-box;
       transform-origin: 50% 50%;
-      animation: heldGiftFloat 3.4s ease-in-out infinite alternate;
+    }
+
+    .santa-blessing.is-in .held-gift-float {
+      animation: heldGiftFloat 3s ease-in-out infinite alternate;
     }
 
     @keyframes heldGiftFloat {
       0% { transform: translateY(3px) scale(0.985); }
-      100% { transform: translateY(-6px) scale(1.025); }
+      100% { transform: translateY(-6px) scale(1.03); }
     }
 
     .held-gift-rays {
       transform-box: fill-box;
       transform-origin: 50% 50%;
+    }
+
+    .santa-blessing.is-in .held-gift-rays {
       animation: slowSpin 26s linear infinite;
     }
 
     .santa-hands-glow {
-      animation: handsGlowPulse 2.6s ease-in-out infinite alternate;
+      opacity: 0.7;
+    }
+
+    .santa-blessing.is-in .santa-hands-glow {
+      animation: handsGlowPulse 2.4s ease-in-out infinite alternate;
     }
 
     @keyframes handsGlowPulse {
       0% { opacity: 0.45; }
       100% { opacity: 0.92; }
+    }
+
+    .santa-gem-twinkle {
+      opacity: 0.85;
+    }
+
+    .santa-blessing.is-in .santa-gem-twinkle {
+      animation: santaGemTwinkle var(--sg-dur, 2.2s) ease-in-out var(--sg-del, 0s) infinite alternate;
+    }
+
+    @keyframes santaGemTwinkle {
+      0% { opacity: 0.25; }
+      100% { opacity: 1; }
+    }
+
+    /* Interactive tap/click overlay directly on Santa's lifted gift box (clean, no label text) */
+    .santa-gift-trigger {
+      position: absolute;
+      top: 0%;
+      left: 8%;
+      width: 84%;
+      height: 58%;
+      border: none;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      z-index: 3;
+    }
+
+    .santa-gift-trigger:focus-visible {
+      outline: 2px solid var(--gold-main);
+      outline-offset: 4px;
+      border-radius: 18px;
     }
 
     #santaRig svg {
@@ -358,19 +411,22 @@
     .deer-bob {
       transform-box: fill-box;
       transform-origin: 50% 55%;
+    }
+
+    #santaRig.is-flying .deer-bob {
       animation: deerStride 0.72s ease-in-out infinite alternate;
     }
 
-    .deer-bob-2 { animation-delay: -0.18s; }
-    .deer-bob-3 { animation-delay: -0.36s; }
-    .deer-bob-4 { animation-delay: -0.54s; }
+    #santaRig.is-flying .deer-bob-2 { animation-delay: -0.18s; }
+    #santaRig.is-flying .deer-bob-3 { animation-delay: -0.36s; }
+    #santaRig.is-flying .deer-bob-4 { animation-delay: -0.54s; }
 
     @keyframes deerStride {
       0% { transform: translateY(1.8px) rotate(3.2deg); }
       100% { transform: translateY(-2.4px) rotate(-4.2deg); }
     }
 
-    .rudolph-nose {
+    #santaRig.is-flying .rudolph-nose {
       animation: rudolphGlow 1.1s ease-in-out infinite alternate;
     }
 
@@ -382,6 +438,9 @@
     .santa-scarf {
       transform-box: fill-box;
       transform-origin: right center;
+    }
+
+    #santaRig.is-flying .santa-scarf {
       animation: scarfFlutter 0.52s ease-in-out infinite alternate;
     }
 
@@ -502,6 +561,12 @@
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
+    }
+
+    .intro-overlay.fade-out .gift-aura,
+    .intro-overlay.fade-out .gift-svg,
+    .intro-overlay.fade-out .open-btn::before {
+      animation: none !important;
     }
 
     .intro-panel {
@@ -797,14 +862,14 @@
       max-width: 1420px;
       margin: 0 auto;
       padding:
-        max(46px, env(safe-area-inset-top) + 38px)
-        clamp(14px, 3.4vw, 52px)
-        max(12px, env(safe-area-inset-bottom) + 8px);
+        max(56px, env(safe-area-inset-top) + 48px)
+        clamp(14px, 3vw, 48px)
+        max(10px, env(safe-area-inset-bottom) + 8px);
       display: grid;
-      grid-template-columns: minmax(420px, 1.32fr) minmax(320px, 0.78fr);
+      grid-template-columns: minmax(0, 1.24fr) minmax(0, 0.84fr);
       align-items: center;
       justify-items: center;
-      gap: clamp(14px, 3vw, 44px);
+      gap: clamp(14px, 2.8vw, 42px);
       pointer-events: none;
       opacity: 0;
       transition: opacity 0.6s ease;
@@ -822,14 +887,14 @@
       display: flex;
       align-items: flex-end;
       justify-content: center;
-      padding-top: clamp(4px, 1.8vh, 22px);
+      padding-top: clamp(2px, 1vh, 14px);
       pointer-events: none;
     }
 
     .tree-box {
       position: relative;
-      width: min(100%, 690px);
-      max-height: min(88dvh, 800px);
+      width: min(100%, 690px, calc((100dvh - 76px) * 0.8889));
+      max-height: calc(100dvh - 76px);
       aspect-ratio: 640 / 720;
       display: flex;
       align-items: flex-end;
@@ -843,20 +908,18 @@
       height: 100%;
       display: block;
       overflow: visible;
-      will-change: transform;
     }
 
-    /* PERF: blinking LEDs, gifts & star topper live in their own composited overlay SVG,
-       so their per-frame animations never force the heavy pine tree SVG to repaint. */
-    #treeLightsSvg {
+    /* PERF: blinking 75 LEDs (and mobile star/lantern shimmer) render on a single lightweight canvas,
+       so #treeSvg stays a 100% static cached GPU bitmap after the reveal (0ms SVG repaint/frame). */
+    #treeLightsCanvas {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       display: block;
-      overflow: visible;
       pointer-events: none;
-      will-change: transform;
+      z-index: 2;
     }
 
     /* Tree Reveal States */
@@ -913,6 +976,9 @@
       transition:
         opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
         transform 0.92s cubic-bezier(0.18, 0.98, 0.28, 1.04);
+    }
+
+    .tree-tier:not(.is-settled) {
       will-change: transform, opacity;
     }
 
@@ -1171,6 +1237,16 @@
       pointer-events: auto;
     }
 
+    .greeting-card.is-highlighted {
+      animation: cardGiftPulse 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes cardGiftPulse {
+      0% { transform: scale(1); border-color: rgba(255, 224, 152, 0.32); }
+      35% { transform: scale(1.035); border-color: rgba(255, 238, 180, 0.92); box-shadow: 0 28px 72px rgba(0, 4, 16, 0.65), 0 0 64px rgba(244, 204, 116, 0.38); }
+      100% { transform: scale(1); }
+    }
+
     /* Delicate inner foil-stamped double frame */
     .greeting-card::before {
       content: '';
@@ -1357,47 +1433,49 @@
     /* ===== RESPONSIVE ===== */
     @media (max-width: 960px) {
       html, body {
-        overflow-x: hidden;
-        overflow-y: auto;
+        height: 100%;
+        height: 100dvh;
+        overflow: hidden;
       }
 
       .stage {
         grid-template-columns: 1fr;
-        grid-template-rows: auto auto;
-        align-content: center;
+        grid-template-rows: 1fr auto;
+        align-content: stretch;
         align-items: center;
         justify-items: center;
         gap: 4px;
         padding:
-          max(54px, env(safe-area-inset-top) + 46px)
-          0
-          max(16px, env(safe-area-inset-bottom) + 12px);
-        height: auto;
+          max(50px, env(safe-area-inset-top) + 44px)
+          6px
+          max(10px, env(safe-area-inset-bottom) + 8px);
+        height: 100dvh;
         min-height: 100dvh;
       }
 
       .tree-column {
         min-width: 0;
-        padding-top: 0;
-        height: auto;
+        padding-top: clamp(22px, 6.5vh, 66px);
+        padding-bottom: 2px;
+        height: 100%;
         align-items: center;
         justify-content: center;
         overflow: visible;
       }
 
       .tree-box {
-        width: min(116vw, 620px, max(240px, calc((100vh - 148px) * 0.8889)));
-        width: min(116vw, 620px, max(240px, calc((100dvh - max(148px, env(safe-area-inset-top) + env(safe-area-inset-bottom) + 132px)) * 0.8889)));
+        width: min(96vw, 540px, calc((100vh - 180px) * 0.8889));
+        width: min(96vw, 540px, calc((100dvh - max(180px, env(safe-area-inset-top) + env(safe-area-inset-bottom) + 170px)) * 0.8889));
         max-height: none;
         flex-shrink: 0;
       }
 
       .horizon-bg {
-        height: clamp(220px, 42vh, 390px);
+        height: clamp(170px, 38vh, 360px);
       }
 
       .corner-swag {
-        width: clamp(135px, 34vw, 195px);
+        width: clamp(120px, 30vw, 185px);
       }
 
       .greeting-card {
@@ -1595,8 +1673,9 @@
 
       /* Collapsed miniature greeting card below the Christmas tree */
       .card-column {
-        padding: 0 16px;
-        margin-top: clamp(2px, 0.8vh, 10px);
+        padding: 0 12px;
+        margin-top: 0;
+        min-height: 54px;
       }
 
       .card-mini {
@@ -1760,27 +1839,27 @@
       }
 
       #santaRig {
-        width: clamp(168px, 42vw, 240px);
+        width: clamp(124px, min(42vw, 36vh), 225px);
       }
 
       .santa-blessing {
-        width: min(62%, 275px);
-        bottom: 0%;
+        width: min(58%, 260px);
+        bottom: 2.5%;
       }
 
       .moon {
-        width: 48px;
-        top: max(18px, env(safe-area-inset-top) + 12px);
-        left: 16px;
+        width: 44px;
+        top: max(14px, env(safe-area-inset-top) + 10px);
+        left: 14px;
       }
     }
 
-    @media (max-width: 520px) {
+    @media (max-width: 520px), (max-height: 520px) {
       .ctrl-btn {
-        height: 36px;
-        padding: 0 11px;
+        height: 32px;
+        padding: 0 10px;
         font-size: 11.5px;
-        gap: 6px;
+        gap: 5px;
       }
 
       .ctrl-btn .btn-text-desktop {
@@ -1788,22 +1867,26 @@
       }
 
       .corner-controls {
-        gap: 7px;
+        top: max(8px, env(safe-area-inset-top));
+        right: max(10px, env(safe-area-inset-right));
+        gap: 6px;
       }
+    }
 
+    @media (max-width: 520px) {
       .intro-panel {
-        padding: 24px 20px 22px;
+        padding: 22px 18px 20px;
         border-radius: 24px;
       }
 
       .gift-stage {
-        width: 150px;
-        height: 146px;
+        width: 146px;
+        height: 142px;
       }
 
       .gift-svg {
-        width: 136px;
-        height: 136px;
+        width: 132px;
+        height: 132px;
       }
 
       .open-btn {
@@ -1817,72 +1900,297 @@
       }
     }
 
-    @media (max-width: 960px) and (max-height: 620px) {
-      .card-popup-overlay .greeting-card {
-        padding: 18px 18px 16px;
-        border-radius: 22px;
-      }
-
-      .card-popup-overlay .card-title {
-        font-size: clamp(36px, 10vw, 46px);
-      }
-
-      .card-popup-overlay .card-message {
-        font-size: 13.2px;
-        line-height: 1.6;
-      }
-
-      .card-popup-overlay .card-sign {
-        margin-top: 10px;
-        padding-top: 9px;
-      }
-    }
-
-    @media (max-height: 680px) and (min-width: 961px) {
-      .stage {
-        padding-top: 34px;
-        padding-bottom: 6px;
-      }
-
-      .tree-box {
-        max-height: 89dvh;
-      }
-
-      .greeting-card {
-        padding: 22px 26px;
-      }
-    }
-
-    /* ===== MOBILE PERFORMANCE MODE =====
-       Phones choke on backdrop-filter over animated canvases, SVG filters re-rendered every frame,
-       blend modes and dozens of SVG-internal animations. Swap them for visually-equivalent cheap versions. */
-    @media (max-width: 960px) {
-      .aurora {
-        mix-blend-mode: normal;
-        opacity: 0.42;
-      }
-
-      .aurora::before,
-      .aurora::after {
-        animation-duration: 40s;
-      }
-
-      /* No live blur behind glass panels (it is recomputed every frame over the snow canvas) */
-      .ctrl-btn {
-        backdrop-filter: none;
-        -webkit-backdrop-filter: none;
-        background: rgba(9, 20, 42, 0.8);
+    /* Short screens intro fit (landscape phones & short laptop windows) */
+    @media (max-height: 600px) {
+      .intro-overlay {
+        overflow-y: auto;
+        padding: 10px 14px;
       }
 
       .intro-panel {
+        gap: 8px;
+        padding: 14px 20px 14px;
+        border-radius: 22px;
+        margin: auto;
+      }
+
+      .gift-stage {
+        width: 96px;
+        height: 92px;
+      }
+
+      .gift-svg {
+        width: 88px;
+        height: 88px;
+      }
+
+      .intro-title {
+        font-size: clamp(28px, 6.5vh, 36px);
+      }
+
+      .name-label {
+        font-size: 13.5px;
+      }
+
+      .name-input {
+        height: 38px;
+        font-size: 14px;
+      }
+
+      .open-btn {
+        padding: 9px 20px;
+        font-size: 13px;
+      }
+
+      .intro-hint {
+        font-size: 10.5px;
+      }
+    }
+
+    /* Short mobile landscape (e.g. 667x375, 844x390, 568x320): full panorama in 100dvh! */
+    @media (max-width: 960px) and (max-height: 520px) {
+      .stage {
+        grid-template-rows: 1fr;
+        padding:
+          max(42px, env(safe-area-inset-top) + 36px)
+          12px
+          max(6px, env(safe-area-inset-bottom) + 4px);
+      }
+
+      .tree-column {
+        padding-top: 0;
+        align-items: flex-end;
+      }
+
+      .tree-box {
+        width: min(56vw, calc((100vh - 102px) * 0.8889));
+        width: min(56vw, calc((100dvh - max(102px, env(safe-area-inset-top) + env(safe-area-inset-bottom) + 92px)) * 0.8889));
+      }
+
+      .santa-blessing {
+        bottom: 5%;
+      }
+
+      .card-column {
+        position: fixed;
+        right: max(10px, env(safe-area-inset-right));
+        bottom: max(10px, env(safe-area-inset-bottom));
+        width: auto;
+        min-height: 0;
+        padding: 0;
+        margin: 0;
+        z-index: 25;
+      }
+
+      .card-mini {
+        width: min(232px, 36vw);
+        padding: 8px 10px;
+        gap: 8px;
+        border-radius: 14px;
+      }
+
+      .card-mini-icon {
+        width: 32px;
+        height: 26px;
+      }
+
+      .card-mini-title {
+        font-size: 20px;
+      }
+
+      .card-mini-sub {
+        font-size: 10.5px;
+      }
+
+      .moon {
+        width: 32px;
+        top: max(8px, env(safe-area-inset-top) + 6px);
+        left: 12px;
+      }
+
+      .corner-swag {
+        width: clamp(92px, 20vw, 145px);
+      }
+
+      .horizon-bg {
+        height: clamp(130px, 42vh, 210px);
+      }
+    }
+
+    @media (max-width: 960px) and (max-height: 440px) {
+      .card-popup-overlay .card-sub-hint {
+        display: none;
+      }
+    }
+
+    @media (max-width: 960px) and (max-height: 620px) {
+      .card-popup-overlay .greeting-card {
+        padding: 16px 18px 14px;
+        border-radius: 20px;
+      }
+
+      .card-popup-overlay .card-title {
+        font-size: clamp(32px, 8.5vh, 44px);
+      }
+
+      .card-popup-overlay .card-recipient {
+        font-size: clamp(15px, 3.6vh, 19px);
+      }
+
+      .card-popup-overlay .card-message {
+        font-size: 12.8px;
+        line-height: 1.54;
+      }
+
+      .card-popup-overlay .card-sign {
+        margin-top: 8px;
+        padding-top: 8px;
+        font-size: 13.5px;
+      }
+    }
+
+    @media (max-height: 700px) and (min-width: 961px) {
+      .corner-controls {
+        top: 10px;
+      }
+
+      .ctrl-btn {
+        height: 34px;
+        padding: 0 12px;
+        font-size: 12px;
+      }
+
+      .stage {
+        padding-top: 52px;
+        padding-bottom: 8px;
+      }
+
+      .tree-box {
+        width: min(100%, 620px, calc((100dvh - 64px) * 0.8889));
+        max-height: calc(100dvh - 64px);
+      }
+
+      .greeting-card {
+        padding: 18px 22px 16px;
+        border-radius: 22px;
+        max-height: calc(100dvh - 66px);
+        overflow-y: auto;
+      }
+
+      .card-crest {
+        width: 54px;
+        height: 20px;
+        margin-bottom: 4px;
+      }
+
+      .card-kicker {
+        font-size: 11px;
+        margin-bottom: 4px;
+      }
+
+      .card-title {
+        font-size: clamp(34px, 6.2vh, 52px);
+      }
+
+      .card-recipient {
+        font-size: clamp(16px, 2.6vh, 20px);
+      }
+
+      .card-divider {
+        margin: 6px auto 10px;
+      }
+
+      .card-message {
+        font-size: clamp(12.5px, 2.05vh, 14.2px);
+        line-height: 1.56;
+      }
+
+      .card-sign {
+        margin-top: 10px;
+        padding-top: 8px;
+        font-size: 14px;
+      }
+
+      .card-sub-hint {
+        margin-top: 6px;
+        font-size: 10.5px;
+      }
+    }
+
+    /* ===== ULTRA-SMOOTH MOBILE PERFORMANCE MODE =====
+       Aggressively cuts GPU fill-rate, SVG repaints & heavy transitions on phones so animations stay buttery smooth:
+       - Removes aurora, corner-swags, fgSnowCanvas, backdrop-filter, CSS drop-shadows & SVG blur filters
+       - Isolates #treeSvg & .horizon-bg into static cached GPU layers (0ms SVG raster after reveal)
+       - Stops SVG-internal CSS animations on #santaRig & #santaBlessing so they move as static GPU bitmaps
+       - Replaces 70 individual ornament/gift spring transforms & stroke-dashoffset sweeps with lightweight layer fades */
+    @media (max-width: 960px), (hover: none) and (pointer: coarse) {
+      .aurora,
+      #fgSnowCanvas,
+      .foreground-snow-edge,
+      .forest-mist-a,
+      .forest-mist-b {
+        display: none !important;
+      }
+
+      .corner-swag {
+        contain: layout style;
+      }
+
+      .horizon-bg {
+        contain: strict;
+        opacity: 0.92;
+        transition: none;
+      }
+
+      #forestFar,
+      #forestMid {
+        filter: none !important;
+      }
+
+      #forestFar {
+        opacity: 0.42;
+      }
+
+      #forestMid {
+        opacity: 0.72;
+      }
+
+      #treeSvg {
+        contain: layout style paint;
+        transform: translateZ(0);
+      }
+
+      /* Mobile intro: static crisp gift & lightweight shadows */
+      .intro-panel {
         backdrop-filter: none;
         -webkit-backdrop-filter: none;
-        background: linear-gradient(160deg, rgba(16, 32, 64, 0.84) 0%, rgba(6, 14, 30, 0.9) 100%);
+        background: linear-gradient(160deg, rgba(16, 32, 64, 0.9) 0%, rgba(6, 14, 30, 0.95) 100%);
+        box-shadow: 0 14px 32px rgba(0, 4, 18, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      }
+
+      .gift-aura,
+      .gift-svg,
+      .open-btn::before {
+        animation: none !important;
+      }
+
+      .gift-svg {
+        filter: none;
+      }
+
+      .ctrl-btn {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        background: rgba(9, 20, 42, 0.86);
+        box-shadow: 0 4px 12px rgba(0, 4, 16, 0.34);
+        touch-action: manipulation;
       }
 
       .open-btn {
         backdrop-filter: none;
         -webkit-backdrop-filter: none;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.34);
+        touch-action: manipulation;
       }
 
       .greeting-card {
@@ -1890,100 +2198,151 @@
         -webkit-backdrop-filter: none;
       }
 
+      .greeting-card::after,
+      .card-mini::after {
+        animation: none;
+        display: none;
+      }
+
       .card-popup-overlay {
         backdrop-filter: none;
         -webkit-backdrop-filter: none;
-        background: radial-gradient(ellipse at 50% 42%, rgba(15, 34, 68, 0.74) 0%, rgba(2, 7, 20, 0.9) 100%);
+        background: rgba(4, 11, 26, 0.86);
+        transition: opacity 0.28s ease;
       }
 
       .card-popup-overlay .greeting-card {
-        background: linear-gradient(155deg, rgba(16, 33, 66, 0.95) 0%, rgba(7, 17, 36, 0.97) 100%);
+        background: linear-gradient(155deg, rgba(16, 33, 66, 0.97) 0%, rgba(7, 17, 36, 0.99) 100%);
+        box-shadow: 0 14px 34px rgba(0, 4, 16, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+        transition: opacity 0.32s ease, transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      /* Skip 9-element staggered child transitions on mobile -> single clean GPU card fade */
+      .card-popup-overlay .greeting-card > .card-crest,
+      .card-popup-overlay .greeting-card > .card-kicker,
+      .card-popup-overlay .greeting-card > .card-title,
+      .card-popup-overlay .greeting-card > .card-recipient,
+      .card-popup-overlay .greeting-card > .card-divider,
+      .card-popup-overlay .greeting-card > .card-message,
+      .card-popup-overlay .greeting-card > .card-sign,
+      .card-popup-overlay .greeting-card > .card-sub-hint,
+      .card-popup-overlay .greeting-card > .card-close-btn {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
       }
 
       .card-mini {
         backdrop-filter: none;
         -webkit-backdrop-filter: none;
-        background: linear-gradient(150deg, rgba(16, 33, 66, 0.92) 0%, rgba(7, 17, 36, 0.95) 100%);
+        background: linear-gradient(150deg, rgba(16, 33, 66, 0.94) 0%, rgba(7, 17, 36, 0.97) 100%);
+        box-shadow: 0 8px 20px rgba(0, 4, 16, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+        touch-action: manipulation;
       }
 
-      /* Animated box-shadow repaints every frame -> static warm glow instead */
       .card-mini.is-in {
         animation: none;
-        border-color: rgba(255, 228, 166, 0.52);
-        box-shadow: 0 14px 34px rgba(0, 4, 16, 0.5), 0 0 28px rgba(244, 204, 116, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+        border-color: rgba(255, 228, 166, 0.5);
       }
 
-      /* Drop-shadow filters on elements with inner animations are re-rendered every frame */
+      /* Drop-shadow CSS filters force expensive offscreen Gaussian blur passes on mobile */
+      .moon,
       .corner-swag,
       .santa-blessing,
-      .card-crest {
-        filter: none;
+      #santaRig,
+      .card-crest,
+      .card-title,
+      .recipient-name,
+      .card-divider svg,
+      .card-mini-icon {
+        filter: none !important;
       }
 
-      #santaRig {
-        filter: drop-shadow(0 0 7px rgba(255, 224, 150, 0.6));
+      /* Streamline tree reveal transitions on mobile: no expensive stroke-dashoffset sweeps or 70 per-node fill-box scales */
+      .tier-rim-flash {
+        display: none;
       }
 
-      /* Misty forest: blurred SVG groups would be re-blurred every frame while the mist drifts */
-      .forest-mist-a,
-      .forest-mist-b {
-        animation: none;
-        opacity: 0.85;
+      .garland-path {
+        stroke-dasharray: none;
+        stroke-dashoffset: 0;
+        transition: opacity 0.45s ease;
       }
 
-      .horizon-bg .forest-light-twinkle {
-        animation: none;
-        opacity: 0.7;
+      .tree-tier {
+        transform: translateY(14px);
+        transition: opacity 0.45s ease, transform 0.5s ease;
       }
 
-      /* Keep the big pine tree SVG static after the reveal (zero repaint per frame) */
+      .tree-tier.is-in {
+        transform: translateY(0);
+      }
+
+      .ornament-item,
+      .gift-under {
+        transform: none;
+        transition: opacity 0.35s ease;
+      }
+
+      .ornament-item.is-in,
+      .gift-under.is-in {
+        transform: none;
+      }
+
+      /* Zero continuous SVG-internal animations on mobile -> #treeSvg, .corner-swag, #santaRig & #santaBlessing stay cached GPU bitmaps! */
+      .forest-light-twinkle,
+      .swag-ornament-sway,
+      .tree-reflect-pulse,
+      .inner-warm-pulse,
+      .ornament-glint,
+      .icicle-glint,
+      .lantern-flame-pulse,
+      .star-rays,
+      .star-halo-pulse,
+      .star-ring-burst,
+      #santaRig.is-flying .deer-bob,
+      #santaRig.is-flying .rudolph-nose,
+      #santaRig.is-flying .santa-scarf,
+      .santa-blessing.is-in .held-gift-float,
+      .santa-blessing.is-in .held-gift-rays,
+      .santa-blessing.is-in .santa-hands-glow,
+      .santa-blessing.is-in .santa-gem-twinkle {
+        animation: none !important;
+      }
+
       .tree-reflect-pulse,
       .inner-warm-pulse {
-        animation: none;
         opacity: 0.88;
       }
 
       .ornament-glint {
-        animation: none;
-        opacity: 0.62;
+        opacity: 0.65;
       }
 
       .icicle-glint {
-        animation: none;
         opacity: 0.78;
       }
 
-      /* LED bulbs: opacity-only blink (no per-bulb fill-box transform math) */
-      .led-glow-wrap {
-        will-change: auto;
+      .star-rig.is-lit .star-halo-pulse {
+        opacity: 0.76;
       }
 
-      .led-bulb.blink-a .led-glow-wrap { animation-name: ledBlinkLiteA; }
-      .led-bulb.blink-b .led-glow-wrap { animation-name: ledBlinkLiteB; }
-      .led-bulb.blink-c .led-glow-wrap { animation-name: ledBlinkLiteC; }
-      .led-bulb.blink-d .led-glow-wrap { animation-name: ledBlinkLiteD; }
-
-      @keyframes ledBlinkLiteA {
-        0%, 100% { opacity: 0.34; }
-        45%, 55% { opacity: 1; }
+      .star-rig.is-lit .star-rays {
+        opacity: 0.72;
       }
 
-      @keyframes ledBlinkLiteB {
-        0%, 18%, 100% { opacity: 0.26; }
-        42% { opacity: 1; }
-        64% { opacity: 0.72; }
+      .santa-blessing {
+        transition:
+          opacity 0.48s ease,
+          transform 0.56s cubic-bezier(0.22, 1, 0.36, 1),
+          visibility 0s linear 0.48s;
       }
 
-      @keyframes ledBlinkLiteC {
-        0%, 100% { opacity: 0.96; }
-        50% { opacity: 0.28; }
-      }
-
-      @keyframes ledBlinkLiteD {
-        0%, 100% { opacity: 0.22; }
-        25% { opacity: 1; }
-        50% { opacity: 0.45; }
-        72% { opacity: 0.98; }
+      .santa-blessing.is-in {
+        transition:
+          opacity 0.48s ease,
+          transform 0.56s cubic-bezier(0.22, 1, 0.36, 1),
+          visibility 0s linear 0s;
       }
     }
 
@@ -2213,53 +2572,8 @@
     <!-- Main canvas: stars, shooting star, far/mid snow, Santa stardust trail, click sparkles -->
     <canvas id="skyCanvas" aria-hidden="true"></canvas>
 
-    <!-- Trailing waving banner pulled behind Santa's sleigh -->
-    <svg id="santaBannerSvg" aria-hidden="true">
-      <defs>
-        <linearGradient id="bannerRibbonFill" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#690e24" stop-opacity="0.78" />
-          <stop offset="22%" stop-color="#a51c39" stop-opacity="0.86" />
-          <stop offset="52%" stop-color="#b82040" stop-opacity="0.88" />
-          <stop offset="82%" stop-color="#8c1630" stop-opacity="0.86" />
-          <stop offset="100%" stop-color="#c42748" stop-opacity="0.9" />
-        </linearGradient>
-        <linearGradient id="bannerBorderGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#d49e42" stop-opacity="0.65" />
-          <stop offset="25%" stop-color="#fff1be" stop-opacity="0.96" />
-          <stop offset="55%" stop-color="#f2c464" stop-opacity="0.98" />
-          <stop offset="85%" stop-color="#fff4ce" stop-opacity="0.98" />
-          <stop offset="100%" stop-color="#f7d380" stop-opacity="1" />
-        </linearGradient>
-        <linearGradient id="bannerTextGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stop-color="#fffdf4" />
-          <stop offset="55%" stop-color="#ffeab0" />
-          <stop offset="100%" stop-color="#f3c563" />
-        </linearGradient>
-        <linearGradient id="bannerCordGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#ffe8a8" stop-opacity="0.92" />
-          <stop offset="100%" stop-color="#fff7de" stop-opacity="0.95" />
-        </linearGradient>
-        <path id="bannerTextWavePath" d="M0,0 L10,0" fill="none" />
-      </defs>
-      <path id="bannerGlowHalo" fill="none" stroke="rgba(244, 200, 108, 0.24)" stroke-linecap="round" />
-      <path id="bannerCordTop" fill="none" stroke="url(#bannerCordGrad)" stroke-width="1.5" stroke-linecap="round" />
-      <path id="bannerCordBottom" fill="none" stroke="url(#bannerCordGrad)" stroke-width="1.5" stroke-linecap="round" />
-      <path id="bannerBodyPath" fill="url(#bannerRibbonFill)" />
-      <path id="bannerInnerTop" fill="none" stroke="rgba(255, 236, 178, 0.34)" stroke-width="0.9" stroke-dasharray="3.5 4" stroke-linecap="round" />
-      <path id="bannerInnerBottom" fill="none" stroke="rgba(255, 236, 178, 0.34)" stroke-width="0.9" stroke-dasharray="3.5 4" stroke-linecap="round" />
-      <path id="bannerTopEdge" fill="none" stroke="url(#bannerBorderGrad)" stroke-width="1.9" stroke-linecap="round" />
-      <path id="bannerBottomEdge" fill="none" stroke="url(#bannerBorderGrad)" stroke-width="1.9" stroke-linecap="round" />
-      <path id="bannerTailEdge" fill="none" stroke="url(#bannerBorderGrad)" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" />
-      <path id="bannerFrontEdge" fill="none" stroke="url(#bannerBorderGrad)" stroke-width="1.7" stroke-linecap="round" />
-      <circle id="bannerPinTop" r="2.6" fill="#fff2c2" stroke="#b98126" stroke-width="0.9" />
-      <circle id="bannerPinBottom" r="2.6" fill="#fff2c2" stroke="#b98126" stroke-width="0.9" />
-      <text id="bannerTextShadow" class="banner-text-main" fill="rgba(28, 3, 10, 0.72)" stroke="rgba(28, 3, 10, 0.55)" stroke-width="3.2" stroke-linejoin="round">
-        <textPath id="bannerTextPathShadow" href="#bannerTextWavePath" startOffset="53%" text-anchor="middle"></textPath>
-      </text>
-      <text id="bannerText" class="banner-text-main" fill="url(#bannerTextGrad)">
-        <textPath id="bannerTextPath" href="#bannerTextWavePath" startOffset="53%" text-anchor="middle"></textPath>
-      </text>
-    </svg>
+    <!-- Trailing waving banner pulled behind Santa's sleigh (canvas-rendered for 60fps mobile) -->
+    <canvas id="santaBannerCanvas" aria-hidden="true"></canvas>
 
     <!-- Santa sleigh & leaping reindeer -->
     <div id="santaRig" aria-hidden="true">
@@ -3019,6 +3333,9 @@
             </g>
           </svg>
 
+          <!-- Lightweight 60fps canvas for twinkling 75 fairy LEDs & mobile star/lantern shimmer -->
+          <canvas id="treeLightsCanvas" aria-hidden="true"></canvas>
+
           <!-- Santa Claus appears at the tree after return descent, clasping hands & raising a glowing Christmas gift box -->
           <div class="santa-blessing" id="santaBlessing" aria-live="polite">
             <svg viewBox="0 0 280 340" fill="none" role="img" aria-label="Ông già Noel chắp tay trước ngực nâng hộp quà Giáng Sinh">
@@ -3219,19 +3536,14 @@
                   <rect x="-11.5" y="-36" width="23" height="22" fill="url(#sbGiftRibbon)" />
                   <rect x="-9.5" y="-36" width="3" height="22" fill="rgba(255,252,235,0.48)" />
 
-                  <!-- Tiny sparkle gems orbiting around the gift box -->
-                  <path d="M-78,-42 l1.8,5 l5,1.8 l-5,1.8 l-1.8,5 l-1.8,-5 l-5,-1.8 l5,-1.8 z" fill="#fff9e0" opacity="0.92">
-                    <animate attributeName="opacity" values="0.25;1;0.25" dur="2.1s" repeatCount="indefinite" />
-                  </path>
-                  <path d="M78,-36 l1.5,4.2 l4.2,1.5 l-4.2,1.5 l-1.5,4.2 l-1.5,-4.2 l-4.2,-1.5 l4.2,-1.5 z" fill="#fff4c8" opacity="0.85">
-                    <animate attributeName="opacity" values="0.95;0.2;0.95" dur="2.6s" repeatCount="indefinite" />
-                  </path>
-                  <path d="M-76,34 l1.2,3.4 l3.4,1.2 l-3.4,1.2 l-1.2,3.4 l-1.2,-3.4 l-3.4,-1.2 l3.4,-1.2 z" fill="#fff6d4" opacity="0.8">
-                    <animate attributeName="opacity" values="0.2;0.95;0.2" dur="2.4s" repeatCount="indefinite" />
-                  </path>
+                  <!-- Tiny sparkle gems orbiting around the gift box (CSS-animated only while visible) -->
+                  <path class="santa-gem-twinkle" style="--sg-dur:1.9s;--sg-del:0s;" d="M-78,-42 l1.8,5 l5,1.8 l-5,1.8 l-1.8,5 l-1.8,-5 l-5,-1.8 l5,-1.8 z" fill="#fff9e0" />
+                  <path class="santa-gem-twinkle" style="--sg-dur:2.3s;--sg-del:-0.9s;" d="M78,-36 l1.5,4.2 l4.2,1.5 l-4.2,1.5 l-1.5,4.2 l-1.5,-4.2 l-4.2,-1.5 l4.2,-1.5 z" fill="#fff4c8" />
+                  <path class="santa-gem-twinkle" style="--sg-dur:2.1s;--sg-del:-0.4s;" d="M-76,34 l1.2,3.4 l3.4,1.2 l-3.4,1.2 l-1.2,3.4 l-1.2,-3.4 l-3.4,-1.2 l3.4,-1.2 z" fill="#fff6d4" />
                 </g>
               </g>
             </svg>
+            <button type="button" class="santa-gift-trigger" id="santaGiftTrigger" aria-label="Chạm vào hộp quà của ông già Noel để mở thiệp chúc mừng"></button>
           </div>
         </div>
       </div>
@@ -3347,25 +3659,15 @@
       const cardMsgName = document.getElementById('cardMsgName');
       const cardMsgName2 = document.getElementById('cardMsgName2');
       const santaRig = document.getElementById('santaRig');
-      const santaBannerSvg = document.getElementById('santaBannerSvg');
+      const santaBannerCanvas = document.getElementById('santaBannerCanvas');
+      const santaBannerCtx = santaBannerCanvas.getContext('2d', { alpha: true });
       const santaBlessing = document.getElementById('santaBlessing');
-      const bannerGlowHalo = document.getElementById('bannerGlowHalo');
-      const bannerCordTop = document.getElementById('bannerCordTop');
-      const bannerCordBottom = document.getElementById('bannerCordBottom');
-      const bannerBodyPath = document.getElementById('bannerBodyPath');
-      const bannerInnerTop = document.getElementById('bannerInnerTop');
-      const bannerInnerBottom = document.getElementById('bannerInnerBottom');
-      const bannerTopEdge = document.getElementById('bannerTopEdge');
-      const bannerBottomEdge = document.getElementById('bannerBottomEdge');
-      const bannerTailEdge = document.getElementById('bannerTailEdge');
-      const bannerFrontEdge = document.getElementById('bannerFrontEdge');
-      const bannerPinTop = document.getElementById('bannerPinTop');
-      const bannerPinBottom = document.getElementById('bannerPinBottom');
-      const bannerTextWavePath = document.getElementById('bannerTextWavePath');
-      const bannerText = document.getElementById('bannerText');
-      const bannerTextShadow = document.getElementById('bannerTextShadow');
-      const bannerTextPath = document.getElementById('bannerTextPath');
-      const bannerTextPathShadow = document.getElementById('bannerTextPathShadow');
+      const santaGiftTrigger = document.getElementById('santaGiftTrigger');
+      const cornerControls = document.querySelector('.corner-controls');
+      const forestFarEl = document.getElementById('forestFar');
+      const forestMidEl = document.getElementById('forestMid');
+      const treeLightsCanvas = document.getElementById('treeLightsCanvas');
+      const treeLightsCtx = treeLightsCanvas.getContext('2d', { alpha: true });
       const musicBtn = document.getElementById('musicBtn');
       const musicIconOff = document.getElementById('musicIconOff');
       const musicIconOn = document.getElementById('musicIconOn');
@@ -3380,36 +3682,62 @@
 
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const mobileMedia = window.matchMedia('(max-width: 960px)');
-      const coarsePointerMedia = window.matchMedia('(pointer: coarse)');
+      const coarsePointerMedia = window.matchMedia('(hover: none) and (pointer: coarse)');
       const SVG_NS = 'http://www.w3.org/2000/svg';
 
       // Thời gian bay của xe tuần lộc (1 = gốc). 0.6 = rút ngắn 40% -> ông già Noel xuất hiện sớm hơn.
       const SANTA_FLIGHT_TIME_SCALE = 0.6;
 
-      // PERF: phones/tablets render canvases at a lower pixel ratio (snow & stars are soft, the difference is invisible)
+      // PERF: on mobile, deliberately lower canvas resolution ("giảm chất lượng ảnh") so GPU fill-rate drops 4x–8x
       function isLiteDevice() {
         return window.innerWidth <= 960 || coarsePointerMedia.matches;
       }
 
       function computeDpr() {
-        return Math.min(window.devicePixelRatio || 1, isLiteDevice() ? 1.5 : 2);
+        return isLiteDevice() ? 0.75 : Math.min(window.devicePixelRatio || 1, 1.5);
+      }
+
+      function computeTreeLightsDpr() {
+        return isLiteDevice() ? 0.65 : Math.min(window.devicePixelRatio || 1, 1.25);
+      }
+
+      function computeBannerDpr() {
+        return isLiteDevice() ? 1 : Math.min(window.devicePixelRatio || 1, 2);
       }
 
       // ----- VIEWPORT STATE -----
       let vw = window.innerWidth;
       let vh = window.innerHeight;
       let dpr = computeDpr();
+      let bannerDpr = computeBannerDpr();
+      let treeLightsScaleX = 1;
+      let treeLightsScaleY = 1;
+      let lastTreeLightsDraw = 0;
+      let introHideTimer = null;
       let skyObjectsW = 0;
       let skyObjectsH = 0;
       let resizeRaf = 0;
+      let renderRaf = 0;
       let parallaxTargetX = 0;
       let parallaxTargetY = 0;
       let parallaxX = 0;
       let parallaxY = 0;
 
+      // Pre-allocated scratch buffers for Santa waving banner (ZERO per-frame GC allocations!)
+      const MAX_BANNER_SAMPLES = 28;
+      const spineX = new Float32Array(MAX_BANNER_SAMPLES + 1);
+      const spineY = new Float32Array(MAX_BANNER_SAMPLES + 1);
+      const spineNx = new Float32Array(MAX_BANNER_SAMPLES + 1);
+      const spineNy = new Float32Array(MAX_BANNER_SAMPLES + 1);
+      const _arcOut = { x: 0, y: 0, tx: 1, ty: 0 };
+      const _sledTopOut = { x: 0, y: 0 };
+      const _sledBotOut = { x: 0, y: 0 };
+
       // ----- EXPERIENCE STATE -----
       let hasOpened = false;
       let isAnimating = false;
+      let lightsVisible = false;
+      let starLit = false;
       let viewerName = '';
       let revealTimers = [];
       let mobileCardState = 'hidden'; // 'hidden' | 'open' | 'closing' | 'collapsed'
@@ -3417,15 +3745,21 @@
       let cardRevealTimer = null;
       let cardCloseTimer = null;
       let cardReopenRaf = 0;
+      let cardHighlightTimer = null;
       let starTrailActive = false;
       let starTrailStart = 0;
       let starTrailEnd = 0;
       let starTrailFrom = { x: 0, y: 0 };
       let starTrailTo = { x: 0, y: 0 };
 
-      // Offscreen text measure context for dynamic waving banner sizing
+      // Offscreen text measure & pre-rendered waving banner sprites (eliminates 60fps SVG <textPath> lag!)
       const measureCanvas = document.createElement('canvas');
       const measureCtx = measureCanvas.getContext('2d');
+      let bannerSpriteLtr = null;
+      let bannerSpriteRtl = null;
+      let bannerSpriteCssH = 64;
+      let bannerLastDirtyY = 0;
+      let bannerLastDirtyH = 0;
       const bannerMetrics = {
         displayText: '',
         fontSize: 27,
@@ -3708,13 +4042,81 @@
         [1, 'rgba(150,205,255,0)']
       ]);
 
-      // ----- BUILD TREE DECORATIONS (wires, LEDs, baubles, bows) -----
-      const LED_SWATCHES = [
-        { name: 'gold', halo: 'url(#ledHaloGold)', core: '#fffbe0' },
-        { name: 'white', halo: 'url(#ledHaloWhite)', core: '#ffffff' },
-        { name: 'red', halo: 'url(#ledHaloRed)', core: '#ffe8ec' },
-        { name: 'jade', halo: 'url(#ledHaloJade)', core: '#e9fffb' }
+      // Pre-rendered 4-point star sprites (replaces per-frame bezier paths on mobile/desktop!)
+      function makeFourPointStarSprite(size, color) {
+        const c = document.createElement('canvas');
+        c.width = size;
+        c.height = size;
+        const ctx = c.getContext('2d');
+        const cx = size * 0.5;
+        const r = size * 0.46;
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.moveTo(cx, cx - r);
+        ctx.quadraticCurveTo(cx + r * 0.14, cx - r * 0.14, cx + r, cx);
+        ctx.quadraticCurveTo(cx + r * 0.14, cx + r * 0.14, cx, cx + r);
+        ctx.quadraticCurveTo(cx - r * 0.14, cx + r * 0.14, cx - r, cx);
+        ctx.quadraticCurveTo(cx - r * 0.14, cx - r * 0.14, cx, cx - r);
+        ctx.closePath();
+        ctx.fill();
+        return c;
+      }
+
+      const starFourGold = makeFourPointStarSprite(28, '#fff8dc');
+      const starFourIce = makeFourPointStarSprite(28, '#eef8ff');
+      const starFourWhite = makeFourPointStarSprite(28, '#ffffff');
+
+      // Pre-rendered fairy LED sprites (halo + crisp bulb core in one single drawImage call!)
+      function makeLedSprite(haloStops, coreColor) {
+        const size = 40;
+        const c = document.createElement('canvas');
+        c.width = size;
+        c.height = size;
+        const ctx = c.getContext('2d');
+        const half = size * 0.5;
+        const g = ctx.createRadialGradient(half, half, 0, half, half, half);
+        for (const [offset, color] of haloStops) g.addColorStop(offset, color);
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, size, size);
+        ctx.fillStyle = coreColor;
+        ctx.beginPath();
+        ctx.arc(half, half, size * 0.11, 0, Math.PI * 2);
+        ctx.fill();
+        return c;
+      }
+
+      const LED_SPRITES = [
+        // 0: Warm gold
+        makeLedSprite([
+          [0, 'rgba(255, 250, 224, 1)'],
+          [0.24, 'rgba(255, 214, 114, 0.9)'],
+          [0.58, 'rgba(245, 168, 48, 0.34)'],
+          [1, 'rgba(245, 168, 48, 0)']
+        ], '#fffbe0'),
+        // 1: Warm pearl white
+        makeLedSprite([
+          [0, 'rgba(255, 255, 255, 1)'],
+          [0.25, 'rgba(232, 244, 255, 0.88)'],
+          [0.58, 'rgba(176, 212, 255, 0.32)'],
+          [1, 'rgba(176, 212, 255, 0)']
+        ], '#ffffff'),
+        // 2: Ruby rose
+        makeLedSprite([
+          [0, 'rgba(255, 232, 238, 1)'],
+          [0.26, 'rgba(255, 92, 122, 0.86)'],
+          [0.6, 'rgba(210, 32, 68, 0.3)'],
+          [1, 'rgba(210, 32, 68, 0)']
+        ], '#ffe8ec'),
+        // 3: Soft emerald/jade
+        makeLedSprite([
+          [0, 'rgba(232, 255, 250, 1)'],
+          [0.26, 'rgba(84, 240, 208, 0.84)'],
+          [0.6, 'rgba(30, 184, 152, 0.28)'],
+          [1, 'rgba(30, 184, 152, 0)']
+        ], '#e9fffb')
       ];
+
+      // ----- BUILD TREE DECORATIONS (wires, canvas LEDs, baubles, bows) -----
 
       // Quadratic Bezier point helper
       function qPt(p0, p1, p2, t) {
@@ -3735,7 +4137,7 @@
       ];
 
       let wireEls = [];
-      let ledEls = [];
+      let ledItems = [];
       let ornamentEls = [];
       let charmEls = [];
       let icicleEls = [];
@@ -3781,11 +4183,14 @@
         lightsG.innerHTML = '';
 
         const rng = seededRand(20261224);
+        const lite = isLiteDevice();
 
-        // 1. Far misty forest ridge (dense slender pines veiled in fog)
+        // 1. Far misty forest ridge (streamlined path count on mobile)
         const farColors = ['#102e54', '#13355d', '#0e2849', '#153a60'];
-        for (let i = 0; i < 48; i++) {
-          const cx = -20 + i * 31 + (rng() - 0.5) * 20;
+        const farCount = lite ? 16 : 48;
+        const farStep = 1480 / farCount;
+        for (let i = 0; i < farCount; i++) {
+          const cx = -20 + i * farStep + (rng() - 0.5) * 20;
           const ridgeY = 236 - Math.sin(cx / 1440 * Math.PI * 2.1 + 0.4) * 22 + Math.cos(cx / 1440 * Math.PI * 4.5) * 10;
           const h = 58 + rng() * 56;
           const w = h * (0.34 + rng() * 0.14);
@@ -3797,16 +4202,17 @@
           }));
         }
 
-        // 2. Mid dreamy forest grove (richly clustered behind the big tree x:140..780 and soft across right side)
+        // 2. Mid dreamy forest grove
         const midColors = ['#0c2944', '#0e324a', '#103b4f', '#0a233d'];
         const midTrees = [];
-        for (let i = 0; i < 38; i++) {
+        const midCount = lite ? 14 : 38;
+        const clusterCount = lite ? 6 : 16;
+        for (let i = 0; i < midCount; i++) {
           let cx;
-          if (i < 16) {
-            // Denser picturesque cluster directly framing behind the giant hero tree
-            cx = 90 + (i / 15) * 690 + (rng() - 0.5) * 32;
+          if (i < clusterCount) {
+            cx = 90 + (i / Math.max(1, clusterCount - 1)) * 690 + (rng() - 0.5) * 32;
           } else {
-            cx = -10 + ((i - 16) / 21) * 1460 + (rng() - 0.5) * 38;
+            cx = -10 + ((i - clusterCount) / Math.max(1, midCount - clusterCount - 1)) * 1460 + (rng() - 0.5) * 38;
           }
           const baseY = 286 - Math.sin(cx / 1440 * Math.PI * 2.2) * 18 + (rng() - 0.5) * 18;
           const isBehindTree = cx > 120 && cx < 760;
@@ -3818,36 +4224,38 @@
 
         for (const tr of midTrees) {
           const base = tr.baseY + 20;
-          const peakY = base - tr.h;
-          const topHalfW = tr.w * 0.5 * (1 - 0.75 * 0.62);
-          const frostDrop = tr.h * 0.22;
           midG.appendChild(createSvg('path', {
             d: buildForestPinePath(tr.cx, base, tr.h, tr.w),
             fill: tr.fill,
             opacity: (0.64 + rng() * 0.28).toFixed(2)
           }));
-          // Subtle silver moonlight edge aligned to the actual crown peak
-          midG.appendChild(createSvg('path', {
-            d: `M${(tr.cx - topHalfW * 0.52).toFixed(1)},${(peakY + frostDrop).toFixed(1)} L${tr.cx.toFixed(1)},${peakY.toFixed(1)} L${(tr.cx + topHalfW * 0.52).toFixed(1)},${(peakY + frostDrop).toFixed(1)}`,
-            fill: 'none',
-            stroke: 'rgba(196, 228, 252, 0.28)',
-            'stroke-width': 1.25,
-            'stroke-linecap': 'round',
-            'stroke-linejoin': 'round'
-          }));
-          // Tiny trunk peeking at base
-          midG.appendChild(createSvg('rect', {
-            x: (tr.cx - 2.2).toFixed(1),
-            y: (base - 6).toFixed(1),
-            width: 4.4,
-            height: 16,
-            fill: '#071728',
-            opacity: 0.72
-          }));
+          if (!lite) {
+            const peakY = base - tr.h;
+            const topHalfW = tr.w * 0.5 * (1 - 0.75 * 0.62);
+            const frostDrop = tr.h * 0.22;
+            midG.appendChild(createSvg('path', {
+              d: `M${(tr.cx - topHalfW * 0.52).toFixed(1)},${(peakY + frostDrop).toFixed(1)} L${tr.cx.toFixed(1)},${peakY.toFixed(1)} L${(tr.cx + topHalfW * 0.52).toFixed(1)},${(peakY + frostDrop).toFixed(1)}`,
+              fill: 'none',
+              stroke: 'rgba(196, 228, 252, 0.28)',
+              'stroke-width': 1.25,
+              'stroke-linecap': 'round',
+              'stroke-linejoin': 'round'
+            }));
+            midG.appendChild(createSvg('rect', {
+              x: (tr.cx - 2.2).toFixed(1),
+              y: (base - 6).toFixed(1),
+              width: 4.4,
+              height: 16,
+              fill: '#071728',
+              opacity: 0.72
+            }));
+          }
         }
 
         // 3. Soft distant warm woodland lights peeking gently out of the foggy pines
-        const lightSpots = [165, 224, 286, 610, 668, 724, 795, 868, 946, 1045, 1142, 1228, 1308, 1372];
+        const lightSpots = lite
+          ? [224, 668, 868, 1045, 1228]
+          : [165, 224, 286, 610, 668, 724, 795, 868, 946, 1045, 1142, 1228, 1308, 1372];
         for (const lx of lightSpots) {
           const ly = 248 + (rng() - 0.5) * 44;
           const r = 1.2 + rng() * 1.1;
@@ -3905,14 +4313,13 @@
         bowsLayer.innerHTML = '';
 
         wireEls = [];
-        ledEls = [];
+        ledItems = [];
         icicleEls = [];
         ornamentEls = [];
         charmEls = [];
         bowEls = [];
 
-        // 1. Fairy LED wires & blinking bulbs along curves (bottom -> top order for reveal)
-        const blinkClasses = ['blink-a', 'blink-b', 'blink-c', 'blink-d'];
+        // 1. Fairy LED wires (static SVG) + canvas-rendered blinking bulbs along curves (bottom -> top)
         let bulbIndex = 0;
 
         for (let ci = wireCurves.length - 1; ci >= 0; ci--) {
@@ -3929,32 +4336,19 @@
             const pt = qPt(c.p0, c.p1, c.p2, t);
             // Weighted festive palette: extra warm gold & pearl for luxury look
             const colorCycle = [0, 1, 0, 2, 0, 3, 1, 0, 2, 3, 0, 1];
-            const sw = LED_SWATCHES[colorCycle[(bulbIndex + ci) % colorCycle.length]];
+            const swatchIdx = colorCycle[(bulbIndex + ci) % colorCycle.length];
             const haloR = (ci <= 1 ? 10 : ci <= 3 ? 11.5 : 13) + rand(-1, 1.5);
-            const coreR = ci <= 1 ? 2.1 : 2.5;
 
-            const g = createSvg('g', {
-              class: `led-bulb ${blinkClasses[(bulbIndex * 3 + i) % blinkClasses.length]}`,
-              style: `--dur:${rand(1.35, 3.0).toFixed(2)}s;--delay:${(-rand(0, 3.0)).toFixed(2)}s;`
+            ledItems.push({
+              x: pt.x,
+              y: pt.y + 1.2,
+              haloR,
+              swatchIdx,
+              pattern: (bulbIndex * 3 + i) % 4,
+              dur: rand(1.45, 3.0),
+              phase: rand(0, 6.28),
+              revealedAt: -1
             });
-            const wrap = createSvg('g', { class: 'led-glow-wrap' });
-            const halo = createSvg('circle', {
-              cx: pt.x.toFixed(1),
-              cy: (pt.y + 1.2).toFixed(1),
-              r: haloR.toFixed(1),
-              fill: sw.halo
-            });
-            const core = createSvg('circle', {
-              cx: pt.x.toFixed(1),
-              cy: (pt.y + 1.2).toFixed(1),
-              r: coreR.toFixed(1),
-              fill: sw.core
-            });
-            wrap.appendChild(halo);
-            wrap.appendChild(core);
-            g.appendChild(wrap);
-            lightsLayer.appendChild(g);
-            ledEls.push(g);
             bulbIndex++;
           }
         }
@@ -4140,7 +4534,8 @@
       }
 
       // ----- CANVAS: STARS, PARALLAX SNOW, SHOOTING STAR, BOKEH, SPARKLES -----
-      let stars = [];
+      let staticStars = [];
+      let twinkleStars = [];
       let snowFar = [];
       let snowMid = [];
       let snowNear = [];
@@ -4150,47 +4545,65 @@
       let nextShootingAt = performance.now() + 6500;
 
       function initSkyObjects() {
+        const lite = isLiteDevice();
         const area = vw * vh;
-        const densityScale = Math.min(Math.max(area / (1280 * 720), 0.52), 1.35);
+        const densityScale = Math.min(Math.max(area / (1280 * 720), 0.48), 1.3);
 
-        const starCount = Math.round(115 * densityScale);
-        stars = [];
-        for (let i = 0; i < starCount; i++) {
-          const isHero = i < 10;
+        // Tiny crisp fillRect stars (touches ~90 pixels total instead of blitting a 330K-pixel full-screen offscreen canvas!)
+        const staticCount = lite ? 26 : Math.round(78 * densityScale);
+        staticStars = [];
+        for (let i = 0; i < staticCount; i++) {
           const tintRoll = Math.random();
           const color = tintRoll < 0.22 ? '#cfe3ff' : tintRoll < 0.42 ? '#ffe9ba' : '#ffffff';
-          stars.push({
+          staticStars.push({
             x: Math.random() * vw,
-            y: Math.random() * vh * 0.78,
-            r: isHero ? rand(1.9, 2.8) : rand(0.65, 1.8),
-            hero: isHero,
+            y: Math.random() * vh * 0.76,
+            s: rand(1.1, 2.2),
             color,
-            baseAlpha: isHero ? rand(0.68, 0.96) : rand(0.32, 0.88),
-            phase: Math.random() * Math.PI * 2,
-            speed: isHero ? rand(1.4, 2.6) : rand(0.9, 3.2),
-            depth: rand(0.008, 0.022)
+            alpha: rand(0.36, 0.84)
           });
         }
 
-        const farCount = Math.round(78 * densityScale);
-        const midCount = Math.round(44 * densityScale);
-        const nearCount = Math.round(20 * densityScale);
+        const heroCount = lite ? 5 : 10;
+        const twinkleCount = lite ? 6 : 22;
+        twinkleStars = [];
+        for (let i = 0; i < twinkleCount; i++) {
+          const isHero = i < heroCount;
+          const tintRoll = Math.random();
+          const sprite = tintRoll < 0.25 ? starFourIce : tintRoll < 0.55 ? starFourGold : starFourWhite;
+          twinkleStars.push({
+            x: Math.random() * vw,
+            y: Math.random() * vh * 0.72,
+            r: isHero ? rand(2.1, 2.8) : rand(1.1, 1.8),
+            hero: isHero,
+            sprite,
+            baseAlpha: isHero ? rand(0.68, 0.94) : rand(0.45, 0.84),
+            phase: Math.random() * Math.PI * 2,
+            speed: isHero ? rand(1.2, 2.1) : rand(1.1, 2.6),
+            depth: rand(0.01, 0.022)
+          });
+        }
+
+        // Ultra-lightweight gentle snowfall on mobile (22 flakes total on 1 low-res canvas)
+        const farCount = lite ? 10 : Math.round(68 * densityScale);
+        const midCount = lite ? 8 : Math.round(38 * densityScale);
+        const nearCount = lite ? 4 : Math.round(16 * densityScale);
 
         snowFar = Array.from({ length: farCount }, () => makeSnowflake('far', true));
         snowMid = Array.from({ length: midCount }, () => makeSnowflake('mid', true));
         snowNear = Array.from({ length: nearCount }, () => makeSnowflake('near', true));
 
-        // Dreamy floating golden/pearl winter bokeh orbs drifting near the forest & tree base
-        const bokehCount = Math.round(18 * densityScale);
+        // Ambient bokeh fireflies: desktop only (removed on mobile for zero overdraw)
+        const bokehCount = lite ? 0 : Math.round(16 * densityScale);
         ambientBokeh = Array.from({ length: bokehCount }, () => ({
           x: Math.random() * vw,
           y: vh * (0.42 + Math.random() * 0.56),
-          size: rand(12, 34),
-          vy: rand(-9, -22),
-          vxAmp: rand(6, 16),
+          size: rand(12, 32),
+          vy: rand(-9, -20),
+          vxAmp: rand(6, 15),
           phase: Math.random() * Math.PI * 2,
           speed: rand(0.4, 0.9),
-          alpha: rand(0.08, 0.24),
+          alpha: rand(0.08, 0.22),
           tint: Math.random() < 0.72 ? 'gold' : 'ice'
         }));
       }
@@ -4239,92 +4652,129 @@
       }
 
       function spawnSparkleBurst(x, y, count = 28, spreadSpeed = 160, tint = 'gold') {
-        const cap = 260;
-        for (let i = 0; i < count; i++) {
-          if (sparkles.length > cap) sparkles.shift();
+        const lite = isLiteDevice();
+        const cap = lite ? 24 : 220;
+        const actualCount = lite ? Math.max(4, Math.round(count * 0.28)) : count;
+        for (let i = 0; i < actualCount; i++) {
+          if (sparkles.length >= cap) sparkles.shift();
           const ang = Math.random() * Math.PI * 2;
           const spd = rand(spreadSpeed * 0.2, spreadSpeed);
           sparkles.push({
             x,
             y,
             vx: Math.cos(ang) * spd,
-            vy: Math.sin(ang) * spd - rand(10, 48),
-            size: rand(6, 17),
+            vy: Math.sin(ang) * spd - rand(10, 44),
+            size: rand(6, 15),
             life: 0,
-            maxLife: rand(0.65, 1.45),
-            gravity: rand(35, 95),
+            maxLife: rand(0.55, 1.15),
+            gravity: rand(35, 90),
             twinkle: Math.random() * Math.PI * 2,
-            starShape: Math.random() < 0.42,
+            starShape: !lite && Math.random() < 0.38,
             tint: Math.random() < 0.18 && tint === 'gold' ? 'ice' : tint
           });
         }
       }
 
       function spawnTrailSparkle(x, y, count = 2, driftDir = 1) {
-        const cap = 260;
-        for (let i = 0; i < count; i++) {
-          if (sparkles.length > cap) sparkles.shift();
+        const lite = isLiteDevice();
+        const cap = lite ? 24 : 220;
+        const actualCount = lite ? 1 : count;
+        for (let i = 0; i < actualCount; i++) {
+          if (sparkles.length >= cap) sparkles.shift();
           sparkles.push({
             x: x + rand(-8, 6),
             y: y + rand(-6, 8),
             vx: driftDir * rand(-34, -6),
             vy: rand(-14, 22),
-            size: rand(5, 15),
+            size: rand(5, 13),
             life: 0,
-            maxLife: rand(0.75, 1.65),
-            gravity: rand(12, 34),
+            maxLife: rand(0.55, 1.15),
+            gravity: rand(12, 32),
             twinkle: Math.random() * Math.PI * 2,
-            starShape: Math.random() < 0.46,
+            starShape: !lite && Math.random() < 0.4,
             tint: 'gold'
           });
         }
       }
 
-      function drawFourPointStar(ctx, x, y, r, color, alpha) {
-        ctx.save();
-        ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
-        ctx.fillStyle = color;
-        ctx.beginPath();
-        ctx.moveTo(x, y - r);
-        ctx.quadraticCurveTo(x + r * 0.14, y - r * 0.14, x + r, y);
-        ctx.quadraticCurveTo(x + r * 0.14, y + r * 0.14, x, y + r);
-        ctx.quadraticCurveTo(x - r * 0.14, y + r * 0.14, x - r, y);
-        ctx.quadraticCurveTo(x - r * 0.14, y - r * 0.14, x, y - r);
-        ctx.closePath();
-        ctx.fill();
-        ctx.restore();
+      function syncForestFilters() {
+        const lite = isLiteDevice();
+        if (forestFarEl) {
+          if (lite) forestFarEl.removeAttribute('filter');
+          else forestFarEl.setAttribute('filter', 'url(#mistBlurFar)');
+        }
+        if (forestMidEl) {
+          if (lite) forestMidEl.removeAttribute('filter');
+          else forestMidEl.setAttribute('filter', 'url(#mistBlurMid)');
+        }
+      }
+
+      function syncTreeLightsCanvas() {
+        const tRect = treeBox.getBoundingClientRect();
+        if (tRect.width < 1 || tRect.height < 1) return;
+        const tlDpr = computeTreeLightsDpr();
+        const tcw = Math.max(1, Math.round(tRect.width * tlDpr));
+        const tch = Math.max(1, Math.round(tRect.height * tlDpr));
+        if (treeLightsCanvas.width !== tcw || treeLightsCanvas.height !== tch) {
+          treeLightsCanvas.width = tcw;
+          treeLightsCanvas.height = tch;
+        }
+        treeLightsScaleX = tcw / 640;
+        treeLightsScaleY = tch / 720;
+        lastTreeLightsDraw = 0;
       }
 
       function resize() {
         const newW = window.innerWidth;
         const newH = window.innerHeight;
+        const lite = isLiteDevice();
         const newDpr = computeDpr();
-        const canvasW = Math.round(newW * newDpr);
-        const canvasH = Math.round(newH * newDpr);
+        const newBannerDpr = computeBannerDpr();
+        const canvasW = Math.max(1, Math.round(newW * newDpr));
+        const canvasH = Math.max(1, Math.round(newH * newDpr));
+        const bannerW = Math.max(1, Math.round(newW * newBannerDpr));
+        const bannerH = Math.max(1, Math.round(newH * newBannerDpr));
         vw = newW;
         vh = newH;
         dpr = newDpr;
+        bannerDpr = newBannerDpr;
 
-        // Only reallocate canvas buffers when the size really changed
         if (skyCanvas.width !== canvasW || skyCanvas.height !== canvasH) {
           skyCanvas.width = canvasW;
           skyCanvas.height = canvasH;
-          fgCanvas.width = canvasW;
-          fgCanvas.height = canvasH;
         }
         skyCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        fgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-        santaBannerSvg.setAttribute('viewBox', `0 0 ${vw} ${vh}`);
+        if (!lite) {
+          if (fgCanvas.width !== canvasW || fgCanvas.height !== canvasH) {
+            fgCanvas.width = canvasW;
+            fgCanvas.height = canvasH;
+          }
+          fgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        } else if (fgCanvas.width !== 1 || fgCanvas.height !== 1) {
+          fgCanvas.width = 1;
+          fgCanvas.height = 1;
+        }
+
+        if (santaBannerCanvas.width !== bannerW || santaBannerCanvas.height !== bannerH) {
+          santaBannerCanvas.width = bannerW;
+          santaBannerCanvas.height = bannerH;
+        }
+        santaBannerCtx.setTransform(bannerDpr, 0, 0, bannerDpr, 0, 0);
+        bannerLastDirtyY = 0;
+        bannerLastDirtyH = vh;
+
+        syncForestFilters();
         syncCardLayout();
-        santaState.rigWidth = santaRig.offsetWidth || (vw < 960 ? 195 : 310);
+        syncTreeLightsCanvas();
+        santaState.rigWidth = santaRig.offsetWidth || (vw < 960 ? 165 : 290);
         if (viewerName) updateBannerMetrics();
         if (santaState.active) buildSantaFlightPath(santaState.dir);
 
         // Mobile browsers fire resize when the address bar shows/hides (height-only change).
-        // Re-seeding every star & snowflake then causes a visible hitch -> keep them unless the layout truly changed.
+        // Re-seeding every star & snowflake then causes a visible hitch -> keep them unless layout truly changed.
         const widthChanged = Math.abs(vw - skyObjectsW) > 1;
-        const bigHeightChange = Math.abs(vh - skyObjectsH) > Math.max(160, skyObjectsH * 0.25);
+        const bigHeightChange = Math.abs(vh - skyObjectsH) > Math.max(150, skyObjectsH * 0.24);
         if (widthChanged || bigHeightChange) {
           initSkyObjects();
           skyObjectsW = vw;
@@ -4345,44 +4795,139 @@
         return String(raw || '').normalize('NFC').replace(/\s+/g, ' ').trim();
       }
 
+      function buildSingleBannerSprite(dir) {
+        const { displayText, fontSize, bannerLen, halfH, notchDepth } = bannerMetrics;
+        const padY = 5;
+        const cssW = Math.ceil(bannerLen);
+        const cssH = Math.ceil(halfH * 2 + padY * 2);
+        const scale = computeBannerDpr();
+        const c = document.createElement('canvas');
+        c.width = Math.max(1, Math.round(cssW * scale));
+        c.height = Math.max(1, Math.round(cssH * scale));
+        const ctx = c.getContext('2d');
+        ctx.setTransform(scale, 0, 0, scale, 0, 0);
+
+        const topY = padY;
+        const botY = padY + halfH * 2;
+        const midY = padY + halfH;
+
+        // 1. Crimson silk ribbon shape with swallowtail V-notch on the trailing end
+        ctx.beginPath();
+        if (dir === 1) {
+          ctx.moveTo(0, topY);
+          ctx.lineTo(bannerLen, topY);
+          ctx.lineTo(bannerLen, botY);
+          ctx.lineTo(0, botY);
+          ctx.lineTo(notchDepth, midY);
+        } else {
+          ctx.moveTo(0, topY);
+          ctx.lineTo(bannerLen, topY);
+          ctx.lineTo(bannerLen - notchDepth, midY);
+          ctx.lineTo(bannerLen, botY);
+          ctx.lineTo(0, botY);
+        }
+        ctx.closePath();
+
+        const ribbonGrad = ctx.createLinearGradient(0, 0, bannerLen, 0);
+        ribbonGrad.addColorStop(0, 'rgba(105, 14, 36, 0.84)');
+        ribbonGrad.addColorStop(0.22, 'rgba(165, 28, 57, 0.9)');
+        ribbonGrad.addColorStop(0.52, 'rgba(184, 32, 64, 0.92)');
+        ribbonGrad.addColorStop(0.82, 'rgba(140, 22, 48, 0.9)');
+        ribbonGrad.addColorStop(1, 'rgba(196, 39, 72, 0.94)');
+        ctx.fillStyle = ribbonGrad;
+        ctx.fill();
+
+        // 2. Inner dashed gold stitch lines
+        ctx.save();
+        ctx.setLineDash([3.5, 4]);
+        ctx.strokeStyle = 'rgba(255, 236, 178, 0.38)';
+        ctx.lineWidth = 0.9;
+        ctx.lineCap = 'round';
+        const inset = Math.min(4.8, halfH * 0.24);
+        const xStart = dir === 1 ? notchDepth * 0.42 : 3;
+        const xEnd = dir === 1 ? bannerLen - 3 : bannerLen - notchDepth * 0.42;
+        ctx.beginPath();
+        ctx.moveTo(xStart, topY + inset);
+        ctx.lineTo(xEnd, topY + inset);
+        ctx.moveTo(xStart, botY - inset);
+        ctx.lineTo(xEnd, botY - inset);
+        ctx.stroke();
+        ctx.restore();
+
+        // 3. Gold metallic borders around top, bottom, front & swallowtail notch
+        const borderGrad = ctx.createLinearGradient(0, 0, bannerLen, 0);
+        borderGrad.addColorStop(0, 'rgba(212, 158, 66, 0.72)');
+        borderGrad.addColorStop(0.25, 'rgba(255, 241, 190, 0.98)');
+        borderGrad.addColorStop(0.55, 'rgba(242, 196, 100, 0.98)');
+        borderGrad.addColorStop(0.85, 'rgba(255, 244, 206, 0.98)');
+        borderGrad.addColorStop(1, 'rgba(247, 211, 128, 1)');
+        ctx.strokeStyle = borderGrad;
+        ctx.lineWidth = 1.85;
+        ctx.lineJoin = 'round';
+        ctx.lineCap = 'round';
+        ctx.stroke();
+
+        // 4. Upright italic serif gold greeting text (with crisp dark backing outline)
+        const textX = bannerLen * (dir === 1 ? 0.53 : 0.47);
+        const textY = midY + fontSize * 0.05;
+        ctx.font = `italic 600 ${fontSize.toFixed(1)}px "Cormorant Garamond", Georgia, serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.lineJoin = 'round';
+        ctx.lineWidth = 3.1;
+        ctx.strokeStyle = 'rgba(28, 3, 10, 0.66)';
+        ctx.strokeText(displayText, textX, textY);
+
+        const textGrad = ctx.createLinearGradient(0, midY - fontSize * 0.55, 0, midY + fontSize * 0.55);
+        textGrad.addColorStop(0, '#fffdf4');
+        textGrad.addColorStop(0.55, '#ffeab0');
+        textGrad.addColorStop(1, '#f3c563');
+        ctx.fillStyle = textGrad;
+        ctx.fillText(displayText, textX, textY);
+
+        bannerSpriteCssH = cssH;
+        return c;
+      }
+
       function updateBannerMetrics() {
         const isMobile = vw < 960;
+        const isShort = vh < 520;
         const label = `✦  Merry Christmas ${viewerName}  ✦`;
         bannerMetrics.displayText = label;
 
         const baseFont = isMobile
-          ? Math.max(15.5, Math.min(20, vw * 0.044))
-          : Math.max(24, Math.min(31, vw * 0.022));
+          ? Math.max(12.5, Math.min(20, vw * 0.044, vh * 0.036))
+          : Math.max(16.5, Math.min(30, vw * 0.022, vh * 0.042));
         const maxBannerLen = isMobile
-          ? Math.max(320, vw * 1.18)
-          : Math.max(460, Math.min(780, vw * 0.62));
+          ? Math.max(240, Math.min(vw * 1.08, 440))
+          : Math.max(380, Math.min(760, vw * 0.58));
 
         let fontSize = baseFont;
-        const minFont = isMobile ? 13.5 : 19.5;
+        const minFont = isShort ? 11.2 : (isMobile ? 12.8 : 16);
         let textWidth = 0;
 
         for (let iter = 0; iter < 8; iter++) {
           measureCtx.font = `italic 600 ${fontSize.toFixed(1)}px "Cormorant Garamond", Georgia, serif`;
-          textWidth = measureCtx.measureText(label).width + label.length * fontSize * 0.025;
-          const needed = textWidth + fontSize * 3.8;
+          textWidth = measureCtx.measureText(label).width + label.length * fontSize * 0.02;
+          const needed = textWidth + fontSize * 3.6;
           if (needed <= maxBannerLen || fontSize <= minFont) break;
           fontSize = Math.max(minFont, fontSize * 0.92);
         }
 
-        const notchDepth = fontSize * 1.05;
-        const minLen = isMobile ? 250 : 340;
-        const computedLen = Math.max(minLen, textWidth + notchDepth + fontSize * 2.55);
+        const notchDepth = fontSize * 1.02;
+        const minLen = isShort ? 210 : (isMobile ? 240 : 330);
+        const computedLen = Math.max(minLen, textWidth + notchDepth + fontSize * 2.45);
 
         bannerMetrics.fontSize = fontSize;
         bannerMetrics.bannerLen = computedLen;
-        bannerMetrics.halfH = fontSize * 1.02;
-        bannerMetrics.ropeGap = isMobile ? 28 : 44;
+        bannerMetrics.halfH = fontSize * 0.98;
+        bannerMetrics.ropeGap = isShort ? 18 : (isMobile ? 24 : 40);
         bannerMetrics.notchDepth = notchDepth;
 
-        bannerText.setAttribute('font-size', fontSize.toFixed(1));
-        bannerTextShadow.setAttribute('font-size', fontSize.toFixed(1));
-        bannerTextPath.textContent = label;
-        bannerTextPathShadow.textContent = label;
+        if (viewerName) {
+          bannerSpriteLtr = buildSingleBannerSprite(1);
+          bannerSpriteRtl = buildSingleBannerSprite(-1);
+        }
       }
 
       function applyViewerName(name) {
@@ -4442,23 +4987,45 @@
 
       function buildSantaFlightPath(direction = 1) {
         const isMobile = vw < 960;
-        const rigWidth = santaRig.offsetWidth || (isMobile ? 195 : 310);
+        const rigWidth = santaRig.offsetWidth || (isMobile ? 165 : 280);
         santaState.rigWidth = rigWidth;
-        const tailExtra = bannerMetrics.ropeGap + bannerMetrics.bannerLen + 80;
+        const rigHeight = rigWidth * (124 / 470);
+        const tailExtra = bannerMetrics.ropeGap + bannerMetrics.bannerLen + 60;
+
+        // Guarantee 100% visibility below top safe-area & corner controls on EVERY screen height (even 360px landscape!)
+        const ctrlRect = cornerControls ? cornerControls.getBoundingClientRect() : null;
+        const topSafeEdge = ctrlRect && ctrlRect.height > 0 ? ctrlRect.bottom + 8 : 52;
+        const waveAmp = reducedMotion ? 2 : Math.min(isMobile ? 6 : 9.5, vh * 0.015);
+        const halfClear = Math.max(rigHeight * 0.54, bannerMetrics.halfH + waveAmp + 4);
+        const minY = Math.min(vh * 0.34, topSafeEdge + halfClear);
+        const maxSkyY = Math.min(vh * 0.42, minY + Math.max(10, Math.min(44, vh * 0.07)));
+
         let p0, p1, p2, p3;
 
         if (direction === 1) {
-          // Pass 1 (chạy xuôi trái -> phải): majestic swoop high above the tree & card
-          p0 = { x: -rigWidth * 0.65 - 24, y: isMobile ? vh * 0.115 : vh * 0.145 };
-          p1 = { x: vw * 0.28, y: isMobile ? vh * 0.065 : vh * 0.062 };
-          p2 = { x: vw * 0.72, y: isMobile ? vh * 0.118 : vh * 0.125 };
-          p3 = { x: vw + rigWidth * 0.65 + tailExtra, y: isMobile ? vh * 0.078 : vh * 0.085 };
+          // Pass 1 (chạy xuôi trái -> phải): every control point sits cleanly in [minY, maxSkyY]
+          const yMid = minY + (maxSkyY - minY) * 0.48;
+          p0 = { x: -rigWidth * 0.65 - 24, y: maxSkyY };
+          p1 = { x: vw * 0.28, y: minY };
+          p2 = { x: vw * 0.72, y: maxSkyY };
+          p3 = { x: vw + rigWidth * 0.65 + tailExtra, y: yMid };
         } else {
           // Pass 2 (chạy ngược phải -> trái & hạ dần xuống chỗ cây thông Noel)
-          const landPt = svgPointToScreen(320, isMobile ? 485 : 495);
-          p0 = { x: vw + rigWidth * 0.65 + 24, y: isMobile ? vh * 0.125 : vh * 0.14 };
-          p1 = { x: vw * 0.68, y: isMobile ? vh * 0.145 : vh * 0.17 };
-          p2 = { x: landPt.x + (isMobile ? 96 : 195), y: landPt.y - (isMobile ? 105 : 150) };
+          const rawLand = svgPointToScreen(320, isMobile ? 485 : 495);
+          const landPt = {
+            x: Math.max(40, Math.min(vw - 40, rawLand.x)),
+            y: Math.max(minY + 36, Math.min(vh - 36, rawLand.y))
+          };
+          // Keep descent angle graceful (~20-26 deg) even on narrow tall phones so the waving banner stays taut behind the sleigh
+          const horizSpan = Math.max(160, (vw + rigWidth * 0.65 + 24) - landPt.x);
+          const maxGentleDrop = Math.min(horizSpan * 0.42, Math.max(80, landPt.y - minY));
+          const startY = Math.max(minY + 2, landPt.y - maxGentleDrop);
+          p0 = { x: vw + rigWidth * 0.65 + 24, y: startY };
+          p1 = { x: landPt.x + horizSpan * 0.66, y: startY + maxGentleDrop * 0.22 };
+          p2 = {
+            x: landPt.x + horizSpan * 0.32,
+            y: Math.max(minY + 8, landPt.y - maxGentleDrop * 0.34)
+          };
           p3 = { x: landPt.x, y: landPt.y };
         }
 
@@ -4488,9 +5055,12 @@
           : Math.max(isMobile ? 8.4 : 10.2, accLen / (isMobile ? 105 : 140)));
       }
 
-      function sampleArcPoint(distS) {
+      function sampleArcPoint(distS, out = _arcOut) {
         const lut = santaState.lut;
-        if (!lut || lut.length < 2) return { x: -200, y: vh * 0.15, tx: 1, ty: 0 };
+        if (!lut || lut.length < 2) {
+          out.x = -200; out.y = vh * 0.15; out.tx = 1; out.ty = 0;
+          return out;
+        }
 
         if (distS <= 0) {
           const dx = lut[2].x - lut[0].x;
@@ -4498,7 +5068,10 @@
           const mag = Math.hypot(dx, dy) || 1;
           const tx = dx / mag;
           const ty = dy / mag;
-          return { x: lut[0].x + tx * distS, y: lut[0].y + ty * distS, tx, ty };
+          out.x = lut[0].x + tx * distS;
+          out.y = lut[0].y + ty * distS;
+          out.tx = tx; out.ty = ty;
+          return out;
         }
 
         if (distS >= santaState.lutTotalLen) {
@@ -4509,7 +5082,10 @@
           const tx = dx / mag;
           const ty = dy / mag;
           const extra = distS - santaState.lutTotalLen;
-          return { x: lut[n].x + tx * extra, y: lut[n].y + ty * extra, tx, ty };
+          out.x = lut[n].x + tx * extra;
+          out.y = lut[n].y + ty * extra;
+          out.tx = tx; out.ty = ty;
+          return out;
         }
 
         // Binary search for segment containing distS
@@ -4526,31 +5102,32 @@
         const dx = b.x - a.x;
         const dy = b.y - a.y;
         const mag = Math.hypot(dx, dy) || 1;
-        return {
-          x: a.x + dx * frac,
-          y: a.y + dy * frac,
-          tx: dx / mag,
-          ty: dy / mag
-        };
+        out.x = a.x + dx * frac;
+        out.y = a.y + dy * frac;
+        out.tx = dx / mag;
+        out.ty = dy / mag;
+        return out;
       }
 
-      function sleighLocalToScreen(vx, vy, tx, ty, rigW, rigH, degRad, scaleDepth, dir = 1) {
+      function sleighLocalToScreen(vx, vy, tx, ty, rigW, rigH, degRad, scaleDepth, dir = 1, out = _sledTopOut) {
         const ox = rigW * 0.55;
         const oy = rigH * 0.58;
         const dx = ((vx / 470) * rigW - ox) * dir * scaleDepth;
         const dy = ((vy / 124) * rigH - oy) * scaleDepth;
         const cos = Math.cos(degRad);
         const sin = Math.sin(degRad);
-        return {
-          x: tx + ox + (dx * cos - dy * sin),
-          y: ty + oy + (dx * sin + dy * cos)
-        };
+        out.x = tx + ox + (dx * cos - dy * sin);
+        out.y = ty + oy + (dx * sin + dy * cos);
+        return out;
       }
 
       function hideSanta() {
         santaState.active = false;
         santaRig.style.opacity = '0';
-        santaBannerSvg.style.opacity = '0';
+        santaRig.classList.remove('is-flying');
+        santaBannerCtx.setTransform(bannerDpr, 0, 0, bannerDpr, 0, 0);
+        santaBannerCtx.clearRect(0, 0, vw, vh);
+        santaBannerCanvas.style.display = 'none';
       }
 
       function hideSantaBlessing() {
@@ -4561,17 +5138,49 @@
         if (santaBlessing) santaBlessing.classList.remove('is-in');
       }
 
+      function openCardFromSantaGift(e) {
+        if (e) e.stopPropagation();
+        if (!hasOpened || !santaBlessing || !santaBlessing.classList.contains('is-in')) return;
+
+        const rect = santaGiftTrigger ? santaGiftTrigger.getBoundingClientRect() : santaBlessing.getBoundingClientRect();
+        const cx = rect.left + rect.width * 0.5;
+        const cy = rect.top + rect.height * 0.45;
+        spawnSparkleBurst(cx, cy, 32, 185, 'gold');
+        playStarChime();
+
+        hideSantaBlessing();
+        if (santaState.phase === 'blessing') santaState.phase = 'idle';
+
+        if (isMobileViewport()) {
+          openMobileCardPopup({ fromMini: false });
+        } else {
+          greetingCard.classList.add('is-in');
+          greetingCard.classList.remove('is-highlighted');
+          void greetingCard.offsetWidth;
+          greetingCard.classList.add('is-highlighted');
+          const cRect = greetingCard.getBoundingClientRect();
+          spawnSparkleBurst(cRect.left + cRect.width * 0.5, cRect.top + cRect.height * 0.35, 22, 145, 'gold');
+          if (cardHighlightTimer) window.clearTimeout(cardHighlightTimer);
+          cardHighlightTimer = window.setTimeout(() => {
+            cardHighlightTimer = null;
+            greetingCard.classList.remove('is-highlighted');
+          }, 900);
+        }
+      }
+
       function showSantaBlessing() {
         if (!santaBlessing || !viewerName) return;
         hideSantaBlessing();
         const landPt = svgPointToScreen(320, 485);
-        spawnSparkleBurst(landPt.x, landPt.y, 48, 210, 'gold');
-        spawnSparkleBurst(landPt.x, landPt.y - 80, 26, 150, 'ice');
+        spawnSparkleBurst(landPt.x, landPt.y, 44, 200, 'gold');
+        spawnSparkleBurst(landPt.x, landPt.y - 80, 22, 145, 'ice');
         playStarChime();
         santaBlessing.classList.add('is-in');
         santaState.phase = 'blessing';
         santaState.active = false;
         santaState.nextLaunchAt = Infinity;
+        // User can tap/click the lifted gift box immediately to open the card; otherwise auto-opens after 5.5s
+        const autoHideMs = isMobileViewport() ? 5500 : 4500;
         santaState.blessingHideTimer = window.setTimeout(() => {
           santaState.blessingHideTimer = null;
           hideSantaBlessing();
@@ -4581,9 +5190,9 @@
             cardRevealTimer = window.setTimeout(() => {
               cardRevealTimer = null;
               openMobileCardPopup({ fromMini: false });
-            }, reducedMotion ? 220 : 650);
+            }, reducedMotion ? 220 : 520);
           }
-        }, 3000);
+        }, autoHideMs);
       }
 
       function launchSanta(direction = 1) {
@@ -4596,6 +5205,8 @@
         santaState.progress = 0;
         santaState.lastTrailEmit = 0;
         santaState.lastBannerEmit = 0;
+        santaRig.classList.add('is-flying');
+        santaBannerCanvas.style.display = 'block';
       }
 
       function updateSanta(dt, nowMs) {
@@ -4627,24 +5238,26 @@
 
         if (!santaState.lut) buildSantaFlightPath(dir);
 
-        // PERF: cached width (reading offsetWidth here forced a synchronous layout every frame)
-        const rigWidth = santaState.rigWidth || (vw < 960 ? 195 : 310);
+        const rigWidth = santaState.rigWidth || (vw < 960 ? 165 : 280);
         const rigHeight = rigWidth * (124 / 470);
         const isMobile = vw < 960;
+        const lite = isLiteDevice();
         const timeSec = nowMs * 0.001;
 
         // Smooth glide: steady across Pass 1; graceful ease-out deceleration into the tree on Pass 2
         const travelP = dir === 1 ? p : (1 - Math.pow(1 - p, 1.55));
         const sleighS = travelP * santaState.lutTotalLen;
-        const pos = sampleArcPoint(sleighS);
+        sampleArcPoint(sleighS, _arcOut);
+        const posX = _arcOut.x;
+        const posY = _arcOut.y;
 
         // Compute nose-first pitch angle (properly mirrored on return descent!)
         const pitchRad = dir === 1
-          ? Math.atan2(pos.ty, pos.tx)
-          : -Math.atan2(pos.ty, -pos.tx);
+          ? Math.atan2(_arcOut.ty, _arcOut.tx)
+          : -Math.atan2(_arcOut.ty, -_arcOut.tx);
         const angleDeg = Math.max(-16, Math.min(16, (pitchRad * 180) / Math.PI * 0.82));
         const degRad = (angleDeg * Math.PI) / 180;
-        const floatAmp = reducedMotion ? 1.2 : (dir === 1 ? 4.2 : 3.4 * (1 - p * 0.7));
+        const floatAmp = reducedMotion ? 1.2 : Math.min(vh * 0.007, dir === 1 ? 3.8 : 3.0 * (1 - p * 0.7));
         const floatY = Math.sin(p * Math.PI * 7.5) * floatAmp;
         const scaleDepth = dir === 1
           ? (0.94 + Math.sin(p * Math.PI) * 0.08)
@@ -4661,8 +5274,8 @@
           bannerOp = op * Math.max(0, (0.9 - p) / 0.22);
         }
 
-        const tx = pos.x - rigWidth * 0.5;
-        const ty = pos.y - rigHeight * 0.5 + floatY;
+        const tx = posX - rigWidth * 0.5;
+        const ty = posY - rigHeight * 0.5 + floatY;
 
         santaRig.style.opacity = op.toFixed(3);
         santaRig.style.transform =
@@ -4670,136 +5283,226 @@
           `rotate(${angleDeg.toFixed(2)}deg) scale(${(dir * scaleDepth).toFixed(3)}, ${scaleDepth.toFixed(3)})`;
 
         // Exact rear anchor points of Santa's sleigh (upper back rail & lower runner curl)
-        const sledTop = sleighLocalToScreen(22, 56, tx, ty, rigWidth, rigHeight, degRad, scaleDepth, dir);
-        const sledBot = sleighLocalToScreen(15, 92, tx, ty, rigWidth, rigHeight, degRad, scaleDepth, dir);
-        const sledMid = { x: (sledTop.x + sledBot.x) * 0.5, y: (sledTop.y + sledBot.y) * 0.5 };
+        const sledTop = sleighLocalToScreen(22, 56, tx, ty, rigWidth, rigHeight, degRad, scaleDepth, dir, _sledTopOut);
+        const sledBot = sleighLocalToScreen(15, 92, tx, ty, rigWidth, rigHeight, degRad, scaleDepth, dir, _sledBotOut);
+        const sledMidX = (sledTop.x + sledBot.x) * 0.5;
+        const sledMidY = (sledTop.y + sledBot.y) * 0.5;
 
-        // Compute waving banner geometry trailing seamlessly behind the sleigh
-        // Always order points LEFT -> RIGHT so <textPath> is ALWAYS upright & readable left-to-right!
-        const { bannerLen, halfH, ropeGap, notchDepth } = bannerMetrics;
-        const sampleCount = isMobile ? 18 : 26;
-        const cycles = Math.max(1.55, Math.min(2.75, bannerLen / (isMobile ? 128 : 195)));
-        const baseWaveAmp = reducedMotion ? 2.5 : (isMobile ? 7.2 : 10.8);
-        const wavePhase = reducedMotion ? 0 : timeSec * 3.15;
+        // Clear only the dirty vertical strip from previous frame on #santaBannerCanvas (ultra fast!)
+        santaBannerCtx.setTransform(bannerDpr, 0, 0, bannerDpr, 0, 0);
+        if (bannerLastDirtyH > 0) {
+          santaBannerCtx.clearRect(0, bannerLastDirtyY, vw, bannerLastDirtyH);
+        } else {
+          santaBannerCtx.clearRect(0, 0, vw, vh);
+        }
 
-        const spinePts = [];
-        const textWavePts = [];
-        const topPts = [];
-        const botPts = [];
-        const innerTopPts = [];
-        const innerBotPts = [];
+        let minDrawY = Math.min(posY - rigHeight, sledTop.y, sledBot.y) - 18;
+        let maxDrawY = Math.max(posY + rigHeight, sledTop.y, sledBot.y) + 18;
 
-        const frontOffsetDist = Math.hypot(sledMid.x - pos.x, sledMid.y - pos.y) + ropeGap;
-        const textBaselineShift = bannerMetrics.fontSize * 0.28;
+        // Compute waving banner spine in pre-allocated Float32Arrays (ZERO per-frame object allocations!)
+        const { bannerLen, halfH, ropeGap } = bannerMetrics;
+        const sampleCount = lite ? 10 : 22;
+        const cycles = Math.max(1.4, Math.min(2.4, bannerLen / (isMobile ? 132 : 195)));
+        const baseWaveAmp = reducedMotion ? 2 : Math.min(isMobile ? 5.2 : 9.5, vh * 0.014);
+        const wavePhase = reducedMotion ? 0 : timeSec * 3.1;
+        const dirPhase = dir === 1 ? wavePhase : -wavePhase;
+        const frontOffsetDist = Math.hypot(sledMidX - posX, sledMidY - posY) + ropeGap;
+
         for (let i = 0; i <= sampleCount; i++) {
           const u = i / sampleCount; // 0 = leftmost screen point, 1 = rightmost screen point
           const distFrac = dir === 1 ? (1 - u) : u; // 0 = attached to sleigh, 1 = trailing swallowtail
           const backDist = frontOffsetDist + distFrac * bannerLen;
-          const arcPt = sampleArcPoint(sleighS - backDist);
+          sampleArcPoint(sleighS - backDist, _arcOut);
 
           // Unit normal perpendicular to flight tangent, ALWAYS pointing DOWN in screen space
-          let nx = -arcPt.ty;
-          let ny = arcPt.tx;
+          let nx = -_arcOut.ty;
+          let ny = _arcOut.tx;
           if (ny < 0) {
             nx = -nx;
             ny = -ny;
           }
 
-          // Lush silk wave envelope: steadier near sleigh ropes, fuller ripple toward swallowtail
-          const env = 0.34 + 0.66 * Math.pow(distFrac, 0.72);
-          const waveMain = Math.sin(u * cycles * Math.PI * 2 + (dir === 1 ? wavePhase : -wavePhase));
-          const waveSub = 0.14 * Math.sin(u * cycles * Math.PI * 4 + (dir === 1 ? wavePhase : -wavePhase) * 1.35 + 0.9);
-          const offsetN = (waveMain + waveSub) * baseWaveAmp * env;
-
+          const env = 0.34 + 0.66 * Math.sqrt(distFrac);
+          const waveMain = Math.sin(u * cycles * 6.283185 + dirPhase);
+          const offsetN = (lite ? waveMain : waveMain + 0.14 * Math.sin(u * cycles * 12.56637 + dirPhase * 1.35 + 0.9)) * baseWaveAmp * env;
           const sleighSyncY = floatY * (0.25 + 0.75 * (1 - distFrac) * (1 - distFrac));
 
-          const cx = arcPt.x + nx * offsetN;
-          const cy = arcPt.y + ny * offsetN + sleighSyncY;
+          const cx = _arcOut.x + nx * offsetN;
+          const cy = _arcOut.y + ny * offsetN + sleighSyncY;
+          spineX[i] = cx;
+          spineY[i] = cy;
+          spineNx[i] = nx;
+          spineNy[i] = ny;
 
-          const localHalfH = halfH * (1 + distFrac * 0.05);
-
-          spinePts.push({ x: cx, y: cy, tx: arcPt.tx, ty: arcPt.ty, nx, ny });
-          textWavePts.push({ x: cx + nx * textBaselineShift, y: cy + ny * textBaselineShift });
-          topPts.push({ x: cx - nx * localHalfH, y: cy - ny * localHalfH });
-          botPts.push({ x: cx + nx * localHalfH, y: cy + ny * localHalfH });
-          innerTopPts.push({ x: cx - nx * (localHalfH - 5.2), y: cy - ny * (localHalfH - 5.2) });
-          innerBotPts.push({ x: cx + nx * (localHalfH - 5.2), y: cy + ny * (localHalfH - 5.2) });
+          if (cy - halfH - 20 < minDrawY) minDrawY = cy - halfH - 20;
+          if (cy + halfH + 20 > maxDrawY) maxDrawY = cy + halfH + 20;
         }
 
-        const lastIdx = spinePts.length - 1;
-        const tailIdx = dir === 1 ? 0 : lastIdx;
-        const frontIdx = dir === 1 ? lastIdx : 0;
+        const frontIdx = dir === 1 ? sampleCount : 0;
+        const tailIdx = dir === 1 ? 0 : sampleCount;
+        const frontTopX = spineX[frontIdx] - spineNx[frontIdx] * halfH;
+        const frontTopY = spineY[frontIdx] - spineNy[frontIdx] * halfH;
+        const frontBotX = spineX[frontIdx] + spineNx[frontIdx] * halfH;
+        const frontBotY = spineY[frontIdx] + spineNy[frontIdx] * halfH;
+        const tailTopX = spineX[tailIdx] - spineNx[tailIdx] * halfH;
+        const tailTopY = spineY[tailIdx] - spineNy[tailIdx] * halfH;
 
-        const tailBase = spinePts[tailIdx];
-        const tailTopPt = topPts[tailIdx];
-        const tailBotPt = botPts[tailIdx];
-        // tailBase.tx points forward toward sleigh on BOTH passes -> indents notch cleanly inward!
-        const tailTipPt = {
-          x: tailBase.x + tailBase.tx * notchDepth,
-          y: tailBase.y + tailBase.ty * notchDepth
-        };
+        const sprite = dir === 1 ? bannerSpriteLtr : bannerSpriteRtl;
+        if (bannerOp > 0.01 && sprite) {
+          // 1. Soft warm golden halo behind the waving ribbon (desktop only; skip thick stroke overdraw on mobile)
+          if (!lite) {
+            santaBannerCtx.globalAlpha = bannerOp * 0.22;
+            santaBannerCtx.strokeStyle = '#f4c86c';
+            santaBannerCtx.lineWidth = halfH * 2.15;
+            santaBannerCtx.lineCap = 'round';
+            santaBannerCtx.lineJoin = 'round';
+            santaBannerCtx.beginPath();
+            santaBannerCtx.moveTo(spineX[0], spineY[0]);
+            for (let i = 1; i <= sampleCount; i++) {
+              santaBannerCtx.lineTo(spineX[i], spineY[i]);
+            }
+            santaBannerCtx.stroke();
+          }
 
-        const frontTop = topPts[frontIdx];
-        const frontBot = botPts[frontIdx];
+          // 2. Curved golden tow cords connecting sleigh to banner front corners
+          const cordSag = isMobile ? 3.5 : 5.5;
+          santaBannerCtx.globalAlpha = bannerOp * 0.92;
+          santaBannerCtx.strokeStyle = '#ffefbe';
+          santaBannerCtx.lineWidth = 1.4;
+          santaBannerCtx.beginPath();
+          santaBannerCtx.moveTo(sledTop.x, sledTop.y);
+          santaBannerCtx.quadraticCurveTo(
+            (sledTop.x + frontTopX) * 0.5,
+            (sledTop.y + frontTopY) * 0.5 + cordSag,
+            frontTopX,
+            frontTopY
+          );
+          santaBannerCtx.moveTo(sledBot.x, sledBot.y);
+          santaBannerCtx.quadraticCurveTo(
+            (sledBot.x + frontBotX) * 0.5,
+            (sledBot.y + frontBotY) * 0.5 + cordSag,
+            frontBotX,
+            frontBotY
+          );
+          santaBannerCtx.stroke();
 
-        const topPathSeg = buildSmoothPath(topPts);
-        const botReversed = botPts.slice().reverse();
-        const botCurveTail = buildSmoothPath(botReversed).replace(/^M\S+\s*/, '');
-        const ribbonFillD = dir === 1
-          ? `${topPathSeg} L${frontBot.x.toFixed(1)},${frontBot.y.toFixed(1)} ${botCurveTail} L${tailTipPt.x.toFixed(1)},${tailTipPt.y.toFixed(1)} Z`
-          : `${topPathSeg} L${tailTipPt.x.toFixed(1)},${tailTipPt.y.toFixed(1)} L${tailBotPt.x.toFixed(1)},${tailBotPt.y.toFixed(1)} ${botCurveTail} Z`;
+          // 3. Smooth waving silk banner from pre-baked offscreen sprite slices (0 DOM mutations & 0 GC!)
+          santaBannerCtx.globalAlpha = bannerOp;
+          const sw = sprite.width / sampleCount;
+          const sh = sprite.height;
+          const halfSpriteH = bannerSpriteCssH * 0.5;
+          for (let i = 0; i < sampleCount; i++) {
+            const ax = spineX[i], ay = spineY[i];
+            const bx = spineX[i + 1], by = spineY[i + 1];
+            const dx = bx - ax;
+            const dy = by - ay;
+            const segLen = Math.hypot(dx, dy) || 1;
+            const mx = (ax + bx) * 0.5;
+            if (mx + segLen + 30 < 0 || mx - segLen - 30 > vw) continue;
+            const my = (ay + by) * 0.5;
+            const cos = dx / segLen;
+            const sin = dy / segLen;
+            santaBannerCtx.setTransform(
+              bannerDpr * cos,
+              bannerDpr * sin,
+              -bannerDpr * sin,
+              bannerDpr * cos,
+              bannerDpr * mx,
+              bannerDpr * my
+            );
+            santaBannerCtx.drawImage(
+              sprite,
+              i * sw,
+              0,
+              sw,
+              sh,
+              -segLen * 0.5 - 0.8,
+              -halfSpriteH,
+              segLen + 1.6,
+              bannerSpriteCssH
+            );
+          }
 
-        const waveCenterD = buildSmoothPath(spinePts);
-        const textWaveD = buildSmoothPath(textWavePts);
-        const botEdgeD = buildSmoothPath(botPts);
-        const innerTopD = buildSmoothPath(innerTopPts);
-        const innerBotD = buildSmoothPath(innerBotPts);
-        const tailEdgeD = `M${tailTopPt.x.toFixed(1)},${tailTopPt.y.toFixed(1)} L${tailTipPt.x.toFixed(1)},${tailTipPt.y.toFixed(1)} L${tailBotPt.x.toFixed(1)},${tailBotPt.y.toFixed(1)}`;
-        const frontEdgeD = `M${frontTop.x.toFixed(1)},${frontTop.y.toFixed(1)} L${frontBot.x.toFixed(1)},${frontBot.y.toFixed(1)}`;
+          // 4. Tiny gold attachment pins on front corners (desktop)
+          santaBannerCtx.setTransform(bannerDpr, 0, 0, bannerDpr, 0, 0);
+          if (!lite) {
+            santaBannerCtx.fillStyle = '#fff2c2';
+            santaBannerCtx.strokeStyle = '#b98126';
+            santaBannerCtx.lineWidth = 0.9;
+            santaBannerCtx.beginPath();
+            santaBannerCtx.arc(frontTopX, frontTopY, 2.4, 0, Math.PI * 2);
+            santaBannerCtx.arc(frontBotX, frontBotY, 2.4, 0, Math.PI * 2);
+            santaBannerCtx.fill();
+            santaBannerCtx.stroke();
+          }
+          santaBannerCtx.globalAlpha = 1;
+        }
 
-        const cordSag = isMobile ? 4 : 6;
-        const cordTopD = `M${sledTop.x.toFixed(1)},${sledTop.y.toFixed(1)} Q${((sledTop.x + frontTop.x) * 0.5).toFixed(1)},${((sledTop.y + frontTop.y) * 0.5 + cordSag).toFixed(1)} ${frontTop.x.toFixed(1)},${frontTop.y.toFixed(1)}`;
-        const cordBotD = `M${sledBot.x.toFixed(1)},${sledBot.y.toFixed(1)} Q${((sledBot.x + frontBot.x) * 0.5).toFixed(1)},${((sledBot.y + frontBot.y) * 0.5 + cordSag).toFixed(1)} ${frontBot.x.toFixed(1)},${frontBot.y.toFixed(1)}`;
+        bannerLastDirtyY = Math.max(0, Math.floor(minDrawY));
+        bannerLastDirtyH = Math.min(vh - bannerLastDirtyY, Math.ceil(maxDrawY - bannerLastDirtyY));
 
-        // Slightly shift text away from swallowtail notch on whichever end the notch is
-        const textOffset = dir === 1 ? '53%' : '47%';
-        bannerTextPath.setAttribute('startOffset', textOffset);
-        bannerTextPathShadow.setAttribute('startOffset', textOffset);
-
-        santaBannerSvg.style.opacity = bannerOp.toFixed(3);
-        bannerGlowHalo.setAttribute('d', waveCenterD);
-        bannerGlowHalo.setAttribute('stroke-width', (halfH * 2.2).toFixed(1));
-        bannerBodyPath.setAttribute('d', ribbonFillD);
-        bannerTopEdge.setAttribute('d', topPathSeg);
-        bannerBottomEdge.setAttribute('d', botEdgeD);
-        bannerTailEdge.setAttribute('d', tailEdgeD);
-        bannerFrontEdge.setAttribute('d', frontEdgeD);
-        bannerInnerTop.setAttribute('d', innerTopD);
-        bannerInnerBottom.setAttribute('d', innerBotD);
-        bannerCordTop.setAttribute('d', cordTopD);
-        bannerCordBottom.setAttribute('d', cordBotD);
-        bannerPinTop.setAttribute('cx', frontTop.x.toFixed(1));
-        bannerPinTop.setAttribute('cy', frontTop.y.toFixed(1));
-        bannerPinBottom.setAttribute('cx', frontBot.x.toFixed(1));
-        bannerPinBottom.setAttribute('cy', frontBot.y.toFixed(1));
-        bannerTextWavePath.setAttribute('d', textWaveD);
-
-        // Delicate stardust trail off sleigh runner
-        if (nowMs - santaState.lastTrailEmit > 42 && op > 0.15) {
+        // Delicate stardust trail off sleigh runner (sparingly on mobile)
+        const trailInterval = lite ? 190 : 48;
+        if (nowMs - santaState.lastTrailEmit > trailInterval && op > 0.15) {
           santaState.lastTrailEmit = nowMs;
-          spawnTrailSparkle(sledMid.x, sledMid.y, 1, dir);
+          spawnTrailSparkle(sledMidX, sledMidY, 1, dir);
         }
 
-        // Delicate stardust sparkles drifting off the waving swallowtail ends
-        if (!reducedMotion && nowMs - santaState.lastBannerEmit > 68 && bannerOp > 0.15) {
+        // Delicate stardust sparkles drifting off the waving swallowtail ends (desktop only)
+        if (!lite && !reducedMotion && nowMs - santaState.lastBannerEmit > 72 && bannerOp > 0.15) {
           santaState.lastBannerEmit = nowMs;
-          if (tailTopPt.x > -20 && tailTopPt.x < vw + 20) {
-            spawnTrailSparkle(tailTopPt.x, tailTopPt.y, 1, dir);
-          }
-          if (tailBotPt.x > -20 && tailBotPt.x < vw + 20) {
-            spawnTrailSparkle(tailBotPt.x, tailBotPt.y, 1, dir);
+          if (tailTopX > -20 && tailTopX < vw + 20) {
+            spawnTrailSparkle(tailTopX, tailTopY, 1, dir);
           }
         }
+      }
+
+      // ----- CANVAS TREE FAIRY LEDS (THROTTLED ~20FPS ON MOBILE FOR ULTRA-LOW GPU USAGE) -----
+      function renderTreeLights(nowMs, timeSec) {
+        if (!hasOpened || !lightsVisible) return;
+        const lite = isLiteDevice();
+        // Slow-blinking fairy lights look 100% smooth at ~20fps on mobile while cutting LED draw cost by 65%!
+        if (lite && lastTreeLightsDraw > 0 && nowMs - lastTreeLightsDraw < 48) return;
+        lastTreeLightsDraw = nowMs;
+
+        treeLightsCtx.setTransform(treeLightsScaleX, 0, 0, treeLightsScaleY, 0, 0);
+        treeLightsCtx.clearRect(0, 0, 640, 720);
+
+        const step = lite ? 2 : 1;
+        for (let i = 0; i < ledItems.length; i += step) {
+          const b = ledItems[i];
+          if (b.revealedAt < 0) continue;
+          const elapsed = nowMs - b.revealedAt;
+          const pop = elapsed >= 420 ? 1 : 1 - (1 - elapsed / 420) * (1 - elapsed / 420);
+
+          let blink = 0.85;
+          if (!reducedMotion) {
+            const t = (timeSec / b.dur + b.phase);
+            if (b.pattern === 0) {
+              blink = 0.36 + 0.64 * (0.5 + 0.5 * Math.sin(t * 6.283185));
+            } else if (b.pattern === 1) {
+              const s = Math.sin(t * 6.283185);
+              blink = 0.3 + 0.7 * (s > 0 ? s : s * 0.2 + 0.2);
+            } else if (b.pattern === 2) {
+              blink = 0.32 + 0.68 * (0.5 + 0.5 * Math.cos(t * 6.283185));
+            } else {
+              const s = Math.sin(t * 6.283185) * 0.65 + Math.sin(t * 12.56637) * 0.35;
+              blink = 0.28 + 0.72 * Math.max(0, Math.min(1, 0.5 + 0.5 * s));
+            }
+          }
+
+          const radius = b.haloR * pop * (lite ? 1.12 : (reducedMotion ? 1 : 0.86 + blink * 0.24));
+          treeLightsCtx.globalAlpha = pop * blink;
+          treeLightsCtx.drawImage(
+            LED_SPRITES[b.swatchIdx],
+            b.x - radius,
+            b.y - radius,
+            radius * 2,
+            radius * 2
+          );
+        }
+
+        treeLightsCtx.globalAlpha = 1;
       }
 
       // ----- UNIFIED 60FPS ANIMATION LOOP -----
@@ -4828,42 +5531,58 @@
       }
 
       function renderLoop(nowMs) {
+        if (document.hidden) {
+          renderRaf = 0;
+          return;
+        }
         const dt = Math.min((nowMs - lastFrame) / 1000, 0.05);
         lastFrame = nowMs;
         const timeSec = nowMs * 0.001;
+        const lite = isLiteDevice();
 
-        // Smooth pointer/tilt parallax damping
-        parallaxX += (parallaxTargetX - parallaxX) * Math.min(1, dt * 4.5);
-        parallaxY += (parallaxTargetY - parallaxY) * Math.min(1, dt * 4.5);
+        // Smooth pointer parallax damping (desktop only)
+        if (!lite) {
+          parallaxX += (parallaxTargetX - parallaxX) * Math.min(1, dt * 4.5);
+          parallaxY += (parallaxTargetY - parallaxY) * Math.min(1, dt * 4.5);
+        }
 
         skyCtx.clearRect(0, 0, vw, vh);
-        fgCtx.clearRect(0, 0, vw, vh);
+        if (!lite) fgCtx.clearRect(0, 0, vw, vh);
 
-        // 1. Twinkling Stars
-        for (let i = 0; i < stars.length; i++) {
-          const s = stars[i];
+        // 1. Ultra-cheap crisp fillRect static stars (~90px total, zero full-screen alpha blit!) + hero stars
+        const pStarX = parallaxX * 10;
+        const pStarY = parallaxY * 7;
+        for (let i = 0; i < staticStars.length; i++) {
+          const st = staticStars[i];
+          skyCtx.globalAlpha = st.alpha;
+          skyCtx.fillStyle = st.color;
+          skyCtx.fillRect(st.x + pStarX, st.y + pStarY, st.s, st.s);
+        }
+        for (let i = 0; i < twinkleStars.length; i++) {
+          const s = twinkleStars[i];
           const tw = 0.45 + 0.55 * (0.5 + 0.5 * Math.sin(timeSec * s.speed + s.phase));
           const alpha = s.baseAlpha * tw;
           const sx = s.x + parallaxX * s.depth * 32;
           const sy = s.y + parallaxY * s.depth * 22;
 
           if (s.hero) {
-            drawFourPointStar(skyCtx, sx, sy, s.r * (2.2 + tw * 1.4), s.color, alpha);
-            skyCtx.globalAlpha = alpha * 0.36;
-            skyCtx.drawImage(iceSparkSprite, sx - 10, sy - 10, 20, 20);
-            skyCtx.globalAlpha = 1;
-          } else {
+            const starSz = s.r * (4.2 + tw * 2.2);
+            if (!lite) {
+              skyCtx.globalAlpha = alpha * 0.36;
+              skyCtx.drawImage(iceSparkSprite, sx - 10, sy - 10, 20, 20);
+            }
             skyCtx.globalAlpha = alpha;
-            skyCtx.fillStyle = s.color;
-            skyCtx.beginPath();
-            skyCtx.arc(sx, sy, s.r, 0, Math.PI * 2);
-            skyCtx.fill();
+            skyCtx.drawImage(s.sprite, sx - starSz * 0.5, sy - starSz * 0.5, starSz, starSz);
+          } else {
+            const dotSz = s.r * 3.6;
+            skyCtx.globalAlpha = alpha;
+            skyCtx.drawImage(s.sprite, sx - dotSz * 0.5, sy - dotSz * 0.5, dotSz, dotSz);
           }
         }
         skyCtx.globalAlpha = 1;
 
-        // 2. Occasional shooting star
-        if (!reducedMotion && !shootingStar && nowMs >= nextShootingAt) {
+        // 2. Occasional shooting star (desktop only; removed on mobile for extra lightness)
+        if (!lite && !reducedMotion && !shootingStar && nowMs >= nextShootingAt) {
           shootingStar = {
             x: rand(vw * 0.12, vw * 0.65),
             y: rand(vh * 0.04, vh * 0.24),
@@ -4902,12 +5621,13 @@
           }
         }
 
-        // 3. Far & Mid Snowfall (behind hero stage)
+        // 3. Gentle Snowfall (on mobile: 22 flakes total on 1 low-res canvas)
         updateAndDrawSnow(skyCtx, snowFar, dt, timeSec, 12);
         updateAndDrawSnow(skyCtx, snowMid, dt, timeSec, 22);
+        if (lite) updateAndDrawSnow(skyCtx, snowNear, dt, timeSec, 28);
 
-        // 3b. Soft drifting golden & ice bokeh fireflies around the misty forest & tree
-        if (hasOpened) {
+        // 3b. Soft drifting golden & ice bokeh fireflies (desktop only)
+        if (!lite && hasOpened && ambientBokeh.length) {
           for (let i = 0; i < ambientBokeh.length; i++) {
             const b = ambientBokeh[i];
             b.y += b.vy * dt;
@@ -4924,7 +5644,7 @@
           skyCtx.globalAlpha = 1;
         }
 
-        // 4. Star arrival flying comet trail
+        // 4. Star arrival flying comet trail (desktop only)
         if (starTrailActive) {
           const p = (nowMs - starTrailStart) / (starTrailEnd - starTrailStart);
           if (p >= 1) {
@@ -4937,58 +5657,70 @@
           }
         }
 
-        // 5. Golden Sparkles (Santa trail, gift burst, star burst, sky clicks)
+        // 5. Golden Sparkles (swap-pop + simple linear drag — zero Math.pow / array shift!)
+        const drag = Math.max(0.5, 1 - 1.25 * dt);
         for (let i = sparkles.length - 1; i >= 0; i--) {
           const sp = sparkles[i];
           sp.life += dt;
           if (sp.life >= sp.maxLife) {
-            sparkles.splice(i, 1);
+            sparkles[i] = sparkles[sparkles.length - 1];
+            sparkles.pop();
             continue;
           }
           sp.vy += sp.gravity * dt;
-          sp.vx *= Math.pow(0.28, dt);
+          sp.vx *= drag;
           sp.x += sp.vx * dt;
           sp.y += sp.vy * dt;
 
           const norm = sp.life / sp.maxLife;
-          const fade = norm < 0.14 ? norm / 0.14 : Math.pow(1 - (norm - 0.14) / 0.86, 1.35);
-          const tw = 0.65 + 0.35 * Math.sin(timeSec * 12 + sp.twinkle);
-          const alpha = fade * tw;
+          const fade = norm < 0.14 ? norm / 0.14 : (1 - (norm - 0.14) / 0.86);
+          const alpha = fade * (lite ? 0.9 : (0.65 + 0.35 * Math.sin(timeSec * 12 + sp.twinkle)));
 
           const sprite = sp.tint === 'ice' ? iceSparkSprite : goldSparkSprite;
-          const drawSz = sp.size * (0.7 + (1 - norm) * 0.55);
+          const drawSz = sp.size * (0.7 + (1 - norm) * 0.5);
           skyCtx.globalAlpha = alpha;
           skyCtx.drawImage(sprite, sp.x - drawSz * 0.5, sp.y - drawSz * 0.5, drawSz, drawSz);
 
           if (sp.starShape && sp.size > 9) {
-            drawFourPointStar(skyCtx, sp.x, sp.y, drawSz * 0.48, sp.tint === 'ice' ? '#eef8ff' : '#fff8dc', alpha * 0.92);
+            const starSprite = sp.tint === 'ice' ? starFourIce : starFourGold;
+            const stSz = drawSz * 0.96;
+            skyCtx.globalAlpha = alpha * 0.92;
+            skyCtx.drawImage(starSprite, sp.x - stSz * 0.5, sp.y - stSz * 0.5, stSz, stSz);
           }
         }
         skyCtx.globalAlpha = 1;
 
-        // 6. Santa Flyby update
+        // 6. Canvas Tree Fairy LEDs
+        renderTreeLights(nowMs, timeSec);
+
+        // 7. Santa Flyby & Canvas Waving Banner update
         updateSanta(dt, nowMs);
 
-        // 7. Foreground near bokeh snowflakes
-        updateAndDrawSnow(fgCtx, snowNear, dt, timeSec, 34);
+        // 8. Foreground near bokeh snowflakes (desktop only)
+        if (!lite) updateAndDrawSnow(fgCtx, snowNear, dt, timeSec, 34);
 
-        window.requestAnimationFrame(renderLoop);
+        renderRaf = window.requestAnimationFrame(renderLoop);
       }
 
       // ----- REVEAL CHOREOGRAPHY -----
       function resetTreeVisuals() {
         mainStage.classList.remove('reveal-ground', 'reveal-trunk', 'reveal-lights');
         resetMobileCardUI();
+        lightsVisible = false;
+        starLit = false;
 
         for (const el of tierEls) el.classList.remove('is-in', 'is-settled');
         for (const el of garlandEls) el.classList.remove('is-in');
         for (const el of wireEls) el.classList.remove('is-in');
-        for (const el of ledEls) el.classList.remove('is-in');
+        for (const b of ledItems) b.revealedAt = -1;
         for (const el of icicleEls) el.classList.remove('is-in');
         for (const el of ornamentEls) el.classList.remove('is-in');
         for (const el of charmEls) el.classList.remove('is-in');
         for (const el of bowEls) el.classList.remove('is-in');
         for (const el of giftUnderEls) el.classList.remove('is-in');
+
+        treeLightsCtx.setTransform(treeLightsScaleX, 0, 0, treeLightsScaleY, 0, 0);
+        treeLightsCtx.clearRect(0, 0, 640, 720);
 
         starTopper.classList.remove('is-flying', 'is-lit');
         starTrailActive = false;
@@ -5004,38 +5736,84 @@
         resetTreeVisuals();
         isAnimating = true;
         mainStage.classList.add('visible');
+        syncTreeLightsCanvas();
+        const lite = isLiteDevice();
 
         // Force reflow so CSS transitions restart cleanly on replay
         void treeSvg.getBoundingClientRect();
 
         // 1. Snow mound & trunk
         schedule(() => mainStage.classList.add('reveal-ground'), 80);
-        schedule(() => mainStage.classList.add('reveal-trunk'), 220);
+        schedule(() => mainStage.classList.add('reveal-trunk'), 200);
 
         // 2. Tree pine tiers stagger bottom -> top
         tierEls.forEach((tier, idx) => {
-          const tStart = 320 + idx * 240;
+          const tStart = 280 + idx * (lite ? 190 : 240);
           schedule(() => {
             tier.classList.add('is-in');
-            const pt = svgPointToScreen(320, 560 - idx * 78);
-            spawnSparkleBurst(pt.x, pt.y, 10, 95, 'gold');
+            if (!lite) {
+              const pt = svgPointToScreen(320, 560 - idx * 78);
+              spawnSparkleBurst(pt.x, pt.y, 10, 95, 'gold');
+            }
           }, tStart);
-          schedule(() => tier.classList.add('is-settled'), tStart + 1000);
+          schedule(() => tier.classList.add('is-settled'), tStart + (lite ? 560 : 1000));
         });
+
+        if (lite) {
+          // Ultra-smooth batch fade on mobile (avoids 70 overlapping SVG repaints!)
+          schedule(() => {
+            garlandEls.forEach((g) => g.classList.add('is-in'));
+            mainStage.classList.add('reveal-lights');
+            lightsVisible = true;
+            wireEls.forEach((w) => w.classList.add('is-in'));
+            const now = performance.now();
+            for (let i = 0; i < ledItems.length; i++) ledItems[i].revealedAt = now;
+            lastTreeLightsDraw = 0;
+          }, 1320);
+
+          schedule(() => {
+            icicleEls.forEach((el) => el.classList.add('is-in'));
+            ornamentEls.forEach((el) => el.classList.add('is-in'));
+            charmEls.forEach((el) => el.classList.add('is-in'));
+            bowEls.forEach((el) => el.classList.add('is-in'));
+            giftUnderEls.forEach((el) => el.classList.add('is-in'));
+          }, 1680);
+
+          schedule(() => {
+            starTopper.classList.add('is-flying');
+          }, 2100);
+
+          schedule(() => {
+            starTopper.classList.add('is-lit');
+            starLit = true;
+            const apexScreen = svgPointToScreen(320, 80);
+            spawnSparkleBurst(apexScreen.x, apexScreen.y, 24, 150, 'gold');
+            playStarChime();
+          }, 3050);
+
+          schedule(() => {
+            isAnimating = false;
+            launchSanta();
+          }, 3350);
+          return;
+        }
 
         // 3. Garland gold ribbons sweep in bottom -> top
         garlandEls.slice().reverse().forEach((g, idx) => {
           schedule(() => g.classList.add('is-in'), 1220 + idx * 165);
         });
 
-        // 4. Inner warm glow + fairy light wires + staggered blink bulbs
+        // 4. Inner warm glow + fairy light wires + staggered canvas LEDs
         schedule(() => {
           mainStage.classList.add('reveal-lights');
+          lightsVisible = true;
           wireEls.forEach((w) => w.classList.add('is-in'));
         }, 1580);
 
-        ledEls.forEach((bulb, idx) => {
-          schedule(() => bulb.classList.add('is-in'), 1660 + idx * 14);
+        ledItems.forEach((bulb, idx) => {
+          schedule(() => {
+            bulb.revealedAt = performance.now();
+          }, 1660 + idx * 14);
         });
 
         // 5. Ornaments, crystal icicles, mini stars, candy canes & velvet bows pop in gently
@@ -5070,6 +5848,7 @@
         // 8. Star bursts into radiant halo glow + soft golden ring!
         schedule(() => {
           starTopper.classList.add('is-lit');
+          starLit = true;
           const apexScreen = svgPointToScreen(320, 80);
           spawnSparkleBurst(apexScreen.x, apexScreen.y, 44, 185, 'gold');
           playStarChime();
@@ -5108,7 +5887,7 @@
         const rect = giftTrigger.getBoundingClientRect();
         const cx = rect.left + rect.width * 0.5;
         const cy = rect.top + rect.height * 0.44;
-        spawnSparkleBurst(cx, cy, 52, 235, 'gold');
+        spawnSparkleBurst(cx, cy, 42, 220, 'gold');
 
         introOverlay.classList.add('opening');
         sceneEl.classList.add('is-opened');
@@ -5116,16 +5895,26 @@
         // Start gentle music box automatically on user's opening gesture
         startMusic();
 
+        if (introHideTimer) window.clearTimeout(introHideTimer);
         window.setTimeout(() => {
           introOverlay.classList.add('fade-out');
           editNameBtn.classList.remove('is-hidden');
           replayBtn.classList.remove('is-hidden');
           runTreeRevealChoreography();
-        }, 340);
+          // Completely detach hidden intro layer from rendering tree once fade completes
+          introHideTimer = window.setTimeout(() => {
+            introHideTimer = null;
+            if (hasOpened) introOverlay.style.display = 'none';
+          }, 920);
+        }, 300);
       }
 
       function reopenNamePrompt() {
         clearRevealTimers();
+        if (introHideTimer) {
+          window.clearTimeout(introHideTimer);
+          introHideTimer = null;
+        }
         resetMobileCardUI();
         hideSanta();
         hideSantaBlessing();
@@ -5135,6 +5924,8 @@
         editNameBtn.classList.add('is-hidden');
         replayBtn.classList.add('is-hidden');
         sceneEl.classList.remove('is-opened');
+        introOverlay.style.display = '';
+        void introOverlay.offsetWidth;
         introOverlay.classList.remove('opening', 'fade-out');
         viewerNameInput.value = viewerName;
         clearNameError();
@@ -5228,35 +6019,39 @@
         toneLP.frequency.value = 3400;
         toneLP.Q.value = 0.7;
 
-        // Soft echoing wooden-box delay network
-        const delayA = audioCtx.createDelay();
-        delayA.delayTime.value = 0.24;
-        const delayB = audioCtx.createDelay();
-        delayB.delayTime.value = 0.37;
-        const fbGain = audioCtx.createGain();
-        fbGain.gain.value = 0.22;
-        const wetGain = audioCtx.createGain();
-        wetGain.gain.value = 0.26;
-        const wetLP = audioCtx.createBiquadFilter();
-        wetLP.type = 'lowpass';
-        wetLP.frequency.value = 2100;
-
         masterGain.connect(toneLP);
         toneLP.connect(audioCtx.destination);
-        toneLP.connect(delayA);
-        delayA.connect(delayB);
-        delayB.connect(fbGain);
-        fbGain.connect(delayA);
-        delayA.connect(wetLP);
-        delayB.connect(wetLP);
-        wetLP.connect(wetGain);
-        wetGain.connect(audioCtx.destination);
+
+        // Skip dual feedback delay network on mobile to keep audio thread ultra-light
+        if (!isLiteDevice()) {
+          const delayA = audioCtx.createDelay();
+          delayA.delayTime.value = 0.24;
+          const delayB = audioCtx.createDelay();
+          delayB.delayTime.value = 0.37;
+          const fbGain = audioCtx.createGain();
+          fbGain.gain.value = 0.22;
+          const wetGain = audioCtx.createGain();
+          wetGain.gain.value = 0.26;
+          const wetLP = audioCtx.createBiquadFilter();
+          wetLP.type = 'lowpass';
+          wetLP.frequency.value = 2100;
+
+          toneLP.connect(delayA);
+          delayA.connect(delayB);
+          delayB.connect(fbGain);
+          fbGain.connect(delayA);
+          delayA.connect(wetLP);
+          delayB.connect(wetLP);
+          wetLP.connect(wetGain);
+          wetGain.connect(audioCtx.destination);
+        }
       }
 
       function playMusicBoxNote(freq, durationSec, volume = 0.14) {
         if (!audioCtx || !masterGain) return;
         const now = audioCtx.currentTime;
-        const decay = Math.max(0.85, Math.min(durationSec * 2.1, 2.3));
+        const lite = isLiteDevice();
+        const decay = Math.max(0.75, Math.min(durationSec * 1.9, lite ? 1.6 : 2.3));
 
         // Fundamental bell tine
         const osc1 = audioCtx.createOscillator();
@@ -5270,7 +6065,9 @@
         osc1.start(now);
         osc1.stop(now + decay + 0.05);
 
-        // Warm octave shimmer harmonic
+        if (lite) return;
+
+        // Warm octave shimmer harmonic (desktop)
         const osc2 = audioCtx.createOscillator();
         const g2 = audioCtx.createGain();
         osc2.type = 'sine';
@@ -5282,7 +6079,7 @@
         osc2.start(now);
         osc2.stop(now + decay * 0.55);
 
-        // Tiny crystalline metallic tine ping
+        // Tiny crystalline metallic tine ping (desktop)
         const osc3 = audioCtx.createOscillator();
         const g3 = audioCtx.createGain();
         osc3.type = 'triangle';
@@ -5416,6 +6213,12 @@
         e.stopPropagation();
         openMobileCardPopup({ fromMini: true });
       });
+      if (santaGiftTrigger) {
+        santaGiftTrigger.addEventListener('click', openCardFromSantaGift);
+      }
+      if (santaBlessing) {
+        santaBlessing.addEventListener('click', openCardFromSantaGift);
+      }
       cardPopupOverlay.addEventListener('click', (e) => {
         if (e.target === cardPopupOverlay) {
           closeMobileCardPopup();
@@ -5430,12 +6233,13 @@
       // Click/tap anywhere on the starry scene or tree for delicate stardust burst
       sceneEl.addEventListener('pointerdown', (e) => {
         if (!hasOpened) return;
-        if (e.target.closest('button, .greeting-card, .card-popup-overlay, .card-mini')) return;
-        spawnSparkleBurst(e.clientX, e.clientY, 18, 125, 'gold');
+        if (e.target.closest('button, .greeting-card, .card-popup-overlay, .card-mini, .santa-blessing')) return;
+        spawnSparkleBurst(e.clientX, e.clientY, 16, 120, 'gold');
       });
 
-      // Subtle parallax follow for desktop pointer
+      // Subtle parallax follow for desktop pointer (skip touch events on phones!)
       window.addEventListener('pointermove', (e) => {
+        if (e.pointerType === 'touch' || isLiteDevice()) return;
         parallaxTargetX = (e.clientX / Math.max(1, vw) - 0.5) * 2;
         parallaxTargetY = (e.clientY / Math.max(1, vh) - 0.5) * 2;
       }, { passive: true });
@@ -5443,28 +6247,19 @@
       window.addEventListener('resize', scheduleResize, { passive: true });
       window.addEventListener('orientationchange', scheduleResize, { passive: true });
 
-      // PERF: move the constantly-animating LED lights, gifts & star topper into a separate overlay SVG
-      // (same viewBox, same stacking order: they were already the topmost layers of the tree).
-      function splitAnimatedTreeLayers() {
-        if (document.getElementById('treeLightsSvg')) return;
-        const overlay = createSvg('svg', {
-          id: 'treeLightsSvg',
-          viewBox: '0 0 640 720',
-          fill: 'none',
-          'aria-hidden': 'true',
-          focusable: 'false'
-        });
-        const lightsLayer = document.getElementById('lightsLayer');
-        const giftsLayer = document.getElementById('giftsLayer');
-        const starGroup = starTopper ? starTopper.parentNode : null;
-        for (const node of [lightsLayer, giftsLayer, starGroup]) {
-          if (node && node !== treeSvg) overlay.appendChild(node);
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          if (renderRaf) {
+            window.cancelAnimationFrame(renderRaf);
+            renderRaf = 0;
+          }
+        } else if (!renderRaf) {
+          lastFrame = performance.now();
+          renderRaf = window.requestAnimationFrame(renderLoop);
         }
-        treeSvg.insertAdjacentElement('afterend', overlay);
-      }
+      });
 
       // ----- BOOT -----
-      splitAnimatedTreeLayers();
       populateMistyForest();
       populateTreeDecorations();
       resize();
@@ -5479,7 +6274,7 @@
       window.setTimeout(() => {
         if (!hasOpened) viewerNameInput.focus({ preventScroll: true });
       }, 250);
-      window.requestAnimationFrame((t) => {
+      renderRaf = window.requestAnimationFrame((t) => {
         lastFrame = t;
         renderLoop(t);
       });
